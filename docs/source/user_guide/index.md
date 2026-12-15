@@ -28,6 +28,7 @@ examples/light_types
 examples/gaussian_splat
 examples/object_picking
 examples/multi_camera_multi_env
+examples/glass
 ```
 
 ```{toctree}

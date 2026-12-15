@@ -57,6 +57,8 @@ Nyx picks one of three transmission models from the thickness and the sidedness 
 - A `Plane`, or any surface with `double_sided=True`, is a **thin wall**: a sheet with no inside, such as a window pane or a soap bubble. Light crosses it without being refracted: what is behind it is tinted, not displaced.
 - A **thick wall**, an open surface that transmits as a slab of a given thickness, is only reachable from a glTF material.
 
+The {doc}`glass example <../examples/glass>` renders the three models side by side.
+
 Set `double_sided=True` on glass that is modelled as an open surface (a windscreen made of one layer of triangles). Left single sided, it is treated as a closed volume and the exit trace finds nothing.
 
 ### Glass on a glTF mesh
