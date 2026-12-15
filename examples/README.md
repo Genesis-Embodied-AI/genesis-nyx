@@ -25,3 +25,4 @@ python examples/01_hello_nyx.py
 | [`08_glass.py`](08_glass.py) | The three transmission models of glass and absorption, on a striped backdrop |
 | [`09_dynamic_texture.py`](09_dynamic_texture.py) | An albedo screen and an emissive screen written every frame with `set_texture`, across four parallel envs, recorded to an MP4 |
 | [`10_runtime_lights.py`](10_runtime_lights.py) | Moving and fading point lights after the build with `NyxCameraSensor.set_light`, recorded to an MP4 |
+| [`11_depth_of_field.py`](11_depth_of_field.py) | Four cameras at one pose with four camera profiles: no depth of field, then focused far, mid and near |

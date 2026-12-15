@@ -31,6 +31,7 @@ examples/multi_camera_multi_env
 examples/glass
 examples/dynamic_texture
 examples/runtime_lights
+examples/depth_of_field
 ```
 
 ```{toctree}

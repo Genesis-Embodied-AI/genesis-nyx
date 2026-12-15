@@ -77,5 +77,6 @@ The aperture is shared with the exposure of the camera: opening it by one stop d
 
 ## See also
 
+- {doc}`../examples/depth_of_field`: the same shot with no depth of field, then focused far, mid and near.
 - {doc}`camera_profiles`: the profile file, its other fields and the tone mappers.
 - {doc}`image_quality`: anti-aliasing and sampling.
