@@ -97,14 +97,10 @@ jobs:
         with:
           python-version: ${{ env.PYTHON_VERSION }}
 
-      # Mirrors the apollo-genesis-plugin "Tests" workflow: Genesis touches
-      # OpenGL during scene setup even when the actual render goes through
-      # the Nyx Vulkan path, so the Mesa userspace libs need to be present.
-      - name: Install Mesa OpenGL driver
-        run: |
-          sudo add-apt-repository -y ppa:kisak/kisak-mesa
-          sudo apt-get update
-          sudo apt-get install -y libglu1-mesa libegl-mesa0 libgl1-mesa-dev
+      # Same as the nyx-genesis-plugin "Tests" workflow: the runner image already has the NVIDIA Vulkan driver and Mesa.
+      # The kisak Mesa PPA is left out: with its Mesa 26.3.2 every example aborted when the renderer started.
+      - name: Install libGLU
+        run: sudo apt-get install -y libglu1-mesa
 
       - name: Install docs requirements
         working-directory: src
