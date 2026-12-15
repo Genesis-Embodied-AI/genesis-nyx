@@ -48,8 +48,21 @@ The plugin maps `genesis.surfaces.*` to a single Disney-style PBR slot.
 | `Plastic`, `Rough`, `Smooth`, `Default`, `BSDF` | ✅ | Generic PBR. A `BSDF` with `specular_trans > 0` transmits with that factor and its `ior`, unless its `metallic` is 1; `diffuse_trans` is dropped. |
 | `Metal` (incl. `Gold`, `Copper`, `Iron`, …) | ✅ | 8 named metals via a color lookup; no spectral complex IOR. |
 | `Emission` | ⚠️ | Emission is set, but the surface's base albedo is forced to black and metalness to 1.0 — emissive geometry reads as self-lit only. |
-| `Glass`, `Water` | ⚠️ | Refractive: full transmission with the surface `ior` and roughness, the colour tints the transmitted light. A closed mesh refracts as a solid volume, a `Plane` or a `double_sided` surface as a thin wall. `subsurface` and `thickness` are dropped, and no absorption is derived from the colour. |
+| `Glass`, `Water` | ⚠️ | Refractive: full transmission with the surface `ior` and roughness, the colour tints the transmitted light. A closed mesh refracts as a solid volume, a `Plane` or a `double_sided` surface as a thin wall, see [Refraction models](#refraction-models). `subsurface` and `thickness` are dropped, and no absorption is derived from the colour. |
 | `Collision` | ✅ | Treated as plastic. |
+
+### Refraction models
+
+Nyx picks how a transmissive material refracts from its thickness and its sidedness. An open mesh (a quad, a plane) is a wall, thin or thick; a closed mesh is a volume.
+
+| Model | Thickness | Sidedness | Genesis surface | glTF material |
+|---|---|---|---|---|
+| Thin wall: a sheet with no inside | 0 or unset | either | `Glass`, `Water` or a transmissive `BSDF` on a `Plane`, or with `double_sided=True` | `KHR_materials_transmission` without a `KHR_materials_volume` `thicknessFactor` |
+| Thick wall: the surface refracts as a slab of that thickness, so a quad behaves like a box built on it | > 0 | double | ❌ no Genesis surface produces it | `thicknessFactor` > 0 and `doubleSided` |
+| Closed volume: the mesh bounds the medium, Nyx traces to the exit face and derives the thickness from it | > 0 | single | Any other `Glass`, `Water` or transmissive `BSDF` | `thicknessFactor` > 0, single sided |
+
+- A closed volume needs a closed mesh: on an open one the exit trace misses.
+- A transmissive Genesis surface set on a `.glb` / `.gltf` mesh replaces the thickness and the sidedness of the file, so the model of the file is lost.
 
 ### PBR properties
 
