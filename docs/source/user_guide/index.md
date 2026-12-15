@@ -30,6 +30,7 @@ examples/object_picking
 examples/multi_camera_multi_env
 examples/glass
 examples/dynamic_texture
+examples/runtime_lights
 ```
 
 ```{toctree}

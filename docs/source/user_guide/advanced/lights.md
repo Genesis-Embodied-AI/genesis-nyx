@@ -165,6 +165,8 @@ rgb = cam.read().rgb
 - The change applies to every environment and every camera, on the next render.
 - The number of lights is fixed at build. To add a light later, declare it at build with an `intensity` of 0; to remove one, set its `intensity` to 0.
 
+The {doc}`runtime lights example <../examples/runtime_lights>` moves and fades three lamps this way.
+
 This makes per-episode lighting randomization possible without rebuilding the scene. The lights are shared by all environments: two environments cannot have different lights in the same frame.
 
 ## Lifecycle and constraints
