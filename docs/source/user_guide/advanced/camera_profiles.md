@@ -28,7 +28,7 @@ cam = scene.add_sensor(NyxCameraOptions(
 ))
 ```
 
-Relative paths are resolved against the working directory of the Genesis process; prefer absolute paths. Nyx reads a profile whatever its extension: the profile shipped with `gs-nyx` 0.1.12 still carries the former `.json` one.
+Relative paths are resolved against the working directory of the Genesis process; prefer absolute paths. Nyx reads a profile whatever its extension: the profile shipped with `gs-nyx` 0.1.12 and below still carries the former `.json` one.
 
 ## Building a profile in Python
 
