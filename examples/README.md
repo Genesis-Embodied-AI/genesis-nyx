@@ -23,3 +23,4 @@ python examples/01_hello_nyx.py
 | [`06_object_picking.py`](06_object_picking.py) | Casting rays through pixels with `NyxCameraSensor.pick_pixel` to identify hit entities and world positions |
 | [`07_multi_camera_multi_env.py`](07_multi_camera_multi_env.py) | Two cameras across four parallel envs, returning a batched `(N_ENVS, H, W, 3)` tensor per `read()` |
 | [`08_glass.py`](08_glass.py) | The three transmission models of glass and absorption, on a striped backdrop |
+| [`09_dynamic_texture.py`](09_dynamic_texture.py) | An albedo screen and an emissive screen written every frame with `set_texture`, across four parallel envs, recorded to an MP4 |

@@ -103,5 +103,6 @@ The alpha written to a dynamic texture does not by itself make its surface trans
 
 ## See also
 
+- {doc}`../examples/dynamic_texture`: an albedo screen and an emissive screen written every frame.
 - {doc}`materials`: opacity modes.
 - {doc}`../supported_features`: status of every texture slot.
