@@ -66,6 +66,7 @@ NyxCameraSharedMetadata
       ~NyxCameraSharedMetadata.camera_defs
       ~NyxCameraSharedMetadata.image_cache
       ~NyxCameraSharedMetadata.last_render_timestep
+      ~NyxCameraSharedMetadata.lights_dirty
       ~NyxCameraSharedMetadata.renderer
       ~NyxCameraSharedMetadata.scene_description_export_path
       ~NyxCameraSharedMetadata.scene_exporter

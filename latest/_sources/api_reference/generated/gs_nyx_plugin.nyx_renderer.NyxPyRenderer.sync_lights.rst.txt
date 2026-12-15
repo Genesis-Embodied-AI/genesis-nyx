@@ -1,0 +1,7 @@
+
+sync\_lights
+============
+
+.. currentmodule:: gs_nyx_plugin.nyx_renderer
+
+.. automethod:: NyxPyRenderer.sync_lights

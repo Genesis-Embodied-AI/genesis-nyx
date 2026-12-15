@@ -28,6 +28,7 @@ EExternalMemoryHandleType
       ~EExternalMemoryHandleType.OpaqueFd
       ~EExternalMemoryHandleType.OpaqueWin32
       ~EExternalMemoryHandleType.D3D12Heap
+      ~EExternalMemoryHandleType.MetalBuffer
       ~EExternalMemoryHandleType.Count
    
    

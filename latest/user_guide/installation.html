@@ -33,7 +33,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=4b7455de" />
   
   <!-- So that users can add custom icons -->
@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
 
-    <script src="../_static/documentation_options.js?v=8618f531"></script>
+    <script src="../_static/documentation_options.js?v=297ad043"></script>
     <script src="../_static/doctools.js?v=9a2dae69"></script>
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -51,14 +51,14 @@
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
     <script src="../_static/togglebutton.js?v=b8b12719"></script>
-    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/installation';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.17.1';
-        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://genesis-embodied-ai.github.io/nyx-for-genesis/_static/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.9';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://genesis-embodied-ai.github.io/genesis-nyx/_static/version_switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.12';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -69,7 +69,7 @@
     <link rel="prev" title="User guide" href="index.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.9" />
+  <meta name="docsearch:version" content="0.1.12" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -365,6 +365,7 @@
 <li class="toctree-l1"><a class="reference internal" href="quickstart.html">Quickstart</a></li>
 <li class="toctree-l1"><a class="reference internal" href="concepts.html">Concepts</a></li>
 <li class="toctree-l1"><a class="reference internal" href="supported_features.html">Supported features</a></li>
+<li class="toctree-l1"><a class="reference internal" href="known_limitations.html">Known limitations</a></li>
 <li class="toctree-l1"><a class="reference internal" href="known_issues.html">Known issues</a></li>
 <li class="toctree-l1"><a class="reference internal" href="changelog.html">Changelog</a></li>
 </ul>
@@ -377,12 +378,22 @@
 <li class="toctree-l1"><a class="reference internal" href="examples/gaussian_splat.html">Gaussian splat</a></li>
 <li class="toctree-l1"><a class="reference internal" href="examples/object_picking.html">Object picking</a></li>
 <li class="toctree-l1"><a class="reference internal" href="examples/multi_camera_multi_env.html">Multiple cameras and parallel environments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/glass.html">Glass</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/dynamic_texture.html">Dynamic texture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/runtime_lights.html">Runtime lights</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/depth_of_field.html">Depth of field</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Advanced topics</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="advanced/sensor_lifecycle.html">Sensor lifecycle</a></li>
-<li class="toctree-l1"><a class="reference internal" href="advanced/gpu_backends.html">GPU backends: CUDA and ROCm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advanced/gpu_backends.html">GPU backends: CUDA, ROCm and Metal</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advanced/render_modes.html">Render modes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advanced/image_quality.html">Image quality and performance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advanced/materials.html">Materials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advanced/gltf_import.html">glTF import</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advanced/dynamic_textures.html">Dynamic textures</a></li>
 <li class="toctree-l1"><a class="reference internal" href="advanced/camera_profiles.html">Camera profiles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advanced/depth_of_field.html">Depth of field</a></li>
 <li class="toctree-l1"><a class="reference internal" href="advanced/lights.html">Lights</a></li>
 <li class="toctree-l1"><a class="reference internal" href="advanced/environment_maps.html">Environment maps</a></li>
 <li class="toctree-l1"><a class="reference internal" href="advanced/splats.html">Gaussian splats</a></li>
@@ -452,11 +463,11 @@
 <section id="requirements">
 <h2>Requirements<a class="headerlink" href="#requirements" title="Link to this heading">#</a></h2>
 <ul class="simple">
-<li><p>Python 3.10, 3.11, 3.12, or 3.13</p></li>
-<li><p>Windows 11, or x86-64 Linux (validated on Ubuntu 22.04; manylinux 2.34+ wheels)</p></li>
-<li><p><a class="reference external" href="https://genesis-world.readthedocs.io/">Genesis World</a> 1.4.x (installed automatically by the plugin)</p></li>
-<li><p>A GPU build of PyTorch that matches your GPU vendor (see below). PyTorch is <strong>not</strong> installed automatically: Genesis leaves the choice of CUDA / ROCm variant to you.</p></li>
-<li><p>A GPU and driver exposing the Vulkan ray-tracing extensions (<code class="docutils literal notranslate"><span class="pre">VK_KHR_acceleration_structure</span></code>, <code class="docutils literal notranslate"><span class="pre">VK_KHR_ray_query</span></code>, <code class="docutils literal notranslate"><span class="pre">VK_KHR_ray_tracing_pipeline</span></code>). Nyx renders through Vulkan and hands its frame buffers to PyTorch through the compute API of your torch build.</p></li>
+<li><p>Python 3.12 or 3.13</p></li>
+<li><p>Windows 11, x86-64 Linux (validated on Ubuntu 22.04; manylinux 2.34+ wheels), or macOS 26 or later on Apple silicon</p></li>
+<li><p><a class="reference external" href="https://genesis-world.readthedocs.io/">Genesis World</a> 1.6.x (installed automatically by the plugin)</p></li>
+<li><p>A build of PyTorch that matches your GPU vendor (see below). PyTorch is <strong>not</strong> installed automatically: Genesis leaves the choice of CUDA / ROCm variant to you.</p></li>
+<li><p>On Windows and Linux, a GPU and driver exposing the Vulkan ray-tracing extensions (<code class="docutils literal notranslate"><span class="pre">VK_KHR_acceleration_structure</span></code>, <code class="docutils literal notranslate"><span class="pre">VK_KHR_ray_query</span></code>, <code class="docutils literal notranslate"><span class="pre">VK_KHR_ray_tracing_pipeline</span></code>). Nyx renders through Vulkan there and hands its frame buffers to PyTorch through the compute API of your torch build. On macOS Nyx renders through Metal.</p></li>
 </ul>
 <section id="supported-gpus">
 <h3>Supported GPUs<a class="headerlink" href="#supported-gpus" title="Link to this heading">#</a></h3>
@@ -479,13 +490,18 @@
 <td><p><code class="docutils literal notranslate"><span class="pre">torch</span></code> ROCm wheel (ROCm 6.x or 7.x)</p></td>
 <td><p>Radeon GPUs with hardware ray tracing (RDNA 2 or newer) that are on the ROCm support list. Validated on Windows 11 and Linux. On Linux the system <code class="docutils literal notranslate"><span class="pre">libdrm</span></code> / <code class="docutils literal notranslate"><span class="pre">libdrm_amdgpu</span></code> libraries must be present; the wheel preloads them at interpreter start. On Windows the wheel ships the HIP SDK runtime it needs.</p></td>
 </tr>
+<tr class="row-even"><td><p>Apple</p></td>
+<td><p>Metal</p></td>
+<td><p>default <code class="docutils literal notranslate"><span class="pre">torch</span></code> wheel</p></td>
+<td><p>Apple silicon on macOS 26 or later. Nyx shares its buffers with torch’s Metal (<code class="docutils literal notranslate"><span class="pre">mps</span></code>) device.</p></td>
+</tr>
 </tbody>
 </table>
 </div>
-<p>ROCm support is new in <code class="docutils literal notranslate"><span class="pre">gs-nyx</span></code> 0.1.9 / <code class="docutils literal notranslate"><span class="pre">gs-nyx-plugin</span></code> 0.1.10 and is validated on both Windows 11 and Linux. The renderer no longer bundles a CUDA runtime: the only compute API it talks to is the one already loaded by PyTorch, so a ROCm torch build drives AMD GPUs and a CUDA torch build drives NVIDIA GPUs with no change in user code. See <a class="reference internal" href="advanced/gpu_backends.html"><span class="doc">GPU backends: CUDA and ROCm</span></a> for how the GPU is picked and paired with torch.</p>
+<p>ROCm is validated on both Windows 11 and Linux. The renderer bundles no CUDA runtime: the only compute API it talks to is the one already loaded by PyTorch, so a ROCm torch build drives AMD GPUs and a CUDA torch build drives NVIDIA GPUs with no change in user code. macOS wheels are new in <code class="docutils literal notranslate"><span class="pre">gs-nyx</span></code> 0.1.11. See <a class="reference internal" href="advanced/gpu_backends.html"><span class="doc">GPU backends: CUDA, ROCm and Metal</span></a> for how the GPU is picked and paired with torch.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>Nyx cannot fall back to a CPU renderer. A CPU-only PyTorch build fails at <code class="docutils literal notranslate"><span class="pre">scene.build()</span></code> with <code class="docutils literal notranslate"><span class="pre">NyxCameraSensor</span> <span class="pre">requires</span> <span class="pre">a</span> <span class="pre">GPU</span> <span class="pre">torch</span> <span class="pre">build</span> <span class="pre">(CUDA</span> <span class="pre">or</span> <span class="pre">ROCm)</span></code>.</p>
+<p>Nyx cannot fall back to a CPU renderer. On Windows and Linux a CPU-only PyTorch build fails at <code class="docutils literal notranslate"><span class="pre">scene.build()</span></code> with <code class="docutils literal notranslate"><span class="pre">NyxCameraSensor</span> <span class="pre">requires</span> <span class="pre">a</span> <span class="pre">GPU</span> <span class="pre">torch</span> <span class="pre">build</span> <span class="pre">(CUDA</span> <span class="pre">or</span> <span class="pre">ROCm)</span></code>.</p>
 </div>
 </section>
 </section>
@@ -499,6 +515,9 @@ pip<span class="w"> </span>install<span class="w"> </span>torch<span class="w"> 
 
 <span class="c1"># AMD, ROCm 6.4</span>
 pip<span class="w"> </span>install<span class="w"> </span>torch<span class="w"> </span>--index-url<span class="w"> </span>https://download.pytorch.org/whl/rocm6.4
+
+<span class="c1"># macOS, the default wheel</span>
+pip<span class="w"> </span>install<span class="w"> </span>torch
 </pre></div>
 </div>
 </section>
@@ -507,9 +526,9 @@ pip<span class="w"> </span>install<span class="w"> </span>torch<span class="w"> 
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>gs-nyx-plugin
 </pre></div>
 </div>
-<p>This installs <code class="docutils literal notranslate"><span class="pre">gs-nyx</span></code>, <code class="docutils literal notranslate"><span class="pre">genesis-world</span></code> (1.4.x), <code class="docutils literal notranslate"><span class="pre">numpy</span></code> and <code class="docutils literal notranslate"><span class="pre">pydantic</span></code> as dependencies.</p>
+<p>This installs <code class="docutils literal notranslate"><span class="pre">gs-nyx</span></code>, <code class="docutils literal notranslate"><span class="pre">genesis-world</span></code> (1.6.x), <code class="docutils literal notranslate"><span class="pre">numpy</span></code> and <code class="docutils literal notranslate"><span class="pre">pydantic</span></code> as dependencies.</p>
 <p>To pin a specific version (recommended for reproducibility):</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"gs-nyx-plugin==0.1.10"</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"gs-nyx-plugin==0.1.13"</span>
 </pre></div>
 </div>
 </section>
@@ -530,7 +549,7 @@ pip<span class="w"> </span>install<span class="w"> </span>torch<span class="w"> 
 <span class="nb">print</span><span class="p">(</span><span class="s2">"GPU backend:"</span><span class="p">,</span> <span class="s2">"ROCm"</span> <span class="k">if</span> <span class="n">torch</span><span class="o">.</span><span class="n">version</span><span class="o">.</span><span class="n">hip</span> <span class="k">else</span> <span class="s2">"CUDA"</span><span class="p">,</span> <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">is_available</span><span class="p">())</span>
 </pre></div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">torch.cuda.is_available()</span></code> must print <code class="docutils literal notranslate"><span class="pre">True</span></code> on both vendors: PyTorch exposes ROCm devices through the same <code class="docutils literal notranslate"><span class="pre">torch.cuda</span></code> namespace. If it prints <code class="docutils literal notranslate"><span class="pre">False</span></code>, the installed torch is a CPU build, or the driver is missing.</p>
+<p><code class="docutils literal notranslate"><span class="pre">torch.cuda.is_available()</span></code> must print <code class="docutils literal notranslate"><span class="pre">True</span></code> on both vendors: PyTorch exposes ROCm devices through the same <code class="docutils literal notranslate"><span class="pre">torch.cuda</span></code> namespace. If it prints <code class="docutils literal notranslate"><span class="pre">False</span></code>, the installed torch is a CPU build, or the driver is missing. On macOS check <code class="docutils literal notranslate"><span class="pre">torch.backends.mps.is_available()</span></code> instead.</p>
 <p>For a full end-to-end check, run the smallest example:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>examples/01_hello_nyx.py
 </pre></div>
@@ -572,8 +591,8 @@ pip<span class="w"> </span>install<span class="w"> </span>torch<span class="w"> 
 <td><p>Set <code class="docutils literal notranslate"><span class="pre">gpu_vendor</span></code> so Nyx renders on the vendor your torch build drives.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">RuntimeError</span></code> from <code class="docutils literal notranslate"><span class="pre">NyxRenderer.startup</span></code></p></td>
-<td><p>No usable Vulkan device. The log line above it names the cause.</p></td>
-<td><p>Check <code class="docutils literal notranslate"><span class="pre">vulkaninfo</span></code> lists your GPU and that the driver exposes ray tracing.</p></td>
+<td><p>No usable graphics device. The log line above it names the cause.</p></td>
+<td><p>On Windows and Linux, check <code class="docutils literal notranslate"><span class="pre">vulkaninfo</span></code> lists your GPU and that the driver exposes ray tracing.</p></td>
 </tr>
 </tbody>
 </table>

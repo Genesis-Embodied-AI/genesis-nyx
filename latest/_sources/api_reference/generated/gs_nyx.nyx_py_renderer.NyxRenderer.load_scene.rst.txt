@@ -1,0 +1,7 @@
+
+load\_scene
+===========
+
+.. currentmodule:: gs_nyx.nyx_py_renderer
+
+.. automethod:: NyxRenderer.load_scene

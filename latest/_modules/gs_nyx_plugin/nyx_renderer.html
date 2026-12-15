@@ -32,7 +32,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=9c3e77be" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=4b7455de" />
   
   <!-- So that users can add custom icons -->
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
 
-    <script src="../../_static/documentation_options.js?v=8618f531"></script>
+    <script src="../../_static/documentation_options.js?v=297ad043"></script>
     <script src="../../_static/doctools.js?v=9a2dae69"></script>
     <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -50,14 +50,14 @@
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
     <script src="../../_static/togglebutton.js?v=b8b12719"></script>
-    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script>DOCUMENTATION_OPTIONS.pagename = '_modules/gs_nyx_plugin/nyx_renderer';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.17.1';
-        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://genesis-embodied-ai.github.io/nyx-for-genesis/_static/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.9';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://genesis-embodied-ai.github.io/genesis-nyx/_static/version_switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.12';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -66,7 +66,7 @@
     <link rel="search" title="Search" href="../../search.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.9" />
+  <meta name="docsearch:version" content="0.1.12" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -408,28 +408,28 @@
         <span class="s2">"'torch' module not available. Please install pytorch manually: https://pytorch.org/get-started/locally/"</span>
     <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">e</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">NamedTuple</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">quadrants</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">qd</span>
 
 <span class="c1"># Internal imports</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">genesis</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gs</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">genesis.utils.geom</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gu</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">genesis.utils.misc</span><span class="w"> </span><span class="kn">import</span> <span class="n">qd_to_torch</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">genesis.engine.render_context</span><span class="w"> </span><span class="kn">import</span> <span class="n">DynamicMesh</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">genesis.engine.state_change</span><span class="w"> </span><span class="kn">import</span> <span class="n">StateChange</span><span class="p">,</span> <span class="n">Tracker</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">gs_nyx</span><span class="w"> </span><span class="kn">import</span> <span class="n">nyx_py_renderer</span> <span class="k">as</span> <span class="n">npr</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">gs_nyx</span><span class="w"> </span><span class="kn">import</span> <span class="n">nyx_py_sdk</span> <span class="k">as</span> <span class="n">nps</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">gs_nyx.nyx_external_memory</span><span class="w"> </span><span class="kn">import</span> <span class="n">NyxExternalMemoryImporter</span>
 
 <span class="c1"># Relative imports</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">.nyx_scene_utils</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
-    <span class="n">_particle_solver_radius</span><span class="p">,</span>
-    <span class="n">is_mpm_recon_entity</span><span class="p">,</span>
-    <span class="n">is_mpm_visual_entity</span><span class="p">,</span>
-    <span class="n">is_sph_recon_entity</span><span class="p">,</span>
-    <span class="n">particle_recon_budget</span><span class="p">,</span>
-<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">nyx_entity_utils</span> <span class="k">as</span> <span class="n">entity_utils</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">nyx_recon_utils</span> <span class="k">as</span> <span class="n">recon_utils</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">nyx_scene_utils</span> <span class="k">as</span> <span class="n">scene_utils</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">nyx_texture_utils</span> <span class="k">as</span> <span class="n">texture_utils</span>
 
 <span class="c1"># Aliases</span>
 <span class="n">NyxRenderer</span> <span class="o">=</span> <span class="n">npr</span><span class="o">.</span><span class="n">NyxRenderer</span>
 <span class="n">BridgeStartupParams</span> <span class="o">=</span> <span class="n">npr</span><span class="o">.</span><span class="n">BridgeStartupParams</span>
-<span class="n">BridgeUpdateDesc</span> <span class="o">=</span> <span class="n">npr</span><span class="o">.</span><span class="n">BridgeUpdateDesc</span>
+<span class="n">BridgeSceneDesc</span> <span class="o">=</span> <span class="n">npr</span><span class="o">.</span><span class="n">BridgeSceneDesc</span>
 <span class="n">EBridgeBuffer</span> <span class="o">=</span> <span class="n">npr</span><span class="o">.</span><span class="n">EBridgeBuffer</span>
 <span class="n">ERenderMode</span> <span class="o">=</span> <span class="n">npr</span><span class="o">.</span><span class="n">ERenderMode</span>
 <span class="n">EDebugView</span> <span class="o">=</span> <span class="n">npr</span><span class="o">.</span><span class="n">EDebugView</span>
@@ -439,6 +439,26 @@
 <span class="c1"># documented in gs_nyx.nyx_py_renderer and re-stubbing them here would create</span>
 <span class="c1"># duplicate cross-reference targets in the Sphinx inventory.</span>
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"NyxPyRenderer"</span><span class="p">,</span> <span class="s2">"entity_to_uuid"</span><span class="p">,</span> <span class="s2">"uuid_to_entity"</span><span class="p">]</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">_DynamicTextureSlot</span><span class="p">(</span><span class="n">NamedTuple</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Per-texture bookkeeping for a Genesis dynamic texture drawn by Nyx (see :mod:`.nyx_texture_utils`)."""</span>
+
+    <span class="n">vgeom</span><span class="p">:</span> <span class="nb">object</span>  <span class="c1"># Visual geom showing the texture</span>
+    <span class="n">texture</span><span class="p">:</span> <span class="nb">object</span>  <span class="c1"># genesis.engine.render_context.TextureVariants</span>
+    <span class="c1"># Layers of the variant images, followed by the batched image of each env when the texture has one</span>
+    <span class="n">num_variants</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">num_layers</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="c1"># The writes, resets and variant picks of the texture since the last sync</span>
+    <span class="n">tracker</span><span class="p">:</span> <span class="n">Tracker</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_env_layers</span><span class="p">(</span><span class="n">slot</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Layer of a dynamic texture each env shows, as Nyx takes it: its variant, or its batched image for -1."""</span>
+    <span class="n">variants_idx</span> <span class="o">=</span> <span class="n">slot</span><span class="o">.</span><span class="n">texture</span><span class="o">.</span><span class="n">variants_idx</span>
+    <span class="n">envs</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">variants_idx</span><span class="p">),</span> <span class="n">device</span><span class="o">=</span><span class="n">variants_idx</span><span class="o">.</span><span class="n">device</span><span class="p">)</span>
+    <span class="n">env_layers</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">variants_idx</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">,</span> <span class="n">variants_idx</span><span class="p">,</span> <span class="n">slot</span><span class="o">.</span><span class="n">num_variants</span> <span class="o">+</span> <span class="n">envs</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">env_layers</span><span class="o">.</span><span class="n">cpu</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">uint32</span><span class="p">)</span>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">_ReconSlot</span><span class="p">(</span><span class="n">NamedTuple</span><span class="p">):</span>
@@ -458,7 +478,6 @@
     <span class="n">max_triangles</span><span class="p">:</span> <span class="nb">int</span>  <span class="c1"># Pre-allocated triangle budget</span>
 
 
-<span class="c1"># ========================== Utility Functions ==========================</span>
 <div class="viewcode-block" id="entity_to_uuid">
 <a class="viewcode-back" href="../../api_reference/generated/gs_nyx_plugin.nyx_renderer.entity_to_uuid.html#gs_nyx_plugin.nyx_renderer.entity_to_uuid">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">entity_to_uuid</span><span class="p">(</span><span class="n">pair_list</span><span class="p">,</span> <span class="n">entity</span><span class="p">):</span>
@@ -516,7 +535,6 @@
 
 
 
-<span class="c1"># ========================== Nyx Renderer ==========================</span>
 <div class="viewcode-block" id="NyxPyRenderer">
 <a class="viewcode-back" href="../../api_reference/generated/gs_nyx_plugin.nyx_renderer.NyxPyRenderer.html#gs_nyx_plugin.nyx_renderer.NyxPyRenderer">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">NyxPyRenderer</span><span class="p">:</span>
@@ -563,7 +581,7 @@
 
 <span class="sd">    Every tensor the renderer hands out lives on :attr:`device`, the torch</span>
 <span class="sd">    device paired with the GPU Nyx renders on, whichever compute API</span>
-<span class="sd">    (CUDA or HIP) the torch build drives it with.</span>
+<span class="sd">    (CUDA, HIP or Metal) the torch build drives it with.</span>
 <span class="sd">    """</span>
 
 <div class="viewcode-block" id="NyxPyRenderer.__init__">
@@ -571,7 +589,7 @@
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">scene</span><span class="p">,</span>
-        <span class="n">scene_file_path</span><span class="p">,</span>
+        <span class="n">scene_asset</span><span class="p">,</span>
         <span class="n">max_width</span><span class="p">,</span>
         <span class="n">max_height</span><span class="p">,</span>
         <span class="n">n_envs</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
@@ -592,9 +610,10 @@
 <span class="sd">        scene : genesis.Scene</span>
 <span class="sd">            The built Genesis scene. Its solvers (rigid / FEM / PBD / MPM) are</span>
 <span class="sd">            queried for geometry counts and per-step state.</span>
-<span class="sd">        scene_file_path : str</span>
-<span class="sd">            Path to the Nyx scene-description JSON produced by</span>
-<span class="sd">            :class:`NyxSceneExporter`. Loaded once during :meth:`build`.</span>
+<span class="sd">        scene_asset : gs_nyx.nyx_py_sdk.SceneAsset</span>
+<span class="sd">            The scene built by :class:`NyxSceneExporter`, handed to the renderer</span>
+<span class="sd">            and loaded once during :meth:`build`. Its root folder points at the</span>
+<span class="sd">            asset root the scene's relative paths resolve against.</span>
 <span class="sd">        max_width, max_height : int</span>
 <span class="sd">            Maximum viewport size in pixels. Nyx pre-allocates framebuffers up</span>
 <span class="sd">            to this size; cameras with smaller resolutions render into a</span>
@@ -627,7 +646,7 @@
         <span class="c1"># Keep track of the parameters.</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_scene</span> <span class="o">=</span> <span class="n">scene</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_visualizer</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_scene</span><span class="o">.</span><span class="n">visualizer</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_scene_file_path</span> <span class="o">=</span> <span class="n">scene_file_path</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_scene_asset</span> <span class="o">=</span> <span class="n">scene_asset</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_max_width</span> <span class="o">=</span> <span class="n">max_width</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_max_height</span> <span class="o">=</span> <span class="n">max_height</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_n_envs</span> <span class="o">=</span> <span class="n">n_envs</span>
@@ -686,6 +705,12 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">_importer</span><span class="p">:</span> <span class="n">NyxExternalMemoryImporter</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_imports</span><span class="p">:</span> <span class="nb">list</span> <span class="o">=</span> <span class="p">[]</span>
 
+        <span class="c1"># Dynamic textures, in the order of the visual geoms showing them, their staging views, and the</span>
+        <span class="c1"># layer of each env still to hand Nyx, None once it has it</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_dynamic_textures</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">_DynamicTextureSlot</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_dynamic_texture_views</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_dynamic_texture_env_layers</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+
         <span class="c1"># Packed color output filled by render_batch, viewed per camera as (n_envs, H, W, 3)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_color_output</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_camera_views</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
@@ -706,11 +731,11 @@
         <span class="c1"># Render vertices, not simulated ones: texture seams and co-located</span>
         <span class="c1"># visual geoms duplicate a simulated vertex so that each render vertex</span>
         <span class="c1"># carries its own UVs.</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_fem_solver</span><span class="o">.</span><span class="n">n_vverts</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_fem_solver</span><span class="o">.</span><span class="n">is_active</span> <span class="k">else</span> <span class="mi">0</span>
+        <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="n">e</span><span class="o">.</span><span class="n">n_vverts</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_fem_solver</span><span class="o">.</span><span class="n">entities</span><span class="p">)</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">_num_fem_tris</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_fem_solver</span><span class="o">.</span><span class="n">n_vfaces</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_fem_solver</span><span class="o">.</span><span class="n">is_active</span> <span class="k">else</span> <span class="mi">0</span>
+        <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="n">e</span><span class="o">.</span><span class="n">n_vfaces</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_fem_solver</span><span class="o">.</span><span class="n">entities</span><span class="p">)</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">_num_fem_entities</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
@@ -718,11 +743,11 @@
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">_num_pbd_verts</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_pbd_solver</span><span class="o">.</span><span class="n">n_vverts</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_pbd_solver</span><span class="o">.</span><span class="n">is_active</span> <span class="k">else</span> <span class="mi">0</span>
+        <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="n">e</span><span class="o">.</span><span class="n">n_vverts</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_pbd_solver</span><span class="o">.</span><span class="n">entities</span><span class="p">)</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">_num_pbd_tris</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_pbd_solver</span><span class="o">.</span><span class="n">n_vfaces</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_pbd_solver</span><span class="o">.</span><span class="n">is_active</span> <span class="k">else</span> <span class="mi">0</span>
+        <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="n">e</span><span class="o">.</span><span class="n">n_vfaces</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_pbd_solver</span><span class="o">.</span><span class="n">entities</span><span class="p">)</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">_num_pbd_entities</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
@@ -735,11 +760,11 @@
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">_mpm_visual_entity_list</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">:</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_mpm_entities</span><span class="p">(</span><span class="n">is_mpm_visual_entity</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_mpm_entities</span><span class="p">(</span><span class="n">entity_utils</span><span class="o">.</span><span class="n">is_mpm_visual</span><span class="p">)</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">_mpm_recon_entity_list</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">:</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_mpm_entities</span><span class="p">(</span><span class="n">is_mpm_recon_entity</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_mpm_entities</span><span class="p">(</span><span class="n">entity_utils</span><span class="o">.</span><span class="n">is_mpm_recon</span><span class="p">)</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">_num_mpm_visual_verts</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
@@ -765,7 +790,7 @@
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">_sph_recon_entity_list</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">:</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_sph_entities</span><span class="p">(</span><span class="n">is_sph_recon_entity</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_sph_entities</span><span class="p">(</span><span class="n">entity_utils</span><span class="o">.</span><span class="n">is_sph_recon</span><span class="p">)</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">_num_sph_recon_entities</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
@@ -805,28 +830,28 @@
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">_mpm_recon_verts_budget</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
         <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span>
-            <span class="n">particle_recon_budget</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_mpm_solver</span><span class="p">,</span> <span class="n">e</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+            <span class="n">recon_utils</span><span class="o">.</span><span class="n">budget</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_mpm_solver</span><span class="p">,</span> <span class="n">e</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
             <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_mpm_recon_entity_list</span>
         <span class="p">)</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">_mpm_recon_tris_budget</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
         <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span>
-            <span class="n">particle_recon_budget</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_mpm_solver</span><span class="p">,</span> <span class="n">e</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span>
+            <span class="n">recon_utils</span><span class="o">.</span><span class="n">budget</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_mpm_solver</span><span class="p">,</span> <span class="n">e</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span>
             <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_mpm_recon_entity_list</span>
         <span class="p">)</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">_sph_recon_verts_budget</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
         <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span>
-            <span class="n">particle_recon_budget</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_sph_solver</span><span class="p">,</span> <span class="n">e</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+            <span class="n">recon_utils</span><span class="o">.</span><span class="n">budget</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_sph_solver</span><span class="p">,</span> <span class="n">e</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
             <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_sph_recon_entity_list</span>
         <span class="p">)</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">_sph_recon_tris_budget</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
         <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span>
-            <span class="n">particle_recon_budget</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_sph_solver</span><span class="p">,</span> <span class="n">e</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span>
+            <span class="n">recon_utils</span><span class="o">.</span><span class="n">budget</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_sph_solver</span><span class="p">,</span> <span class="n">e</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span>
             <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_sph_recon_entity_list</span>
         <span class="p">)</span>
 
@@ -854,10 +879,10 @@
 
 <span class="sd">        1. Starts the Nyx native renderer with the configured viewport size,</span>
 <span class="sd">           render mode, and debug view.</span>
-<span class="sd">        2. Loads the scene description from ``scene_file_path``.</span>
-<span class="sd">        3. Allocates Nyx scene buffers sized for current geometry.</span>
-<span class="sd">        4. Imports the exported interop buffers as torch tensors.</span>
-<span class="sd">        5. Uploads the static deformable data (UVs, triangle indices) for</span>
+<span class="sd">        2. Loads the scene from the ``SceneAsset``, with the Nyx scene</span>
+<span class="sd">           buffers sized for the current geometry.</span>
+<span class="sd">        3. Imports the exported interop buffers as torch tensors.</span>
+<span class="sd">        4. Uploads the static deformable data (UVs, triangle indices) for</span>
 <span class="sd">           FEM / PBD / MPM-visual entities. MPM-recon meshes are streamed</span>
 <span class="sd">           per frame.</span>
 
@@ -899,8 +924,8 @@
         <span class="n">startup_params</span><span class="o">.</span><span class="n">maxViewportHeight</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_max_height</span>
         <span class="n">startup_params</span><span class="o">.</span><span class="n">openWindow</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_open_window</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_gpu_vendor</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">startup_params</span><span class="o">.</span><span class="n">pickStrategy</span> <span class="o">=</span> <span class="n">nps</span><span class="o">.</span><span class="n">EPickStrategy</span><span class="o">.</span><span class="n">VendorID</span>
-            <span class="n">startup_params</span><span class="o">.</span><span class="n">deviceData</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_gpu_vendor</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
+            <span class="n">startup_params</span><span class="o">.</span><span class="n">devicePickOptions</span><span class="o">.</span><span class="n">strategy</span> <span class="o">=</span> <span class="n">nps</span><span class="o">.</span><span class="n">EPickStrategy</span><span class="o">.</span><span class="n">VendorID</span>
+            <span class="n">startup_params</span><span class="o">.</span><span class="n">devicePickOptions</span><span class="o">.</span><span class="n">data</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_gpu_vendor</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_renderer</span><span class="o">.</span><span class="n">startup</span><span class="p">(</span><span class="n">startup_params</span><span class="p">)</span>
 
         <span class="c1"># Import on the GPU Nyx picked: the importer pairs the compute device with the renderer's device identity</span>
@@ -910,17 +935,45 @@
         <span class="p">)</span>
         <span class="c1"># The renderer's own tensors are created on self.device explicitly; selecting it as torch's</span>
         <span class="c1"># current device keeps the tensors user code creates next to the images by default.</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_importer</span><span class="o">.</span><span class="n">device_index</span> <span class="o">!=</span> <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">current_device</span><span class="p">():</span>
-            <span class="n">gs</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">"[NyxRenderer] Nyx renders on torch device </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_importer</span><span class="o">.</span><span class="n">device_index</span><span class="si">}</span><span class="s2">, selecting it."</span>
+        <span class="c1"># A Metal import has no device index: torch's Metal device is the one GPU of the system.</span>
+        <span class="n">device_index</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_importer</span><span class="o">.</span><span class="n">device_index</span>
+        <span class="k">if</span> <span class="n">device_index</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">device_index</span> <span class="o">!=</span> <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">current_device</span><span class="p">():</span>
+                <span class="n">gs</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">"[NyxRenderer] Nyx renders on torch device </span><span class="si">{</span><span class="n">device_index</span><span class="si">}</span><span class="s2">, selecting it."</span>
+                <span class="p">)</span>
+                <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">set_device</span><span class="p">(</span><span class="n">device_index</span><span class="p">)</span>
+
+        <span class="c1"># The dynamic textures of the visual geoms, whose images the Genesis render context holds</span>
+        <span class="k">for</span> <span class="n">vgeom</span><span class="p">,</span> <span class="n">texture</span> <span class="ow">in</span> <span class="n">texture_utils</span><span class="o">.</span><span class="n">dynamic_textures</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_rigid_solver</span><span class="p">):</span>
+            <span class="n">num_variants</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">texture</span><span class="o">.</span><span class="n">variants</span><span class="p">)</span>
+            <span class="n">num_batched</span> <span class="o">=</span> <span class="mi">0</span> <span class="k">if</span> <span class="n">texture</span><span class="o">.</span><span class="n">batched</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">len</span><span class="p">(</span><span class="n">texture</span><span class="o">.</span><span class="n">batched</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_dynamic_textures</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="n">_DynamicTextureSlot</span><span class="p">(</span>
+                    <span class="n">vgeom</span><span class="o">=</span><span class="n">vgeom</span><span class="p">,</span>
+                    <span class="n">texture</span><span class="o">=</span><span class="n">texture</span><span class="p">,</span>
+                    <span class="n">num_variants</span><span class="o">=</span><span class="n">num_variants</span><span class="p">,</span>
+                    <span class="n">num_layers</span><span class="o">=</span><span class="n">num_variants</span> <span class="o">+</span> <span class="n">num_batched</span><span class="p">,</span>
+                    <span class="n">tracker</span><span class="o">=</span><span class="n">texture</span><span class="o">.</span><span class="n">changelog</span><span class="o">.</span><span class="n">track</span><span class="p">(</span><span class="n">StateChange</span><span class="o">.</span><span class="n">VISUAL</span><span class="p">),</span>
+                <span class="p">)</span>
             <span class="p">)</span>
-            <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">set_device</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_importer</span><span class="o">.</span><span class="n">device_index</span><span class="p">)</span>
 
-        <span class="c1"># Load the scene from file (exported by NyxSceneExporter)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_renderer</span><span class="o">.</span><span class="n">load_scene_from_file</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_scene_file_path</span><span class="p">)</span>
+        <span class="c1"># Load the SceneAsset built by NyxSceneExporter, with the interop buffers sized by its description</span>
+        <span class="n">scene_desc</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_build_scene_desc</span><span class="p">(</span><span class="n">pair_list</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_renderer</span><span class="o">.</span><span class="n">load_scene</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_scene_asset</span><span class="p">,</span> <span class="n">scene_desc</span><span class="p">):</span>
+            <span class="n">gs</span><span class="o">.</span><span class="n">raise_exception</span><span class="p">(</span><span class="s2">"NyxRenderer: failed to load the scene."</span><span class="p">)</span>
 
-        <span class="c1"># Allocate the interop buffers based on geometry counts and import them</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_allocate_scene_buffers</span><span class="p">(</span><span class="n">pair_list</span><span class="p">)</span></div>
+        <span class="c1"># Import the interop buffers as torch tensors</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_import_interop_buffers</span><span class="p">()</span>
+
+        <span class="c1"># Upload static deformable data (UVs + indices) straight into Nyx's buffers</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_upload_static_deformable_data</span><span class="p">()</span>
+
+        <span class="c1"># Import the packed color output</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_import_color_output</span><span class="p">()</span>
+
+        <span class="c1"># Seed the layers of the dynamic textures, uploaded with the env picks by the next update_scene</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_import_dynamic_textures</span><span class="p">()</span></div>
 
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_log_mpm_entity_counts</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
@@ -928,16 +981,16 @@
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_mpm_solver</span><span class="o">.</span><span class="n">is_active</span><span class="p">:</span>
             <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">entity</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_mpm_visual_entities</span><span class="p">):</span>
                 <span class="n">name</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">entity</span><span class="p">,</span> <span class="s2">"name"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="ow">or</span> <span class="sa">f</span><span class="s2">"entity[</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">]"</span>
-                <span class="nb">print</span><span class="p">(</span>
+                <span class="n">gs</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
                     <span class="sa">f</span><span class="s2">"[NyxRenderer] MPM-visual '</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">': "</span>
                     <span class="sa">f</span><span class="s2">"n_vverts=</span><span class="si">{</span><span class="n">entity</span><span class="o">.</span><span class="n">n_vverts</span><span class="si">}</span><span class="s2">, n_vfaces=</span><span class="si">{</span><span class="n">entity</span><span class="o">.</span><span class="n">n_vfaces</span><span class="si">}</span><span class="s2">"</span>
                 <span class="p">)</span>
 
             <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">entity</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_mpm_recon_entity_list</span><span class="p">):</span>
                 <span class="n">name</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">entity</span><span class="p">,</span> <span class="s2">"name"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="ow">or</span> <span class="sa">f</span><span class="s2">"entity[</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">]"</span>
-                <span class="n">max_v</span><span class="p">,</span> <span class="n">max_t</span> <span class="o">=</span> <span class="n">particle_recon_budget</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_mpm_solver</span><span class="p">,</span> <span class="n">entity</span><span class="p">)</span>
-                <span class="n">backend</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">entity</span><span class="o">.</span><span class="n">surface</span><span class="p">,</span> <span class="s2">"recon_backend"</span><span class="p">,</span> <span class="s2">"openvdb"</span><span class="p">)</span>
-                <span class="nb">print</span><span class="p">(</span>
+                <span class="n">max_v</span><span class="p">,</span> <span class="n">max_t</span> <span class="o">=</span> <span class="n">recon_utils</span><span class="o">.</span><span class="n">budget</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_mpm_solver</span><span class="p">,</span> <span class="n">entity</span><span class="p">)</span>
+                <span class="n">backend</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_mpm_solver</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">vis</span><span class="o">.</span><span class="n">recon_backend</span>
+                <span class="n">gs</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
                     <span class="sa">f</span><span class="s2">"[NyxRenderer] MPM-recon  '</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">': budget verts=</span><span class="si">{</span><span class="n">max_v</span><span class="si">}</span><span class="s2">, "</span>
                     <span class="sa">f</span><span class="s2">"budget triangles=</span><span class="si">{</span><span class="n">max_t</span><span class="si">}</span><span class="s2">, backend='</span><span class="si">{</span><span class="n">backend</span><span class="si">}</span><span class="s2">'"</span>
                 <span class="p">)</span>
@@ -945,9 +998,9 @@
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_sph_solver</span><span class="o">.</span><span class="n">is_active</span><span class="p">:</span>
             <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">entity</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_sph_recon_entity_list</span><span class="p">):</span>
                 <span class="n">name</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">entity</span><span class="p">,</span> <span class="s2">"name"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="ow">or</span> <span class="sa">f</span><span class="s2">"entity[</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">]"</span>
-                <span class="n">max_v</span><span class="p">,</span> <span class="n">max_t</span> <span class="o">=</span> <span class="n">particle_recon_budget</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_sph_solver</span><span class="p">,</span> <span class="n">entity</span><span class="p">)</span>
-                <span class="n">backend</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">entity</span><span class="o">.</span><span class="n">surface</span><span class="p">,</span> <span class="s2">"recon_backend"</span><span class="p">,</span> <span class="s2">"openvdb"</span><span class="p">)</span>
-                <span class="nb">print</span><span class="p">(</span>
+                <span class="n">max_v</span><span class="p">,</span> <span class="n">max_t</span> <span class="o">=</span> <span class="n">recon_utils</span><span class="o">.</span><span class="n">budget</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_sph_solver</span><span class="p">,</span> <span class="n">entity</span><span class="p">)</span>
+                <span class="n">backend</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_sph_solver</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">vis</span><span class="o">.</span><span class="n">recon_backend</span>
+                <span class="n">gs</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
                     <span class="sa">f</span><span class="s2">"[NyxRenderer] SPH-recon  '</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">': budget verts=</span><span class="si">{</span><span class="n">max_v</span><span class="si">}</span><span class="s2">, "</span>
                     <span class="sa">f</span><span class="s2">"budget triangles=</span><span class="si">{</span><span class="n">max_t</span><span class="si">}</span><span class="s2">, backend='</span><span class="si">{</span><span class="n">backend</span><span class="si">}</span><span class="s2">'"</span>
                 <span class="p">)</span>
@@ -971,9 +1024,9 @@
         <span class="k">for</span> <span class="n">solver_name</span><span class="p">,</span> <span class="n">solver</span><span class="p">,</span> <span class="n">entity_list</span> <span class="ow">in</span> <span class="n">recon_targets</span><span class="p">:</span>
             <span class="k">if</span> <span class="ow">not</span> <span class="n">entity_list</span><span class="p">:</span>
                 <span class="k">continue</span>
-            <span class="n">radius</span> <span class="o">=</span> <span class="n">_particle_solver_radius</span><span class="p">(</span><span class="n">solver</span><span class="p">)</span>
+            <span class="n">radius</span> <span class="o">=</span> <span class="n">recon_utils</span><span class="o">.</span><span class="n">particle_radius</span><span class="p">(</span><span class="n">solver</span><span class="p">)</span>
             <span class="k">for</span> <span class="n">entity</span> <span class="ow">in</span> <span class="n">entity_list</span><span class="p">:</span>
-                <span class="n">backend</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">entity</span><span class="o">.</span><span class="n">surface</span><span class="p">,</span> <span class="s2">"recon_backend"</span><span class="p">,</span> <span class="s2">"openvdb"</span><span class="p">)</span>
+                <span class="n">backend</span> <span class="o">=</span> <span class="n">solver</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">vis</span><span class="o">.</span><span class="n">recon_backend</span>
                 <span class="k">try</span><span class="p">:</span>
                     <span class="n">particles_to_mesh</span><span class="p">(</span><span class="n">probe_positions</span><span class="p">,</span> <span class="n">radius</span><span class="p">,</span> <span class="n">backend</span><span class="p">)</span>
                 <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
@@ -985,46 +1038,90 @@
                         <span class="n">e</span><span class="p">,</span>
                     <span class="p">)</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">_allocate_scene_buffers</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">pair_list</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">"""Allocate Nyx scene buffers based on geometry counts."""</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_build_scene_desc</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">pair_list</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Return the description Nyx sizes the scene buffers from: the batch size and the driven references.</span>
 
-        <span class="c1"># Create the update description</span>
-        <span class="n">update_desc</span> <span class="o">=</span> <span class="n">BridgeUpdateDesc</span><span class="p">()</span>
+<span class="sd">        Nyx derives the rigid, deformable and camera counts from the references and the loaded SceneAsset.</span>
+<span class="sd">        """</span>
 
-        <span class="c1"># Determine number of cameras (from sensor definitions or Genesis visualizer)</span>
+        <span class="c1"># Create the scene description</span>
+        <span class="n">scene_desc</span> <span class="o">=</span> <span class="n">BridgeSceneDesc</span><span class="p">()</span>
+
+        <span class="c1"># Determine number of cameras (from sensor definitions or Genesis visualizer); Nyx reads them from the scene</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_camera_defs</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_num_cameras</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_camera_defs</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_num_cameras</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_cameras</span><span class="p">)</span>
-        <span class="n">update_desc</span><span class="o">.</span><span class="n">numCameras</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_num_cameras</span>
-
-        <span class="c1"># Rigid geometry</span>
-        <span class="n">update_desc</span><span class="o">.</span><span class="n">numRigidGeom</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_num_rigid_geoms</span>
-
-        <span class="c1"># Deformable counts (includes MPM budgets)</span>
-        <span class="n">update_desc</span><span class="o">.</span><span class="n">numDeformVertices</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_num_deform_verts</span>
-        <span class="n">update_desc</span><span class="o">.</span><span class="n">numDeformTriangles</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_num_deform_tris</span>
-        <span class="n">update_desc</span><span class="o">.</span><span class="n">numDeformObjects</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_num_deform_objs</span>
 
         <span class="c1"># All envs are uploaded and rendered together</span>
-        <span class="n">update_desc</span><span class="o">.</span><span class="n">numEnvs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_n_envs</span>
+        <span class="n">scene_desc</span><span class="o">.</span><span class="n">numEnvs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_n_envs</span>
 
         <span class="c1"># Build the reference table mapping geometry to UUIDs for Nyx</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_build_reference_table</span><span class="p">(</span><span class="n">update_desc</span><span class="p">,</span> <span class="n">pair_list</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_build_reference_table</span><span class="p">(</span><span class="n">scene_desc</span><span class="p">,</span> <span class="n">pair_list</span><span class="p">)</span>
 
-        <span class="c1"># Allocate the scene buffers in Nyx based on the update description. Imports of the previous</span>
-        <span class="c1"># buffers must be gone first: Nyx destroys the buffers behind them.</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_release_interop_buffers</span><span class="p">()</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_renderer</span><span class="o">.</span><span class="n">allocate_scene_buffers</span><span class="p">(</span><span class="n">update_desc</span><span class="p">)</span>
+        <span class="c1"># Dynamic textures, each targeting the material its vgeom draws in the instance of its entity</span>
+        <span class="n">scene_desc</span><span class="o">.</span><span class="n">dynamic_texture_resize</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_dynamic_textures</span><span class="p">))</span>
+        <span class="k">for</span> <span class="n">tex_idx</span><span class="p">,</span> <span class="n">slot</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_dynamic_textures</span><span class="p">):</span>
+            <span class="n">vgeom</span> <span class="o">=</span> <span class="n">slot</span><span class="o">.</span><span class="n">vgeom</span>
+            <span class="n">target</span> <span class="o">=</span> <span class="n">npr</span><span class="o">.</span><span class="n">SceneReference</span><span class="p">()</span>
+            <span class="n">target</span><span class="o">.</span><span class="n">targetUUID</span> <span class="o">=</span> <span class="n">entity_to_uuid</span><span class="p">(</span><span class="n">pair_list</span><span class="p">,</span> <span class="n">vgeom</span><span class="o">.</span><span class="n">entity</span><span class="p">)</span>
+            <span class="n">target</span><span class="o">.</span><span class="n">nodeName</span> <span class="o">=</span> <span class="n">scene_utils</span><span class="o">.</span><span class="n">node_name</span><span class="p">(</span><span class="n">vgeom</span><span class="p">)</span>
+            <span class="n">tex_desc</span> <span class="o">=</span> <span class="n">npr</span><span class="o">.</span><span class="n">DynamicTextureDesc</span><span class="p">()</span>
+            <span class="n">tex_desc</span><span class="o">.</span><span class="n">target</span> <span class="o">=</span> <span class="n">target</span>
+            <span class="n">material_index</span> <span class="o">=</span> <span class="n">texture_utils</span><span class="o">.</span><span class="n">material_index</span><span class="p">(</span><span class="n">vgeom</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">material_index</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">tex_desc</span><span class="o">.</span><span class="n">materialIndex</span> <span class="o">=</span> <span class="n">material_index</span>
+            <span class="n">tex_desc</span><span class="o">.</span><span class="n">type</span> <span class="o">=</span> <span class="n">texture_utils</span><span class="o">.</span><span class="n">texture_type</span><span class="p">(</span><span class="n">slot</span><span class="o">.</span><span class="n">texture</span><span class="p">)</span>
+            <span class="n">tex_desc</span><span class="o">.</span><span class="n">height</span><span class="p">,</span> <span class="n">tex_desc</span><span class="o">.</span><span class="n">width</span> <span class="o">=</span> <span class="n">slot</span><span class="o">.</span><span class="n">texture</span><span class="o">.</span><span class="n">variants</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="mi">3</span><span class="p">]</span>
+            <span class="n">tex_desc</span><span class="o">.</span><span class="n">numLayers</span> <span class="o">=</span> <span class="n">slot</span><span class="o">.</span><span class="n">num_layers</span>
+            <span class="n">scene_desc</span><span class="o">.</span><span class="n">set_dynamic_texture</span><span class="p">(</span><span class="n">tex_idx</span><span class="p">,</span> <span class="n">tex_desc</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">scene_desc</span>
 
-        <span class="c1"># Import the interop buffers as torch tensors</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_import_interop_buffers</span><span class="p">()</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_import_dynamic_textures</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Import the staging buffer of every dynamic texture and write its images, uploaded with the env layers by the next sync."""</span>
+        <span class="k">for</span> <span class="n">tex_idx</span><span class="p">,</span> <span class="n">slot</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_dynamic_textures</span><span class="p">):</span>
+            <span class="n">texture</span> <span class="o">=</span> <span class="n">slot</span><span class="o">.</span><span class="n">texture</span>
+            <span class="c1"># Nyx texels are RGBA: Genesis holds the diffuse map of a surface forced opaque as RGB, fully covering</span>
+            <span class="n">num_channels</span> <span class="o">=</span> <span class="n">texture</span><span class="o">.</span><span class="n">variants</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+            <span class="n">shape</span> <span class="o">=</span> <span class="p">(</span><span class="n">slot</span><span class="o">.</span><span class="n">num_layers</span><span class="p">,</span> <span class="o">*</span><span class="n">texture</span><span class="o">.</span><span class="n">variants</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="mi">3</span><span class="p">],</span> <span class="mi">4</span><span class="p">)</span>
+            <span class="n">view</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_import_exported</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_renderer</span><span class="o">.</span><span class="n">export_dynamic_texture</span><span class="p">(</span><span class="n">tex_idx</span><span class="p">),</span>
+                <span class="n">shape</span><span class="p">,</span>
+                <span class="n">texture</span><span class="o">.</span><span class="n">variants</span><span class="o">.</span><span class="n">dtype</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="n">view</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">num_channels</span><span class="p">:]</span> <span class="o">=</span> <span class="mi">255</span>
+            <span class="n">view</span><span class="p">[:</span> <span class="n">slot</span><span class="o">.</span><span class="n">num_variants</span><span class="p">,</span> <span class="o">...</span><span class="p">,</span> <span class="p">:</span><span class="n">num_channels</span><span class="p">]</span><span class="o">.</span><span class="n">copy_</span><span class="p">(</span><span class="n">texture</span><span class="o">.</span><span class="n">variants</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">texture</span><span class="o">.</span><span class="n">batched</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">view</span><span class="p">[</span><span class="n">slot</span><span class="o">.</span><span class="n">num_variants</span> <span class="p">:,</span> <span class="o">...</span><span class="p">,</span> <span class="p">:</span><span class="n">num_channels</span><span class="p">]</span><span class="o">.</span><span class="n">copy_</span><span class="p">(</span><span class="n">texture</span><span class="o">.</span><span class="n">batched</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_dynamic_texture_views</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">view</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_dynamic_texture_env_layers</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">_env_layers</span><span class="p">(</span><span class="n">slot</span><span class="p">))</span>
+            <span class="c1"># Every image is copied: drop the first pull, which reports the texture as written everywhere</span>
+            <span class="n">slot</span><span class="o">.</span><span class="n">tracker</span><span class="o">.</span><span class="n">pull</span><span class="p">()</span>
 
-        <span class="c1"># Upload static deformable data (UVs + indices) straight into Nyx's buffers</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_upload_static_deformable_data</span><span class="p">()</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_write_dynamic_textures</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Copy the batched images Genesis wrote since the last sync, and pick up the layer each env shows.</span>
 
-        <span class="c1"># Import the packed color output</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_import_color_output</span><span class="p">()</span>
+<span class="sd">        A write, a variant pick and a reset of the scene all record a change of the texture in the envs</span>
+<span class="sd">        they reach.</span>
+<span class="sd">        """</span>
+        <span class="k">for</span> <span class="n">tex_idx</span><span class="p">,</span> <span class="n">slot</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_dynamic_textures</span><span class="p">):</span>
+            <span class="n">record</span> <span class="o">=</span> <span class="n">slot</span><span class="o">.</span><span class="n">tracker</span><span class="o">.</span><span class="n">pull</span><span class="p">()</span>
+            <span class="k">if</span> <span class="n">record</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">continue</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_dynamic_texture_env_layers</span><span class="p">[</span><span class="n">tex_idx</span><span class="p">]</span> <span class="o">=</span> <span class="n">_env_layers</span><span class="p">(</span><span class="n">slot</span><span class="p">)</span>
+            <span class="n">batched</span> <span class="o">=</span> <span class="n">slot</span><span class="o">.</span><span class="n">texture</span><span class="o">.</span><span class="n">batched</span>
+            <span class="k">if</span> <span class="n">batched</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">continue</span>
+            <span class="c1"># Only the envs showing their batched image can have had it written</span>
+            <span class="n">is_written</span> <span class="o">=</span> <span class="n">slot</span><span class="o">.</span><span class="n">texture</span><span class="o">.</span><span class="n">variants_idx</span> <span class="o">&lt;</span> <span class="mi">0</span>
+            <span class="k">if</span> <span class="n">record</span><span class="o">.</span><span class="n">envs</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">is_written</span> <span class="o">=</span> <span class="n">is_written</span> <span class="o">&amp;</span> <span class="n">record</span><span class="o">.</span><span class="n">envs</span>
+            <span class="n">envs</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">nonzero</span><span class="p">(</span><span class="n">is_written</span><span class="p">)</span><span class="o">.</span><span class="n">flatten</span><span class="p">()</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">envs</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="k">continue</span>
+            <span class="n">view</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_dynamic_texture_views</span><span class="p">[</span><span class="n">tex_idx</span><span class="p">]</span>
+            <span class="n">layers</span> <span class="o">=</span> <span class="n">slot</span><span class="o">.</span><span class="n">num_variants</span> <span class="o">+</span> <span class="n">envs</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">view</span><span class="o">.</span><span class="n">device</span><span class="p">)</span>
+            <span class="n">view</span><span class="p">[</span><span class="n">layers</span><span class="p">,</span> <span class="o">...</span><span class="p">,</span> <span class="p">:</span> <span class="n">batched</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]]</span> <span class="o">=</span> <span class="n">batched</span><span class="p">[</span><span class="n">envs</span><span class="p">]</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">view</span><span class="o">.</span><span class="n">device</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_camera_resolution</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">cam_index</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Return ``(width, height)`` of a registered camera."""</span>
@@ -1069,7 +1166,10 @@
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_import_view</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">buffer</span><span class="p">,</span> <span class="n">shape</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float32</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Import one of Nyx's buffers and return a zeroed torch tensor aliasing it, or None when Nyx has none."""</span>
-        <span class="n">exported</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_renderer</span><span class="o">.</span><span class="n">export_buffer</span><span class="p">(</span><span class="n">buffer</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_import_exported</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_renderer</span><span class="o">.</span><span class="n">export_buffer</span><span class="p">(</span><span class="n">buffer</span><span class="p">),</span> <span class="n">shape</span><span class="p">,</span> <span class="n">dtype</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_import_exported</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">exported</span><span class="p">,</span> <span class="n">shape</span><span class="p">,</span> <span class="n">dtype</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Import an exported Nyx buffer and return a zeroed torch tensor aliasing it, or None for no buffer."""</span>
         <span class="k">if</span> <span class="n">exported</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">return</span> <span class="kc">None</span>
         <span class="n">imported</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_importer</span><span class="o">.</span><span class="n">import_buffer</span><span class="p">(</span><span class="n">exported</span><span class="p">)</span>
@@ -1093,6 +1193,8 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">_deformable_mpm_visual_verts_view</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_camera_views</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_color_output</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_dynamic_texture_views</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_dynamic_texture_env_layers</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="k">for</span> <span class="n">imported</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_imports</span><span class="p">:</span>
             <span class="n">imported</span><span class="o">.</span><span class="n">release</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_imports</span> <span class="o">=</span> <span class="p">[]</span>
@@ -1190,7 +1292,7 @@
         <span class="n">cur_vert_start</span> <span class="o">=</span> <span class="n">mpm_recon_vert_start</span>
         <span class="n">cur_tri_start</span> <span class="o">=</span> <span class="n">mpm_recon_tri_start</span>
         <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">entity</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_mpm_recon_entity_list</span><span class="p">):</span>
-            <span class="n">max_v</span><span class="p">,</span> <span class="n">max_t</span> <span class="o">=</span> <span class="n">particle_recon_budget</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_mpm_solver</span><span class="p">,</span> <span class="n">entity</span><span class="p">)</span>
+            <span class="n">max_v</span><span class="p">,</span> <span class="n">max_t</span> <span class="o">=</span> <span class="n">recon_utils</span><span class="o">.</span><span class="n">budget</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_mpm_solver</span><span class="p">,</span> <span class="n">entity</span><span class="p">)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_mpm_recon_slots</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
                 <span class="n">_ReconSlot</span><span class="p">(</span>
                     <span class="n">entity</span><span class="o">=</span><span class="n">entity</span><span class="p">,</span>
@@ -1210,7 +1312,7 @@
         <span class="c1"># are clamped per entity later).</span>
         <span class="n">sph_recon_deform_base</span> <span class="o">=</span> <span class="n">mpm_recon_deform_base</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">_num_mpm_recon_entities</span>
         <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">entity</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_sph_recon_entity_list</span><span class="p">):</span>
-            <span class="n">max_v</span><span class="p">,</span> <span class="n">max_t</span> <span class="o">=</span> <span class="n">particle_recon_budget</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_sph_solver</span><span class="p">,</span> <span class="n">entity</span><span class="p">)</span>
+            <span class="n">max_v</span><span class="p">,</span> <span class="n">max_t</span> <span class="o">=</span> <span class="n">recon_utils</span><span class="o">.</span><span class="n">budget</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_sph_solver</span><span class="p">,</span> <span class="n">entity</span><span class="p">)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_sph_recon_slots</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
                 <span class="n">_ReconSlot</span><span class="p">(</span>
                     <span class="n">entity</span><span class="o">=</span><span class="n">entity</span><span class="p">,</span>
@@ -1225,7 +1327,7 @@
             <span class="n">cur_vert_start</span> <span class="o">+=</span> <span class="n">max_v</span>
             <span class="n">cur_tri_start</span> <span class="o">+=</span> <span class="n">max_t</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">_build_reference_table</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">update_desc</span><span class="p">,</span> <span class="n">pair_list</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_build_reference_table</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">scene_desc</span><span class="p">,</span> <span class="n">pair_list</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Build the reference table mapping geometry to UUIDs for Nyx.</span>
 
 <span class="sd">        Deformable order MUST match _import_interop_buffers's section layout:</span>
@@ -1234,27 +1336,22 @@
 <span class="sd">        """</span>
 
         <span class="c1"># Build the reference table for all geometry (rigid + all deformables)</span>
-        <span class="n">total_refs</span> <span class="o">=</span> <span class="n">update_desc</span><span class="o">.</span><span class="n">numRigidGeom</span> <span class="o">+</span> <span class="n">update_desc</span><span class="o">.</span><span class="n">numDeformObjects</span>
-        <span class="n">update_desc</span><span class="o">.</span><span class="n">reference_resize</span><span class="p">(</span><span class="n">total_refs</span><span class="p">)</span>
+        <span class="n">total_refs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_num_rigid_geoms</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">_num_deform_objs</span>
+        <span class="n">scene_desc</span><span class="o">.</span><span class="n">reference_resize</span><span class="p">(</span><span class="n">total_refs</span><span class="p">)</span>
 
         <span class="c1"># Rigid geometry references</span>
-        <span class="k">for</span> <span class="n">refIdx</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">update_desc</span><span class="o">.</span><span class="n">numRigidGeom</span><span class="p">):</span>
-            <span class="n">currentRef</span> <span class="o">=</span> <span class="n">update_desc</span><span class="o">.</span><span class="n">get_reference</span><span class="p">(</span><span class="n">refIdx</span><span class="p">)</span>
-            <span class="n">current_vgeom</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_rigid_solver</span><span class="o">.</span><span class="n">vgeoms</span><span class="p">[</span><span class="n">refIdx</span><span class="p">]</span>
+        <span class="k">for</span> <span class="n">ref_idx</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_num_rigid_geoms</span><span class="p">):</span>
+            <span class="n">ref</span> <span class="o">=</span> <span class="n">scene_desc</span><span class="o">.</span><span class="n">get_reference</span><span class="p">(</span><span class="n">ref_idx</span><span class="p">)</span>
+            <span class="n">current_vgeom</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_rigid_solver</span><span class="o">.</span><span class="n">vgeoms</span><span class="p">[</span><span class="n">ref_idx</span><span class="p">]</span>
             <span class="n">current_entity</span> <span class="o">=</span> <span class="n">current_vgeom</span><span class="o">.</span><span class="n">entity</span>
 
-            <span class="n">currentRef</span><span class="o">.</span><span class="n">targetUUID</span> <span class="o">=</span> <span class="n">entity_to_uuid</span><span class="p">(</span><span class="n">pair_list</span><span class="p">,</span> <span class="n">current_entity</span><span class="p">)</span>
-            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">current_entity</span><span class="o">.</span><span class="n">morph</span><span class="p">,</span> <span class="n">gs</span><span class="o">.</span><span class="n">morphs</span><span class="o">.</span><span class="n">URDF</span><span class="p">):</span>
-                <span class="n">currentRef</span><span class="o">.</span><span class="n">nodeName</span> <span class="o">=</span> <span class="n">current_vgeom</span><span class="o">.</span><span class="n">link</span><span class="o">.</span><span class="n">name</span>
-            <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">current_entity</span><span class="o">.</span><span class="n">morph</span><span class="p">,</span> <span class="n">gs</span><span class="o">.</span><span class="n">morphs</span><span class="o">.</span><span class="n">MJCF</span><span class="p">):</span>
-                <span class="n">currentRef</span><span class="o">.</span><span class="n">nodeName</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">current_vgeom</span><span class="o">.</span><span class="n">link</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">current_vgeom</span><span class="o">.</span><span class="n">link</span><span class="o">.</span><span class="n">vgeoms</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">current_vgeom</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
-            <span class="k">else</span><span class="p">:</span>
-                <span class="n">currentRef</span><span class="o">.</span><span class="n">nodeName</span> <span class="o">=</span> <span class="s2">""</span>
+            <span class="n">ref</span><span class="o">.</span><span class="n">targetUUID</span> <span class="o">=</span> <span class="n">entity_to_uuid</span><span class="p">(</span><span class="n">pair_list</span><span class="p">,</span> <span class="n">current_entity</span><span class="p">)</span>
+            <span class="n">ref</span><span class="o">.</span><span class="n">nodeName</span> <span class="o">=</span> <span class="n">scene_utils</span><span class="o">.</span><span class="n">node_name</span><span class="p">(</span><span class="n">current_vgeom</span><span class="p">)</span>
 
-            <span class="n">update_desc</span><span class="o">.</span><span class="n">set_reference</span><span class="p">(</span><span class="n">refIdx</span><span class="p">,</span> <span class="n">currentRef</span><span class="p">)</span>
+            <span class="n">scene_desc</span><span class="o">.</span><span class="n">set_reference</span><span class="p">(</span><span class="n">ref_idx</span><span class="p">,</span> <span class="n">ref</span><span class="p">)</span>
 
         <span class="c1"># Deformable references in order: FEM -&gt; PBD -&gt; MPM-visual -&gt; MPM-recon -&gt; SPH-recon</span>
-        <span class="n">deform_idx</span> <span class="o">=</span> <span class="n">update_desc</span><span class="o">.</span><span class="n">numRigidGeom</span>
+        <span class="n">deform_idx</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_num_rigid_geoms</span>
 
         <span class="n">deformable_entity_lists</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_fem_solver</span><span class="o">.</span><span class="n">is_active</span><span class="p">:</span>
@@ -1267,10 +1364,10 @@
 
         <span class="k">for</span> <span class="n">entity_list</span> <span class="ow">in</span> <span class="n">deformable_entity_lists</span><span class="p">:</span>
             <span class="k">for</span> <span class="n">entity</span> <span class="ow">in</span> <span class="n">entity_list</span><span class="p">:</span>
-                <span class="n">currentRef</span> <span class="o">=</span> <span class="n">update_desc</span><span class="o">.</span><span class="n">get_reference</span><span class="p">(</span><span class="n">deform_idx</span><span class="p">)</span>
-                <span class="n">currentRef</span><span class="o">.</span><span class="n">targetUUID</span> <span class="o">=</span> <span class="n">entity_to_uuid</span><span class="p">(</span><span class="n">pair_list</span><span class="p">,</span> <span class="n">entity</span><span class="p">)</span>
-                <span class="n">currentRef</span><span class="o">.</span><span class="n">nodeName</span> <span class="o">=</span> <span class="s2">""</span>
-                <span class="n">update_desc</span><span class="o">.</span><span class="n">set_reference</span><span class="p">(</span><span class="n">deform_idx</span><span class="p">,</span> <span class="n">currentRef</span><span class="p">)</span>
+                <span class="n">ref</span> <span class="o">=</span> <span class="n">scene_desc</span><span class="o">.</span><span class="n">get_reference</span><span class="p">(</span><span class="n">deform_idx</span><span class="p">)</span>
+                <span class="n">ref</span><span class="o">.</span><span class="n">targetUUID</span> <span class="o">=</span> <span class="n">entity_to_uuid</span><span class="p">(</span><span class="n">pair_list</span><span class="p">,</span> <span class="n">entity</span><span class="p">)</span>
+                <span class="n">ref</span><span class="o">.</span><span class="n">nodeName</span> <span class="o">=</span> <span class="s2">""</span>
+                <span class="n">scene_desc</span><span class="o">.</span><span class="n">set_reference</span><span class="p">(</span><span class="n">deform_idx</span><span class="p">,</span> <span class="n">ref</span><span class="p">)</span>
                 <span class="n">deform_idx</span> <span class="o">+=</span> <span class="mi">1</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_upload_static_deformable_data</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
@@ -1281,38 +1378,29 @@
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_num_deform_verts</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
             <span class="k">return</span>
 
-        <span class="n">pbd_vert_start</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_num_fem_verts</span>
-        <span class="n">pbd_tris_start</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_num_fem_tris</span>
         <span class="n">mpm_v_vert_start</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_mpm_visual_vert_start</span>
         <span class="n">mpm_v_tri_start</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_mpm_visual_tri_start</span>
 
         <span class="c1"># Static topology is identical in every env: fill env 0, then broadcast below</span>
         <span class="n">indices_env0</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_deformable_indices_backend</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
 
-        <span class="c1"># FEM</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_fem_solver</span><span class="o">.</span><span class="n">is_active</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">_num_fem_verts</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
-            <span class="n">_</span><span class="p">,</span> <span class="n">fem_vu</span><span class="p">,</span> <span class="n">fem_fi</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_fem_solver</span><span class="o">.</span><span class="n">get_state_render</span><span class="p">(</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">_fem_solver</span><span class="o">.</span><span class="n">_sim</span><span class="o">.</span><span class="n">cur_substep_local</span>
+        <span class="c1"># FEM then PBD: UVs and faces of each visual mesh, remapped into the shared vertex space</span>
+        <span class="n">fem_meshes</span><span class="p">,</span> <span class="n">pbd_meshes</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_deformable_meshes</span><span class="p">()</span>
+        <span class="n">cur_vert</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="n">cur_tri</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">for</span> <span class="n">mesh</span> <span class="ow">in</span> <span class="n">fem_meshes</span> <span class="o">+</span> <span class="n">pbd_meshes</span><span class="p">:</span>
+            <span class="c1"># FEM meshes view the simulated vertices of their solver through an index map</span>
+            <span class="n">n_v</span> <span class="o">=</span> <span class="n">mesh</span><span class="o">.</span><span class="n">verts</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="k">if</span> <span class="n">mesh</span><span class="o">.</span><span class="n">verts_idx</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">len</span><span class="p">(</span><span class="n">mesh</span><span class="o">.</span><span class="n">verts_idx</span><span class="p">)</span>
+            <span class="n">n_t</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">mesh</span><span class="o">.</span><span class="n">faces</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">mesh</span><span class="o">.</span><span class="n">uvs</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_deformable_uvs_backend</span><span class="p">[</span><span class="n">cur_vert</span> <span class="p">:</span> <span class="n">cur_vert</span> <span class="o">+</span> <span class="n">n_v</span><span class="p">]</span><span class="o">.</span><span class="n">copy_</span><span class="p">(</span>
+                    <span class="n">torch</span><span class="o">.</span><span class="n">as_tensor</span><span class="p">(</span><span class="n">mesh</span><span class="o">.</span><span class="n">uvs</span><span class="p">)</span>
+                <span class="p">)</span>
+            <span class="n">indices_env0</span><span class="p">[</span><span class="n">cur_tri</span> <span class="o">*</span> <span class="mi">3</span> <span class="p">:</span> <span class="p">(</span><span class="n">cur_tri</span> <span class="o">+</span> <span class="n">n_t</span><span class="p">)</span> <span class="o">*</span> <span class="mi">3</span><span class="p">]</span><span class="o">.</span><span class="n">copy_</span><span class="p">(</span>
+                <span class="n">mesh</span><span class="o">.</span><span class="n">faces</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="o">+</span> <span class="n">cur_vert</span>
             <span class="p">)</span>
-            <span class="n">fem_uvs_src</span> <span class="o">=</span> <span class="n">qd_to_torch</span><span class="p">(</span><span class="n">fem_vu</span><span class="p">,</span> <span class="n">transpose</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">copy</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span>
-                <span class="n">torch</span><span class="o">.</span><span class="n">float32</span>
-            <span class="p">)</span>
-            <span class="n">fem_idx_src</span> <span class="o">=</span> <span class="n">qd_to_torch</span><span class="p">(</span><span class="n">fem_fi</span><span class="p">,</span> <span class="n">transpose</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">copy</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">_deformable_uvs_backend</span><span class="p">[:</span><span class="n">pbd_vert_start</span><span class="p">]</span><span class="o">.</span><span class="n">copy_</span><span class="p">(</span><span class="n">fem_uvs_src</span><span class="p">)</span>
-            <span class="n">indices_env0</span><span class="p">[:</span> <span class="n">pbd_tris_start</span> <span class="o">*</span> <span class="mi">3</span><span class="p">]</span><span class="o">.</span><span class="n">copy_</span><span class="p">(</span><span class="n">fem_idx_src</span><span class="p">)</span>
-
-        <span class="c1"># PBD (indices need remapping into the shared vertex space)</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_pbd_solver</span><span class="o">.</span><span class="n">is_active</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">_num_pbd_verts</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
-            <span class="n">_</span><span class="p">,</span> <span class="n">pbd_vu</span><span class="p">,</span> <span class="n">pbd_fi</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_pbd_solver</span><span class="o">.</span><span class="n">get_state_render</span><span class="p">()</span>
-            <span class="n">pbd_uvs_src</span> <span class="o">=</span> <span class="n">qd_to_torch</span><span class="p">(</span><span class="n">pbd_vu</span><span class="p">,</span> <span class="n">transpose</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">copy</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span>
-                <span class="n">torch</span><span class="o">.</span><span class="n">float32</span>
-            <span class="p">)</span>
-            <span class="n">pbd_idx_src</span> <span class="o">=</span> <span class="n">qd_to_torch</span><span class="p">(</span><span class="n">pbd_fi</span><span class="p">,</span> <span class="n">transpose</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">copy</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
-            <span class="n">pbd_uv_dst</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_deformable_uvs_backend</span><span class="p">[</span><span class="n">pbd_vert_start</span><span class="p">:</span><span class="n">mpm_v_vert_start</span><span class="p">]</span>
-            <span class="n">pbd_idx_dst</span> <span class="o">=</span> <span class="n">indices_env0</span><span class="p">[</span><span class="n">pbd_tris_start</span> <span class="o">*</span> <span class="mi">3</span> <span class="p">:</span> <span class="n">mpm_v_tri_start</span> <span class="o">*</span> <span class="mi">3</span><span class="p">]</span>
-            <span class="n">pbd_uv_dst</span><span class="o">.</span><span class="n">copy_</span><span class="p">(</span><span class="n">pbd_uvs_src</span><span class="p">)</span>
-            <span class="n">pbd_idx_dst</span><span class="o">.</span><span class="n">copy_</span><span class="p">(</span><span class="n">pbd_idx_src</span><span class="p">)</span>
-            <span class="n">pbd_idx_dst</span><span class="o">.</span><span class="n">add_</span><span class="p">(</span><span class="n">pbd_vert_start</span><span class="p">)</span>
+            <span class="n">cur_vert</span> <span class="o">+=</span> <span class="n">n_v</span>
+            <span class="n">cur_tri</span> <span class="o">+=</span> <span class="n">n_t</span>
 
         <span class="c1"># MPM-visual: per-entity static face indices + (zero) UVs, remapped into shared vertex space</span>
         <span class="n">cur_vert</span> <span class="o">=</span> <span class="n">mpm_v_vert_start</span>
@@ -1334,6 +1422,20 @@
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_n_envs</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_deformable_indices_backend</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span><span class="o">.</span><span class="n">copy_</span><span class="p">(</span><span class="n">indices_env0</span><span class="o">.</span><span class="n">unsqueeze</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span>
 
+    <span class="k">def</span><span class="w"> </span><span class="nf">_get_deformable_meshes</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Return the visual meshes of the FEM, PBD and MPM-visual entities, in the order of their entity lists."""</span>
+        <span class="c1"># The plugin reconstructs particle surfaces itself, so the solvers return their particles instead</span>
+        <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span>
+            <span class="p">[</span>
+                <span class="n">shape</span>
+                <span class="k">for</span> <span class="n">shape</span> <span class="ow">in</span> <span class="n">solver</span><span class="o">.</span><span class="n">render_context</span><span class="o">.</span><span class="n">get_shapes</span><span class="p">(</span>
+                    <span class="n">reconstruct_surfaces</span><span class="o">=</span><span class="kc">False</span>
+                <span class="p">)</span>
+                <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">shape</span><span class="p">,</span> <span class="n">DynamicMesh</span><span class="p">)</span>
+            <span class="p">]</span>
+            <span class="k">for</span> <span class="n">solver</span> <span class="ow">in</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_fem_solver</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_pbd_solver</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_mpm_solver</span><span class="p">)</span>
+        <span class="p">)</span>
+
     <span class="k">def</span><span class="w"> </span><span class="nf">_update_geometry_tensors</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Update geometry buffers each frame for every env: rigid transforms + deformable vertex positions.</span>
 
@@ -1341,42 +1443,36 @@
 <span class="sd">        is a single ``copy_`` into the matching ``(n_envs, N, ...)`` interop tensor. ``copy_`` also</span>
 <span class="sd">        performs the float64 to float32 conversion and any CPU to GPU transfer.</span>
 <span class="sd">        """</span>
-        <span class="c1"># Get the current frame rigid geometry data from Genesis</span>
-        <span class="n">geom_pos_tensor</span> <span class="o">=</span> <span class="n">qd_to_torch</span><span class="p">(</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">_rigid_solver</span><span class="o">.</span><span class="n">dyn_state</span><span class="o">.</span><span class="n">vgeoms</span><span class="o">.</span><span class="n">pos</span><span class="p">,</span>
-            <span class="n">transpose</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-            <span class="n">copy</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-        <span class="p">)</span>
-        <span class="n">geom_rot_tensor</span> <span class="o">=</span> <span class="n">qd_to_torch</span><span class="p">(</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">_rigid_solver</span><span class="o">.</span><span class="n">dyn_state</span><span class="o">.</span><span class="n">vgeoms</span><span class="o">.</span><span class="n">quat</span><span class="p">,</span>
-            <span class="n">transpose</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-            <span class="n">copy</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-        <span class="p">)</span>
+        <span class="c1"># Refresh the shapes of the solvers. Every read returns the same persistent shapes, their views refreshed in</span>
+        <span class="c1"># place</span>
+        <span class="n">rigid_vgeoms</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_geom_pos_tensor_backend</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">_geom_pos_tensor_backend</span><span class="o">.</span><span class="n">copy_</span><span class="p">(</span><span class="n">geom_pos_tensor</span><span class="p">)</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">_geom_rot_tensor_backend</span><span class="o">.</span><span class="n">copy_</span><span class="p">(</span><span class="n">geom_rot_tensor</span><span class="p">)</span>
+            <span class="n">rigid_vgeoms</span><span class="p">,</span> <span class="o">*</span><span class="n">_</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_rigid_solver</span><span class="o">.</span><span class="n">render_context</span><span class="o">.</span><span class="n">get_shapes</span><span class="p">()</span>
+        <span class="n">fem_meshes</span><span class="p">,</span> <span class="n">pbd_meshes</span><span class="p">,</span> <span class="n">mpm_visual_meshes</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_deformable_meshes</span><span class="p">()</span>
+
+        <span class="c1"># On Metal the refresh kernels run on the Quadrants queue, which torch's copies do not wait for</span>
+        <span class="k">if</span> <span class="n">gs</span><span class="o">.</span><span class="n">backend</span> <span class="o">==</span> <span class="n">gs</span><span class="o">.</span><span class="n">metal</span><span class="p">:</span>
+            <span class="n">qd</span><span class="o">.</span><span class="n">sync</span><span class="p">()</span>
+
+        <span class="c1"># Rigid geometry poses, shape (n_envs, n_vgeoms, 3/4)</span>
+        <span class="k">if</span> <span class="n">rigid_vgeoms</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_geom_pos_tensor_backend</span><span class="o">.</span><span class="n">copy_</span><span class="p">(</span><span class="n">rigid_vgeoms</span><span class="o">.</span><span class="n">pos</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_geom_rot_tensor_backend</span><span class="o">.</span><span class="n">copy_</span><span class="p">(</span><span class="n">rigid_vgeoms</span><span class="o">.</span><span class="n">quat</span><span class="p">)</span>
 
         <span class="c1"># Copy deformable vertex positions (all envs) to the pre-allocated views</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_fem_solver</span><span class="o">.</span><span class="n">is_active</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">_num_fem_verts</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
-            <span class="n">fem_sv</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_fem_solver</span><span class="o">.</span><span class="n">get_state_render</span><span class="p">(</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">_fem_solver</span><span class="o">.</span><span class="n">_sim</span><span class="o">.</span><span class="n">cur_substep_local</span>
+        <span class="k">if</span> <span class="n">fem_meshes</span><span class="p">:</span>
+            <span class="c1"># Every FEM mesh views the simulated vertices of the solver, gathered at once</span>
+            <span class="n">fem_verts_idx</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">cat</span><span class="p">([</span><span class="n">mesh</span><span class="o">.</span><span class="n">verts_idx</span> <span class="k">for</span> <span class="n">mesh</span> <span class="ow">in</span> <span class="n">fem_meshes</span><span class="p">])</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_deformable_fem_verts_view</span><span class="o">.</span><span class="n">copy_</span><span class="p">(</span><span class="n">fem_meshes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">verts</span><span class="p">[:,</span> <span class="n">fem_verts_idx</span><span class="p">])</span>
+        <span class="k">if</span> <span class="n">pbd_meshes</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_deformable_pbd_verts_view</span><span class="o">.</span><span class="n">copy_</span><span class="p">(</span>
+                <span class="n">torch</span><span class="o">.</span><span class="n">cat</span><span class="p">([</span><span class="n">mesh</span><span class="o">.</span><span class="n">verts</span> <span class="k">for</span> <span class="n">mesh</span> <span class="ow">in</span> <span class="n">pbd_meshes</span><span class="p">],</span> <span class="n">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
             <span class="p">)</span>
-            <span class="n">fem_src</span> <span class="o">=</span> <span class="n">qd_to_torch</span><span class="p">(</span><span class="n">fem_sv</span><span class="p">,</span> <span class="n">transpose</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">copy</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">_deformable_fem_verts_view</span><span class="o">.</span><span class="n">copy_</span><span class="p">(</span><span class="n">fem_src</span><span class="p">)</span>
-
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_pbd_solver</span><span class="o">.</span><span class="n">is_active</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">_num_pbd_verts</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
-            <span class="n">pbd_vp</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_pbd_solver</span><span class="o">.</span><span class="n">get_state_render</span><span class="p">()</span>
-            <span class="n">pbd_src</span> <span class="o">=</span> <span class="n">qd_to_torch</span><span class="p">(</span><span class="n">pbd_vp</span><span class="p">,</span> <span class="n">transpose</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">copy</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">_deformable_pbd_verts_view</span><span class="o">.</span><span class="n">copy_</span><span class="p">(</span><span class="n">pbd_src</span><span class="p">)</span>
-
-        <span class="c1"># MPM-visual: skinned vertices on GPU (mpm_solver.vverts_render.pos). Topology fixed.</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_num_mpm_visual_verts</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">_mpm_solver</span><span class="o">.</span><span class="n">update_render_fields</span><span class="p">()</span>
-            <span class="n">mpm_vverts</span> <span class="o">=</span> <span class="n">qd_to_torch</span><span class="p">(</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">_mpm_solver</span><span class="o">.</span><span class="n">vverts_render</span><span class="o">.</span><span class="n">pos</span><span class="p">,</span> <span class="n">transpose</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">copy</span><span class="o">=</span><span class="kc">False</span>
+        <span class="c1"># MPM-visual: skinned vertices on GPU. Topology fixed.</span>
+        <span class="k">if</span> <span class="n">mpm_visual_meshes</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_deformable_mpm_visual_verts_view</span><span class="o">.</span><span class="n">copy_</span><span class="p">(</span>
+                <span class="n">torch</span><span class="o">.</span><span class="n">cat</span><span class="p">([</span><span class="n">mesh</span><span class="o">.</span><span class="n">verts</span> <span class="k">for</span> <span class="n">mesh</span> <span class="ow">in</span> <span class="n">mpm_visual_meshes</span><span class="p">],</span> <span class="n">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
             <span class="p">)</span>
-            <span class="c1"># Shape: (n_envs, total_vverts, 3)</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">_deformable_mpm_visual_verts_view</span><span class="o">.</span><span class="n">copy_</span><span class="p">(</span><span class="n">mpm_vverts</span><span class="p">)</span>
 
         <span class="c1"># Particle-recon meshes on the CPU per entity per env, the one section that stays a per-env loop.</span>
         <span class="k">for</span> <span class="n">env_index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_n_envs</span><span class="p">):</span>
@@ -1387,17 +1483,17 @@
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_update_recon_slot</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">slot</span><span class="p">:</span> <span class="n">_ReconSlot</span><span class="p">,</span> <span class="n">env_index</span><span class="p">:</span> <span class="nb">int</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Reconstruct a particle-fluid surface and stream it into the shared deformable buffer."""</span>
-        <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+        <span class="c1"># Imported here: it pulls in the optional reconstruction backends (openvdb / splashsurf).</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">genesis.utils.particle</span><span class="w"> </span><span class="kn">import</span> <span class="n">particles_to_mesh</span>
 
         <span class="c1"># Get particle positions for this env (numpy)</span>
         <span class="n">poss</span> <span class="o">=</span> <span class="n">slot</span><span class="o">.</span><span class="n">entity</span><span class="o">.</span><span class="n">get_particles_pos</span><span class="p">(</span><span class="n">envs_idx</span><span class="o">=</span><span class="n">env_index</span><span class="p">)</span>
-        <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">poss</span><span class="p">,</span> <span class="s2">"cpu"</span><span class="p">):</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">poss</span><span class="p">,</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">):</span>
             <span class="n">poss</span> <span class="o">=</span> <span class="n">poss</span><span class="o">.</span><span class="n">cpu</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span>
         <span class="n">poss</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ascontiguousarray</span><span class="p">(</span><span class="n">poss</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
 
-        <span class="n">backend</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">slot</span><span class="o">.</span><span class="n">entity</span><span class="o">.</span><span class="n">surface</span><span class="p">,</span> <span class="s2">"recon_backend"</span><span class="p">,</span> <span class="s2">"openvdb"</span><span class="p">)</span>
-        <span class="n">radius</span> <span class="o">=</span> <span class="n">_particle_solver_radius</span><span class="p">(</span><span class="n">slot</span><span class="o">.</span><span class="n">solver</span><span class="p">)</span>
+        <span class="n">backend</span> <span class="o">=</span> <span class="n">slot</span><span class="o">.</span><span class="n">solver</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">vis</span><span class="o">.</span><span class="n">recon_backend</span>
+        <span class="n">radius</span> <span class="o">=</span> <span class="n">recon_utils</span><span class="o">.</span><span class="n">particle_radius</span><span class="p">(</span><span class="n">slot</span><span class="o">.</span><span class="n">solver</span><span class="p">)</span>
         <span class="n">mesh</span> <span class="o">=</span> <span class="n">particles_to_mesh</span><span class="p">(</span><span class="n">poss</span><span class="p">,</span> <span class="n">radius</span><span class="p">,</span> <span class="n">backend</span><span class="p">)</span>
 
         <span class="n">n_v</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">mesh</span><span class="o">.</span><span class="n">vertices</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
@@ -1544,15 +1640,50 @@
         <span class="c1"># Update all geometry buffers</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_update_geometry_tensors</span><span class="p">()</span>
 
+        <span class="c1"># Copy the images Genesis wrote in the dynamic textures</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_write_dynamic_textures</span><span class="p">()</span>
+
         <span class="c1"># The tensors alias Nyx's buffers: wait for the writes, then tell Nyx to re-run its interop</span>
         <span class="c1"># dispatches on the next render (the GPU shader handles the Z-up to Y-up conversion)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_importer</span><span class="o">.</span><span class="n">synchronize</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_pick_dynamic_texture_layers</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_renderer</span><span class="o">.</span><span class="n">update_scene</span><span class="p">()</span>
 
         <span class="c1"># The next render() / render_all() must re-render the batch</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_batch_dirty</span> <span class="o">=</span> <span class="kc">True</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_render_env_index</span> <span class="o">=</span> <span class="mi">0</span> <span class="k">if</span> <span class="n">env_index</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">env_index</span></div>
 
+
+<div class="viewcode-block" id="NyxPyRenderer.sync_lights">
+<a class="viewcode-back" href="../../api_reference/generated/gs_nyx_plugin.nyx_renderer.NyxPyRenderer.sync_lights.html#gs_nyx_plugin.nyx_renderer.NyxPyRenderer.sync_lights">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">sync_lights</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Push the lights of the ``SceneAsset`` to the loaded scene, for every env.</span>
+
+<span class="sd">        Call after the lights of the asset given at construction changed</span>
+<span class="sd">        (see :meth:`NyxSceneExporter.set_light`). The light count must be the</span>
+<span class="sd">        one the scene was loaded with.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_renderer</span><span class="o">.</span><span class="n">sync_lights</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_scene_asset</span><span class="p">):</span>
+            <span class="n">gs</span><span class="o">.</span><span class="n">raise_exception</span><span class="p">(</span><span class="s2">"NyxRenderer: failed to sync the lights."</span><span class="p">)</span>
+
+        <span class="c1"># The next render() / render_all() must re-render the batch</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_batch_dirty</span> <span class="o">=</span> <span class="kc">True</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_pick_dynamic_texture_layers</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Hand Nyx the layer each env shows of every dynamic texture whose picks changed.</span>
+
+<span class="sd">        The layers written need no call of their own: the ``update_scene`` that follows shows them.</span>
+<span class="sd">        """</span>
+        <span class="k">for</span> <span class="n">tex_idx</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_dynamic_textures</span><span class="p">)):</span>
+            <span class="n">env_layers</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_dynamic_texture_env_layers</span><span class="p">[</span><span class="n">tex_idx</span><span class="p">]</span>
+            <span class="k">if</span> <span class="n">env_layers</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">continue</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_dynamic_texture_env_layers</span><span class="p">[</span><span class="n">tex_idx</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_renderer</span><span class="o">.</span><span class="n">set_dynamic_texture_layers</span><span class="p">(</span><span class="n">tex_idx</span><span class="p">,</span> <span class="n">env_layers</span><span class="p">):</span>
+                <span class="n">gs</span><span class="o">.</span><span class="n">raise_exception</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">"NyxRenderer: set_dynamic_texture_layers(</span><span class="si">{</span><span class="n">tex_idx</span><span class="si">}</span><span class="s2">) failed."</span>
+                <span class="p">)</span>
 
 <div class="viewcode-block" id="NyxPyRenderer.update">
 <a class="viewcode-back" href="../../api_reference/generated/gs_nyx_plugin.nyx_renderer.NyxPyRenderer.update.html#gs_nyx_plugin.nyx_renderer.NyxPyRenderer.update">[docs]</a>
@@ -1687,12 +1818,14 @@
 <div class="viewcode-block" id="NyxPyRenderer.unload_scene">
 <a class="viewcode-back" href="../../api_reference/generated/gs_nyx_plugin.nyx_renderer.NyxPyRenderer.unload_scene.html#gs_nyx_plugin.nyx_renderer.NyxPyRenderer.unload_scene">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">unload_scene</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">"""Release the loaded scene without shutting down the renderer.</span>
+<span class="w">        </span><span class="sd">"""Release the interop buffers and the loaded scene without shutting down the renderer.</span>
 
 <span class="sd">        The native renderer remains alive; another scene can be loaded by</span>
 <span class="sd">        calling :meth:`build` again with a different scene-description</span>
 <span class="sd">        path. Most users should call :meth:`destroy` instead.</span>
 <span class="sd">        """</span>
+        <span class="c1"># Release the imports before Nyx destroys the buffers behind them, with the scene</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_release_interop_buffers</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_renderer</span><span class="o">.</span><span class="n">unload_scene</span><span class="p">()</span></div>
 
 
@@ -1706,14 +1839,16 @@
 <span class="sd">        ``destroy()`` hook.</span>
 <span class="sd">        """</span>
 
-        <span class="c1"># Release the imports before Nyx destroys the buffers behind them, then the compute context.</span>
+        <span class="c1"># Stop following the dynamic textures, release the imports before Nyx destroys the buffers</span>
+        <span class="c1"># behind them, then the compute context.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_dynamic_textures</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_release_interop_buffers</span><span class="p">()</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_importer</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_importer</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_importer</span> <span class="o">=</span> <span class="kc">None</span>
 
         <span class="c1"># Destroy the renderer</span>
-        <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"_renderer"</span><span class="p">)</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">_renderer</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"_renderer"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_renderer</span><span class="o">.</span><span class="n">shutdown</span><span class="p">()</span>
             <span class="k">del</span> <span class="bp">self</span><span class="o">.</span><span class="n">_renderer</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_renderer</span> <span class="o">=</span> <span class="kc">None</span></div>

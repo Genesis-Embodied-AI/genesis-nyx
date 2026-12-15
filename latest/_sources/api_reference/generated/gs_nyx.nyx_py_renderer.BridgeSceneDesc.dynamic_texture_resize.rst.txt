@@ -1,0 +1,7 @@
+
+dynamic\_texture\_resize
+========================
+
+.. currentmodule:: gs_nyx.nyx_py_renderer
+
+.. automethod:: BridgeSceneDesc.dynamic_texture_resize

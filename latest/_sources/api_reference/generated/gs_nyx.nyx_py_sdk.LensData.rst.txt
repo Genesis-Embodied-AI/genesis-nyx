@@ -46,6 +46,15 @@ LensData
    
 
    
+   .. rubric:: Methods
+
+   .. autosummary::
+      :toctree:
+      :nosignatures:
+   
+      ~LensData.fov_y
+      ~LensData.set_fov_y
+   
    
 
    
@@ -58,6 +67,7 @@ LensData
       ~LensData.aperture
       ~LensData.chromaticAberration
       ~LensData.distortion
+      ~LensData.focus
       ~LensData.optical
       ~LensData.vignette
    

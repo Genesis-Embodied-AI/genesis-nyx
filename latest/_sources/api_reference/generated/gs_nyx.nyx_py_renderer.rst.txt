@@ -31,10 +31,12 @@ nyx\_py\_renderer
       :toctree:
       :template: custom-class-template.rst
    
+      BridgeSceneDesc
       BridgeStartupParams
-      BridgeUpdateDesc
+      DynamicTextureDesc
       EBridgeBuffer
       EDebugView
+      EDynamicTextureType
       ERenderMode
       NyxRenderer
       SceneReference

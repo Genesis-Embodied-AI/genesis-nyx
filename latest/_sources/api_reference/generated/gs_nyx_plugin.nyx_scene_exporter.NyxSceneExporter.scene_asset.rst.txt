@@ -1,0 +1,7 @@
+
+scene\_asset
+============
+
+.. currentmodule:: gs_nyx_plugin.nyx_scene_exporter
+
+.. autoproperty:: NyxSceneExporter.scene_asset

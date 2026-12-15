@@ -1,0 +1,7 @@
+
+set\_dynamic\_texture
+=====================
+
+.. currentmodule:: gs_nyx.nyx_py_renderer
+
+.. automethod:: BridgeSceneDesc.set_dynamic_texture

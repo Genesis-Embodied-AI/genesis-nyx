@@ -32,7 +32,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=9c3e77be" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=4b7455de" />
   
   <!-- So that users can add custom icons -->
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
 
-    <script src="../../_static/documentation_options.js?v=8618f531"></script>
+    <script src="../../_static/documentation_options.js?v=297ad043"></script>
     <script src="../../_static/doctools.js?v=9a2dae69"></script>
     <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -50,14 +50,14 @@
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
     <script src="../../_static/togglebutton.js?v=b8b12719"></script>
-    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script>DOCUMENTATION_OPTIONS.pagename = '_modules/gs_nyx_plugin/nyx_camera_sensor';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.17.1';
-        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://genesis-embodied-ai.github.io/nyx-for-genesis/_static/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.9';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://genesis-embodied-ai.github.io/genesis-nyx/_static/version_switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.12';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -66,7 +66,7 @@
     <link rel="search" title="Search" href="../../search.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.9" />
+  <meta name="docsearch:version" content="0.1.12" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -398,15 +398,13 @@
                 <article class="bd-article">
                   
   <h1>Source code for gs_nyx_plugin.nyx_camera_sensor</h1><div class="highlight"><pre>
-<span></span><span class="sd">"""</span>
-<span class="sd">Nyx Camera Sensor for Genesis - GPU-accelerated rendering via Nyx renderer.</span>
-<span class="sd">"""</span>
+<span></span><span class="sd">"""The Genesis camera sensor rendered by Nyx."""</span>
 
 <span class="c1"># External imports</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">ctypes</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">importlib.metadata</span><span class="w"> </span><span class="kn">import</span> <span class="n">PackageNotFoundError</span><span class="p">,</span> <span class="n">distribution</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">List</span><span class="p">,</span> <span class="n">NamedTuple</span><span class="p">,</span> <span class="n">Optional</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">NamedTuple</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
 
 <span class="c1"># Internal imports</span>
@@ -425,12 +423,11 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">.nyx_renderer</span><span class="w"> </span><span class="kn">import</span> <span class="n">NyxPyRenderer</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.nyx_scene_exporter</span><span class="w"> </span><span class="kn">import</span> <span class="n">NyxSceneExporter</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.nyx_camera_options</span><span class="w"> </span><span class="kn">import</span> <span class="n">NyxCameraOptions</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">.nyx_camera_shared_metadata</span><span class="w"> </span><span class="kn">import</span> <span class="n">NyxCameraSharedMetadata</span><span class="p">,</span> <span class="n">_nyx_make_complete_path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.nyx_camera_shared_metadata</span><span class="w"> </span><span class="kn">import</span> <span class="n">NyxCameraSharedMetadata</span><span class="p">,</span> <span class="n">nyx_cache_path</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"NyxCameraSensor"</span><span class="p">,</span> <span class="s2">"NyxCameraData"</span><span class="p">,</span> <span class="s2">"NyxPickPixelResult"</span><span class="p">]</span>
 
 
-<span class="c1"># ========================== Data Class ==========================</span>
 <div class="viewcode-block" id="NyxCameraData">
 <a class="viewcode-back" href="../../api_reference/generated/gs_nyx_plugin.nyx_camera_sensor.NyxCameraData.html#gs_nyx_plugin.nyx_camera_sensor.NyxCameraData">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">NyxCameraData</span><span class="p">(</span><span class="n">NamedTuple</span><span class="p">):</span>
@@ -448,9 +445,6 @@
 
     <span class="n">rgb</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span></div>
 
-
-
-<span class="c1"># ========================== Nyx Pick Pixel Result ==========================</span>
 
 
 <div class="viewcode-block" id="NyxPickPixelResult">
@@ -476,7 +470,6 @@
 
 
 
-<span class="c1"># ========================== Nyx Camera Sensor ==========================</span>
 <div class="viewcode-block" id="NyxCameraSensor">
 <a class="viewcode-back" href="../../api_reference/generated/gs_nyx_plugin.nyx_camera_sensor.NyxCameraSensor.html#gs_nyx_plugin.nyx_camera_sensor.NyxCameraSensor">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">NyxCameraSensor</span><span class="p">(</span>
@@ -530,17 +523,18 @@
 <span class="sd">        """</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">options</span><span class="p">,</span> <span class="n">idx</span><span class="p">,</span> <span class="n">shared_context</span><span class="p">,</span> <span class="n">shared_metadata</span><span class="p">,</span> <span class="n">manager</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_options</span><span class="p">:</span> <span class="n">NyxCameraOptions</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_camera_idx</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_camera_idx</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+
+        <span class="c1"># Index of this sensor's first light among the lights of the shared scene</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_first_light_idx</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
 
         <span class="c1"># Per-env camera poses from move_to_attach(), shape (B, 3) each, or None if not attached</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_attached_pos</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_attached_lookat</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_attached_up</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span></div>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_attached_pos</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_attached_lookat</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_attached_up</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span></div>
 
 
-    <span class="c1"># ========================== Light Conversion ==========================</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="nf">_convert_light_dict_to_asset</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">light_dict</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_convert_light_dict_to_asset</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">light_dict</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Convert a light configuration dict to an Nyx LightAsset. Handles coordinate conversion from Genesis Z-up to Nyx Y-up.</span>
 
@@ -605,7 +599,7 @@
 
         <span class="k">return</span> <span class="n">light</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">_apply_camera_transform</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">camera_T</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_apply_camera_transform</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">camera_t</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Store per-env camera transforms from the attachment system.</span>
 
@@ -614,16 +608,16 @@
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
-<span class="sd">        camera_T : torch.Tensor</span>
+<span class="sd">        camera_t : torch.Tensor</span>
 <span class="sd">            Transform matrix, shape (B, 4, 4) for batched envs or (4, 4) for single.</span>
 <span class="sd">        """</span>
-        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">camera_T</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
-            <span class="n">camera_T</span> <span class="o">=</span> <span class="n">camera_T</span><span class="o">.</span><span class="n">unsqueeze</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">camera_t</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
+            <span class="n">camera_t</span> <span class="o">=</span> <span class="n">camera_t</span><span class="o">.</span><span class="n">unsqueeze</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
 
         <span class="c1"># Store per-env pos / lookat / up, all (B, 3)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_attached_pos</span> <span class="o">=</span> <span class="n">camera_T</span><span class="p">[:,</span> <span class="p">:</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_attached_lookat</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_attached_pos</span> <span class="o">+</span> <span class="p">(</span><span class="o">-</span><span class="n">camera_T</span><span class="p">[:,</span> <span class="p">:</span><span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">])</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_attached_up</span> <span class="o">=</span> <span class="n">camera_T</span><span class="p">[:,</span> <span class="p">:</span><span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_attached_pos</span> <span class="o">=</span> <span class="n">camera_t</span><span class="p">[:,</span> <span class="p">:</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_attached_lookat</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_attached_pos</span> <span class="o">+</span> <span class="p">(</span><span class="o">-</span><span class="n">camera_t</span><span class="p">[:,</span> <span class="p">:</span><span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_attached_up</span> <span class="o">=</span> <span class="n">camera_t</span><span class="p">[:,</span> <span class="p">:</span><span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">_stale</span> <span class="o">=</span> <span class="kc">True</span>
 
@@ -637,6 +631,7 @@
 
 <span class="sd">        1. Resolves the optional rig attachment via :class:`RigidSensorMixin`.</span>
 <span class="sd">        2. Verifies torch has a GPU backend, CUDA or ROCm (Nyx is GPU-only).</span>
+<span class="sd">           macOS needs none: Nyx shares its Metal buffers with torch directly.</span>
 <span class="sd">        3. Registers this camera in the shared metadata, assigns it a Nyx</span>
 <span class="sd">           camera index, and captures its configuration as a definition dict.</span>
 <span class="sd">        4. If this is the final ``NyxCameraSensor`` left to build, collects</span>
@@ -656,7 +651,9 @@
 <span class="sd">        """</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>  <span class="c1"># Sets up _link from RigidSensorMixin</span>
 
-        <span class="k">if</span> <span class="ow">not</span> <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">is_available</span><span class="p">():</span>
+        <span class="c1"># On macOS Nyx shares its Metal buffers with torch's Metal device, or with the</span>
+        <span class="c1"># CPU when the torch build has none, so no compute API is required there.</span>
+        <span class="k">if</span> <span class="n">sys</span><span class="o">.</span><span class="n">platform</span> <span class="o">!=</span> <span class="s2">"darwin"</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">is_available</span><span class="p">():</span>
             <span class="n">gs</span><span class="o">.</span><span class="n">raise_exception</span><span class="p">(</span>
                 <span class="s2">"NyxCameraSensor requires a GPU torch build (CUDA or ROCm)."</span>
             <span class="p">)</span>
@@ -711,6 +708,7 @@
             <span class="c1"># Collect lights from all sensors and convert to LightAssets</span>
             <span class="n">lights</span> <span class="o">=</span> <span class="p">[]</span>
             <span class="k">for</span> <span class="n">sensor</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_shared_metadata</span><span class="o">.</span><span class="n">sensors</span><span class="p">:</span>
+                <span class="n">sensor</span><span class="o">.</span><span class="n">_first_light_idx</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">lights</span><span class="p">)</span>
                 <span class="k">for</span> <span class="n">light_dict</span> <span class="ow">in</span> <span class="n">sensor</span><span class="o">.</span><span class="n">_options</span><span class="o">.</span><span class="n">lights</span><span class="p">:</span>
                     <span class="n">lights</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">sensor</span><span class="o">.</span><span class="n">_convert_light_dict_to_asset</span><span class="p">(</span><span class="n">light_dict</span><span class="p">))</span>
 
@@ -728,13 +726,13 @@
 
             <span class="c1"># When there is no lights or env maps, we notify the user.</span>
             <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">lights</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">env_maps</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
-                <span class="nb">print</span><span class="p">(</span>
-                    <span class="s2">"</span><span class="se">\033</span><span class="s2">[93m [WARNING] NyxCameraSensor: The current scene has no lights or environment maps. "</span>
-                    <span class="s2">"If this is unintentional, please add a light source or an environment map.</span><span class="se">\033</span><span class="s2">[0m"</span>
+                <span class="n">gs</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
+                    <span class="s2">"NyxCameraSensor: The current scene has no lights or environment maps. "</span>
+                    <span class="s2">"If this is unintentional, please add a light source or an environment map."</span>
                 <span class="p">)</span>
 
             <span class="c1"># Generate the complete export path.</span>
-            <span class="n">complete_path</span> <span class="o">=</span> <span class="n">_nyx_make_complete_path</span><span class="p">(</span>
+            <span class="n">complete_path</span> <span class="o">=</span> <span class="n">nyx_cache_path</span><span class="p">(</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">_shared_metadata</span><span class="o">.</span><span class="n">scene_description_export_path</span>
             <span class="p">)</span>
 
@@ -748,13 +746,7 @@
                 <span class="n">light_fields</span><span class="o">=</span><span class="n">light_fields</span><span class="p">,</span>
             <span class="p">)</span>
 
-            <span class="c1"># Export the scene to a json file that the Nyx renderer can read.</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">_shared_metadata</span><span class="o">.</span><span class="n">scene_exporter</span><span class="o">.</span><span class="n">export_to_file</span><span class="p">(</span>
-                <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
-                    <span class="n">complete_path</span><span class="p">,</span>
-                    <span class="s2">"nyx_scene.json"</span><span class="p">,</span>
-                <span class="p">)</span>
-            <span class="p">)</span>
+            <span class="c1"># The renderer takes the SceneAsset straight from the exporter, no json round-trip</span>
 
             <span class="c1"># Get max resolution across all cameras</span>
             <span class="n">max_width</span><span class="p">,</span> <span class="n">max_height</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_max_resolution</span><span class="p">(</span>
@@ -776,10 +768,7 @@
             <span class="n">debug_view</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_shared_metadata</span><span class="o">.</span><span class="n">sensors</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">_options</span><span class="o">.</span><span class="n">debug_view</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_shared_metadata</span><span class="o">.</span><span class="n">renderer</span> <span class="o">=</span> <span class="n">NyxPyRenderer</span><span class="p">(</span>
                 <span class="n">scene</span><span class="p">,</span>
-                <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
-                    <span class="n">complete_path</span><span class="p">,</span>
-                    <span class="s2">"nyx_scene.json"</span><span class="p">,</span>
-                <span class="p">),</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_shared_metadata</span><span class="o">.</span><span class="n">scene_exporter</span><span class="o">.</span><span class="n">scene_asset</span><span class="p">,</span>
                 <span class="n">max_width</span><span class="p">,</span>
                 <span class="n">max_height</span><span class="p">,</span>
                 <span class="n">n_envs</span><span class="o">=</span><span class="n">n_envs</span><span class="p">,</span>
@@ -804,7 +793,7 @@
 <a class="viewcode-back" href="../../api_reference/generated/gs_nyx_plugin.nyx_camera_sensor.NyxCameraSensor.pick_pixel.html#gs_nyx_plugin.nyx_camera_sensor.NyxCameraSensor.pick_pixel">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">pick_pixel</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">camera_index</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="nb">int</span>
-    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="n">NyxPickPixelResult</span><span class="p">]:</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">NyxPickPixelResult</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Cast a ray through pixel (x, y) of the given camera and return what it hits.</span>
 
@@ -850,10 +839,6 @@
         <span class="c1"># Shorthand</span>
         <span class="n">sensors</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_shared_metadata</span><span class="o">.</span><span class="n">sensors</span> <span class="ow">or</span> <span class="p">[</span><span class="bp">self</span><span class="p">]</span>
         <span class="n">renderer</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_shared_metadata</span><span class="o">.</span><span class="n">renderer</span>
-        <span class="n">scene</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_manager</span><span class="o">.</span><span class="n">_sim</span><span class="o">.</span><span class="n">scene</span>
-
-        <span class="c1"># Update visualization transforms</span>
-        <span class="n">scene</span><span class="o">.</span><span class="n">visualizer</span><span class="o">.</span><span class="n">update_visual_states</span><span class="p">()</span>
 
         <span class="c1"># Compute per-env attachment transforms for ALL attached sensors</span>
         <span class="k">for</span> <span class="n">sensor</span> <span class="ow">in</span> <span class="n">sensors</span><span class="p">:</span>
@@ -882,6 +867,11 @@
                     <span class="n">sensor</span><span class="o">.</span><span class="n">_options</span><span class="o">.</span><span class="n">up</span><span class="p">,</span>
                 <span class="p">)</span>
 
+        <span class="c1"># Push the lights changed by set_light() since the last render</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_shared_metadata</span><span class="o">.</span><span class="n">lights_dirty</span><span class="p">:</span>
+            <span class="n">renderer</span><span class="o">.</span><span class="n">sync_lights</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_shared_metadata</span><span class="o">.</span><span class="n">lights_dirty</span> <span class="o">=</span> <span class="kc">False</span>
+
         <span class="c1"># One upload and one sync for every env, then Nyx renders every (env, camera) pair.</span>
         <span class="n">renderer</span><span class="o">.</span><span class="n">update_scene</span><span class="p">()</span>
         <span class="n">renderer</span><span class="o">.</span><span class="n">render_all</span><span class="p">()</span>
@@ -891,6 +881,39 @@
             <span class="n">sensor</span><span class="o">.</span><span class="n">_stale</span> <span class="o">=</span> <span class="kc">False</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">_shared_metadata</span><span class="o">.</span><span class="n">last_render_timestep</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_manager</span><span class="o">.</span><span class="n">_sim</span><span class="o">.</span><span class="n">cur_step_global</span>
+
+<div class="viewcode-block" id="NyxCameraSensor.set_light">
+<a class="viewcode-back" href="../../api_reference/generated/gs_nyx_plugin.nyx_camera_sensor.NyxCameraSensor.set_light.html#gs_nyx_plugin.nyx_camera_sensor.NyxCameraSensor.set_light">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">set_light</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">light_index</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">light_dict</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]):</span>
+<span class="w">        </span><span class="sd">"""Replace one of this camera's lights (applies to all envs and all cameras on next render).</span>
+
+<span class="sd">        The light keeps its slot: turn it off with an ``intensity`` of 0, lights are</span>
+<span class="sd">        not added or removed after the build.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        light_index : int</span>
+<span class="sd">            Index of the light in this camera's ``lights`` option.</span>
+<span class="sd">        light_dict : dict</span>
+<span class="sd">            The new light, in the format of the ``lights`` option.</span>
+<span class="sd">        """</span>
+        <span class="n">num_lights</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_options</span><span class="o">.</span><span class="n">lights</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">light_index</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">light_index</span> <span class="o">&gt;=</span> <span class="n">num_lights</span><span class="p">:</span>
+            <span class="n">gs</span><span class="o">.</span><span class="n">raise_exception</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"NyxCameraSensor: light index </span><span class="si">{</span><span class="n">light_index</span><span class="si">}</span><span class="s2"> is out of range, this camera has </span><span class="si">{</span><span class="n">num_lights</span><span class="si">}</span><span class="s2"> lights."</span>
+            <span class="p">)</span>
+
+        <span class="c1"># Write the light in the scene asset, the next render syncs it</span>
+        <span class="n">light</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_convert_light_dict_to_asset</span><span class="p">(</span><span class="n">light_dict</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_shared_metadata</span><span class="o">.</span><span class="n">scene_exporter</span><span class="o">.</span><span class="n">set_light</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_first_light_idx</span> <span class="o">+</span> <span class="n">light_index</span><span class="p">,</span> <span class="n">light</span>
+        <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_shared_metadata</span><span class="o">.</span><span class="n">lights_dirty</span> <span class="o">=</span> <span class="kc">True</span>
+
+        <span class="c1"># The lights are shared by every camera</span>
+        <span class="k">for</span> <span class="n">sensor</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_shared_metadata</span><span class="o">.</span><span class="n">sensors</span><span class="p">:</span>
+            <span class="n">sensor</span><span class="o">.</span><span class="n">_stale</span> <span class="o">=</span> <span class="kc">True</span></div>
+
 
 <div class="viewcode-block" id="NyxCameraSensor.update_camera_pose">
 <a class="viewcode-back" href="../../api_reference/generated/gs_nyx_plugin.nyx_camera_sensor.NyxCameraSensor.update_camera_pose.html#gs_nyx_plugin.nyx_camera_sensor.NyxCameraSensor.update_camera_pose">[docs]</a>
@@ -926,7 +949,7 @@
 
 
     <span class="nd">@staticmethod</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">_get_max_resolution</span><span class="p">(</span><span class="n">options_list</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">NyxCameraOptions</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_get_max_resolution</span><span class="p">(</span><span class="n">options_list</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">NyxCameraOptions</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""Get the maximum resolution across all camera options."""</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">options_list</span><span class="p">:</span>
             <span class="k">return</span> <span class="mi">1024</span><span class="p">,</span> <span class="mi">1024</span>

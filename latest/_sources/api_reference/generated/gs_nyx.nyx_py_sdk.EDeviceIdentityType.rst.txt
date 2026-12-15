@@ -27,6 +27,7 @@ EDeviceIdentityType
    
       ~EDeviceIdentityType.LUID
       ~EDeviceIdentityType.PCIBus
+      ~EDeviceIdentityType.RegistryID
       ~EDeviceIdentityType.Count
    
    

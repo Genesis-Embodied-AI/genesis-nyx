@@ -33,7 +33,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=9c3e77be" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=4b7455de" />
   
   <!-- So that users can add custom icons -->
@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
 
-    <script src="../../_static/documentation_options.js?v=8618f531"></script>
+    <script src="../../_static/documentation_options.js?v=297ad043"></script>
     <script src="../../_static/doctools.js?v=9a2dae69"></script>
     <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -51,7 +51,7 @@
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
     <script src="../../_static/togglebutton.js?v=b8b12719"></script>
-    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
@@ -59,8 +59,8 @@
     <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/advanced/lights';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.17.1';
-        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://genesis-embodied-ai.github.io/nyx-for-genesis/_static/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.9';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://genesis-embodied-ai.github.io/genesis-nyx/_static/version_switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.12';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -68,10 +68,10 @@
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="Environment maps" href="environment_maps.html" />
-    <link rel="prev" title="Camera profiles" href="camera_profiles.html" />
+    <link rel="prev" title="Depth of field" href="depth_of_field.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.9" />
+  <meta name="docsearch:version" content="0.1.12" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -367,6 +367,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../quickstart.html">Quickstart</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../concepts.html">Concepts</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../supported_features.html">Supported features</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../known_limitations.html">Known limitations</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../known_issues.html">Known issues</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../changelog.html">Changelog</a></li>
 </ul>
@@ -379,12 +380,22 @@
 <li class="toctree-l1"><a class="reference internal" href="../examples/gaussian_splat.html">Gaussian splat</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/object_picking.html">Object picking</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/multi_camera_multi_env.html">Multiple cameras and parallel environments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/glass.html">Glass</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/dynamic_texture.html">Dynamic texture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/runtime_lights.html">Runtime lights</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/depth_of_field.html">Depth of field</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Advanced topics</span></p>
 <ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="sensor_lifecycle.html">Sensor lifecycle</a></li>
-<li class="toctree-l1"><a class="reference internal" href="gpu_backends.html">GPU backends: CUDA and ROCm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gpu_backends.html">GPU backends: CUDA, ROCm and Metal</a></li>
+<li class="toctree-l1"><a class="reference internal" href="render_modes.html">Render modes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="image_quality.html">Image quality and performance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="materials.html">Materials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gltf_import.html">glTF import</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dynamic_textures.html">Dynamic textures</a></li>
 <li class="toctree-l1"><a class="reference internal" href="camera_profiles.html">Camera profiles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="depth_of_field.html">Depth of field</a></li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">Lights</a></li>
 <li class="toctree-l1"><a class="reference internal" href="environment_maps.html">Environment maps</a></li>
 <li class="toctree-l1"><a class="reference internal" href="splats.html">Gaussian splats</a></li>
@@ -451,7 +462,7 @@
   <section class="tex2jax_ignore mathjax_ignore" id="lights">
 <h1>Lights<a class="headerlink" href="#lights" title="Link to this heading">#</a></h1>
 <p>Lights are declared on a Nyx camera sensor via the <code class="docutils literal notranslate"><span class="pre">lights</span></code> field of <a class="reference internal" href="../../api_reference/generated/gs_nyx_plugin.nyx_camera_options.NyxCameraOptions.html#gs_nyx_plugin.nyx_camera_options.NyxCameraOptions" title="gs_nyx_plugin.nyx_camera_options.NyxCameraOptions"><code class="xref py py-class docutils literal notranslate"><span class="pre">NyxCameraOptions</span></code></a>. At <code class="docutils literal notranslate"><span class="pre">scene.build()</span></code>, the plugin collects the lights from every Nyx sensor in the scene, converts each one to a <a class="reference internal" href="../../api_reference/generated/gs_nyx.nyx_py_sdk.LightAsset.html#gs_nyx.nyx_py_sdk.LightAsset" title="gs_nyx.nyx_py_sdk.LightAsset"><code class="xref py py-class docutils literal notranslate"><span class="pre">LightAsset</span></code></a> (kinds enumerated by <a class="reference internal" href="../../api_reference/generated/gs_nyx.nyx_py_sdk.ELightType.html#gs_nyx.nyx_py_sdk.ELightType" title="gs_nyx.nyx_py_sdk.ELightType"><code class="xref py py-class docutils literal notranslate"><span class="pre">ELightType</span></code></a>), and writes the union into the shared Nyx scene description.</p>
-<p>This page describes the supported light types, their parameters, the coordinate convention, and the runtime constraints that apply once the scene is built.</p>
+<p>This page describes the supported light types, their parameters, the coordinate convention, and how to update a light once the scene is built.</p>
 <section id="declaring-lights">
 <h2>Declaring lights<a class="headerlink" href="#declaring-lights" title="Link to this heading">#</a></h2>
 <p>A light is a Python dictionary with a required <code class="docutils literal notranslate"><span class="pre">type</span></code> key. The dictionary is passed to the <code class="docutils literal notranslate"><span class="pre">lights</span></code> field of <a class="reference internal" href="../../api_reference/generated/gs_nyx_plugin.nyx_camera_options.NyxCameraOptions.html#gs_nyx_plugin.nyx_camera_options.NyxCameraOptions" title="gs_nyx_plugin.nyx_camera_options.NyxCameraOptions"><code class="xref py py-class docutils literal notranslate"><span class="pre">NyxCameraOptions</span></code></a> as a list:</p>
@@ -639,7 +650,7 @@
 </section>
 <section id="units">
 <span id="id1"></span><h2>Units<a class="headerlink" href="#units" title="Link to this heading">#</a></h2>
-<p>Light intensity is expressed in <strong>photometric</strong> units — quantities weighted by the human eye’s spectral response, in contrast with radiometric (energy-based) units. The plugin fixes one photometric unit per light type to match physical convention. The full Nyx unit enum (<a class="reference internal" href="../../api_reference/generated/gs_nyx.nyx_py_sdk.ELightUnit.html#gs_nyx.nyx_py_sdk.ELightUnit" title="gs_nyx.nyx_py_sdk.ELightUnit"><code class="xref py py-class docutils literal notranslate"><span class="pre">ELightUnit</span></code></a>: Candela / Nit / EV100) is not currently surfaced through <a class="reference internal" href="../../api_reference/generated/gs_nyx_plugin.nyx_camera_options.NyxCameraOptions.html#gs_nyx_plugin.nyx_camera_options.NyxCameraOptions" title="gs_nyx_plugin.nyx_camera_options.NyxCameraOptions"><code class="xref py py-class docutils literal notranslate"><span class="pre">NyxCameraOptions</span></code></a>.</p>
+<p>Light intensity is expressed in <strong>photometric</strong> units — quantities weighted by the human eye’s spectral response, in contrast with radiometric (energy-based) units. The plugin fixes one photometric unit per light type to match physical convention. How bright a given intensity looks in the image depends on the exposure of the camera, see <a class="reference internal" href="camera_profiles.html#camera-exposure"><span class="std std-ref">Exposure</span></a>. The full Nyx unit enum (<a class="reference internal" href="../../api_reference/generated/gs_nyx.nyx_py_sdk.ELightUnit.html#gs_nyx.nyx_py_sdk.ELightUnit" title="gs_nyx.nyx_py_sdk.ELightUnit"><code class="xref py py-class docutils literal notranslate"><span class="pre">ELightUnit</span></code></a>: Candela / Nit / EV100) is not currently surfaced through <a class="reference internal" href="../../api_reference/generated/gs_nyx_plugin.nyx_camera_options.NyxCameraOptions.html#gs_nyx_plugin.nyx_camera_options.NyxCameraOptions" title="gs_nyx_plugin.nyx_camera_options.NyxCameraOptions"><code class="xref py py-class docutils literal notranslate"><span class="pre">NyxCameraOptions</span></code></a>.</p>
 <section id="plugin-defaults">
 <h3>Plugin defaults<a class="headerlink" href="#plugin-defaults" title="Link to this heading">#</a></h3>
 <div class="pst-scrollable-table-container"><table class="table">
@@ -740,11 +751,47 @@
 <h2>Coordinate convention<a class="headerlink" href="#coordinate-convention" title="Link to this heading">#</a></h2>
 <p>All positions and directions are specified in Genesis Z-up world coordinates. The plugin converts them to Nyx Y-up at build time. No manual axis swap is required.</p>
 </section>
+<section id="updating-a-light-at-runtime">
+<h2>Updating a light at runtime<a class="headerlink" href="#updating-a-light-at-runtime" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="../../api_reference/generated/gs_nyx_plugin.nyx_camera_sensor.NyxCameraSensor.set_light.html#gs_nyx_plugin.nyx_camera_sensor.NyxCameraSensor.set_light" title="gs_nyx_plugin.nyx_camera_sensor.NyxCameraSensor.set_light"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_light()</span></code></a> replaces one light after <code class="docutils literal notranslate"><span class="pre">scene.build()</span></code>. It takes the index of the light in the <code class="docutils literal notranslate"><span class="pre">lights</span></code> list of the camera it is called on, and a dictionary in the same format:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">cam</span> <span class="o">=</span> <span class="n">scene</span><span class="o">.</span><span class="n">add_sensor</span><span class="p">(</span><span class="n">NyxCameraOptions</span><span class="p">(</span>
+    <span class="n">res</span>    <span class="o">=</span> <span class="p">(</span><span class="mi">512</span><span class="p">,</span> <span class="mi">512</span><span class="p">),</span>
+    <span class="n">pos</span>    <span class="o">=</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span>
+    <span class="n">lookat</span> <span class="o">=</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span>
+    <span class="n">lights</span> <span class="o">=</span> <span class="p">[</span><span class="n">SPOT</span><span class="p">,</span> <span class="n">POINT</span><span class="p">],</span>
+<span class="p">))</span>
+<span class="n">scene</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
+
+<span class="c1"># Dim the point light, turn it red and move it</span>
+<span class="n">cam</span><span class="o">.</span><span class="n">set_light</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="p">{</span>
+    <span class="s2">"type"</span><span class="p">:</span>      <span class="s2">"point"</span><span class="p">,</span>
+    <span class="s2">"pos"</span><span class="p">:</span>       <span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">),</span>
+    <span class="s2">"color"</span><span class="p">:</span>     <span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span>
+    <span class="s2">"intensity"</span><span class="p">:</span> <span class="mf">10.0</span><span class="p">,</span>
+    <span class="s2">"range"</span><span class="p">:</span>     <span class="mf">10.0</span><span class="p">,</span>
+<span class="p">})</span>
+
+<span class="c1"># Turn the spot light off</span>
+<span class="n">cam</span><span class="o">.</span><span class="n">set_light</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="p">{</span><span class="o">**</span><span class="n">SPOT</span><span class="p">,</span> <span class="s2">"intensity"</span><span class="p">:</span> <span class="mf">0.0</span><span class="p">})</span>
+
+<span class="n">scene</span><span class="o">.</span><span class="n">step</span><span class="p">()</span>
+<span class="n">rgb</span> <span class="o">=</span> <span class="n">cam</span><span class="o">.</span><span class="n">read</span><span class="p">()</span><span class="o">.</span><span class="n">rgb</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>The dictionary replaces the light as a whole: a key left out takes its default, not its previous value.</p></li>
+<li><p>Any property can change, the type included.</p></li>
+<li><p>The change applies to every environment and every camera, on the next render.</p></li>
+<li><p>The number of lights is fixed at build. To add a light later, declare it at build with an <code class="docutils literal notranslate"><span class="pre">intensity</span></code> of 0; to remove one, set its <code class="docutils literal notranslate"><span class="pre">intensity</span></code> to 0.</p></li>
+</ul>
+<p>The <a class="reference internal" href="../examples/runtime_lights.html"><span class="doc">runtime lights example</span></a> moves and fades three lamps this way.</p>
+<p>This makes per-episode lighting randomization possible without rebuilding the scene. The lights are shared by all environments: two environments cannot have different lights in the same frame.</p>
+</section>
 <section id="lifecycle-and-constraints">
 <h2>Lifecycle and constraints<a class="headerlink" href="#lifecycle-and-constraints" title="Link to this heading">#</a></h2>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>Lights are baked into the scene at <code class="docutils literal notranslate"><span class="pre">scene.build()</span></code> and cannot be modified at runtime. Mutating the <code class="docutils literal notranslate"><span class="pre">lights</span></code> field of <a class="reference internal" href="../../api_reference/generated/gs_nyx_plugin.nyx_camera_options.NyxCameraOptions.html#gs_nyx_plugin.nyx_camera_options.NyxCameraOptions" title="gs_nyx_plugin.nyx_camera_options.NyxCameraOptions"><code class="xref py py-class docutils literal notranslate"><span class="pre">NyxCameraOptions</span></code></a> after build has no effect on rendered output. To change lighting, rebuild the scene.</p>
+<p>Mutating the <code class="docutils literal notranslate"><span class="pre">lights</span></code> field of <a class="reference internal" href="../../api_reference/generated/gs_nyx_plugin.nyx_camera_options.NyxCameraOptions.html#gs_nyx_plugin.nyx_camera_options.NyxCameraOptions" title="gs_nyx_plugin.nyx_camera_options.NyxCameraOptions"><code class="xref py py-class docutils literal notranslate"><span class="pre">NyxCameraOptions</span></code></a> after <code class="docutils literal notranslate"><span class="pre">scene.build()</span></code> has no effect on the rendered output. Use <a class="reference internal" href="../../api_reference/generated/gs_nyx_plugin.nyx_camera_sensor.NyxCameraSensor.set_light.html#gs_nyx_plugin.nyx_camera_sensor.NyxCameraSensor.set_light" title="gs_nyx_plugin.nyx_camera_sensor.NyxCameraSensor.set_light"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_light()</span></code></a>.</p>
 </div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
@@ -776,12 +823,12 @@
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="camera_profiles.html"
+       href="depth_of_field.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Camera profiles</p>
+        <p class="prev-next-title">Depth of field</p>
       </div>
     </a>
     <a class="right-next"
@@ -828,6 +875,7 @@
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#coordinate-convention">Coordinate convention</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#updating-a-light-at-runtime">Updating a light at runtime</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lifecycle-and-constraints">Lifecycle and constraints</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#see-also">See also</a></li>
 </ul>

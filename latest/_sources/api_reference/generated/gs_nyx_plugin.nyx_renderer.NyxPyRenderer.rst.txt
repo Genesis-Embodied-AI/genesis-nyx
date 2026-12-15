@@ -58,6 +58,7 @@ NyxPyRenderer
       ~NyxPyRenderer.pick_pixel
       ~NyxPyRenderer.render
       ~NyxPyRenderer.render_all
+      ~NyxPyRenderer.sync_lights
       ~NyxPyRenderer.unload_scene
       ~NyxPyRenderer.update
       ~NyxPyRenderer.update_camera_tensor

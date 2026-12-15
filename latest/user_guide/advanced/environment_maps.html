@@ -33,7 +33,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=9c3e77be" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=4b7455de" />
   
   <!-- So that users can add custom icons -->
@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
 
-    <script src="../../_static/documentation_options.js?v=8618f531"></script>
+    <script src="../../_static/documentation_options.js?v=297ad043"></script>
     <script src="../../_static/doctools.js?v=9a2dae69"></script>
     <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -51,14 +51,14 @@
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
     <script src="../../_static/togglebutton.js?v=b8b12719"></script>
-    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/advanced/environment_maps';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.17.1';
-        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://genesis-embodied-ai.github.io/nyx-for-genesis/_static/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.9';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://genesis-embodied-ai.github.io/genesis-nyx/_static/version_switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.12';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -69,7 +69,7 @@
     <link rel="prev" title="Lights" href="lights.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.9" />
+  <meta name="docsearch:version" content="0.1.12" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -365,6 +365,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../quickstart.html">Quickstart</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../concepts.html">Concepts</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../supported_features.html">Supported features</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../known_limitations.html">Known limitations</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../known_issues.html">Known issues</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../changelog.html">Changelog</a></li>
 </ul>
@@ -377,12 +378,22 @@
 <li class="toctree-l1"><a class="reference internal" href="../examples/gaussian_splat.html">Gaussian splat</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/object_picking.html">Object picking</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/multi_camera_multi_env.html">Multiple cameras and parallel environments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/glass.html">Glass</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/dynamic_texture.html">Dynamic texture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/runtime_lights.html">Runtime lights</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/depth_of_field.html">Depth of field</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Advanced topics</span></p>
 <ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="sensor_lifecycle.html">Sensor lifecycle</a></li>
-<li class="toctree-l1"><a class="reference internal" href="gpu_backends.html">GPU backends: CUDA and ROCm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gpu_backends.html">GPU backends: CUDA, ROCm and Metal</a></li>
+<li class="toctree-l1"><a class="reference internal" href="render_modes.html">Render modes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="image_quality.html">Image quality and performance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="materials.html">Materials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gltf_import.html">glTF import</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dynamic_textures.html">Dynamic textures</a></li>
 <li class="toctree-l1"><a class="reference internal" href="camera_profiles.html">Camera profiles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="depth_of_field.html">Depth of field</a></li>
 <li class="toctree-l1"><a class="reference internal" href="lights.html">Lights</a></li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">Environment maps</a></li>
 <li class="toctree-l1"><a class="reference internal" href="splats.html">Gaussian splats</a></li>

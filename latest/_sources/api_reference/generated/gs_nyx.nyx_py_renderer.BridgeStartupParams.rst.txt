@@ -56,11 +56,10 @@ BridgeStartupParams
       :nosignatures:
    
       ~BridgeStartupParams.debugView
-      ~BridgeStartupParams.deviceData
+      ~BridgeStartupParams.devicePickOptions
       ~BridgeStartupParams.maxViewportHeight
       ~BridgeStartupParams.maxViewportWidth
       ~BridgeStartupParams.openWindow
-      ~BridgeStartupParams.pickStrategy
       ~BridgeStartupParams.renderMode
    
    

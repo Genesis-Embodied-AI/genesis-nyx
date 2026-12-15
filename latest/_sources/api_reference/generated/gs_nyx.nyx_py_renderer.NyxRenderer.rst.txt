@@ -52,25 +52,27 @@ NyxRenderer
       :toctree:
       :nosignatures:
    
-      ~NyxRenderer.allocate_scene_buffers
       ~NyxRenderer.buffer_size
       ~NyxRenderer.camera_resolution
       ~NyxRenderer.color_output_size
       ~NyxRenderer.color_slot
       ~NyxRenderer.device_identity
       ~NyxRenderer.export_buffer
+      ~NyxRenderer.export_dynamic_texture
       ~NyxRenderer.external_memory_handle_type
-      ~NyxRenderer.load_scene_from_file
+      ~NyxRenderer.load_scene
       ~NyxRenderer.pick_pixel
-      ~NyxRenderer.reload
       ~NyxRenderer.render_batch
       ~NyxRenderer.render_frame
+      ~NyxRenderer.replace_scene
       ~NyxRenderer.set_debug_view
       ~NyxRenderer.set_deform_entity_active_triangles
+      ~NyxRenderer.set_dynamic_texture_layers
       ~NyxRenderer.set_env_map
       ~NyxRenderer.set_render_mode
       ~NyxRenderer.shutdown
       ~NyxRenderer.startup
+      ~NyxRenderer.sync_lights
       ~NyxRenderer.trace_ray
       ~NyxRenderer.unload_scene
       ~NyxRenderer.update

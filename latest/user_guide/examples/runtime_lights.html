@@ -1,0 +1,830 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Runtime lights &#8212; Nyx for Genesis</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=4b7455de" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../../_static/documentation_options.js?v=297ad043"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js?v=b8b12719"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/examples/runtime_lights';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.17.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://genesis-embodied-ai.github.io/genesis-nyx/_static/version_switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.12';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            true;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = true;</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Depth of field" href="depth_of_field.html" />
+    <link rel="prev" title="Dynamic texture" href="dynamic_texture.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.1.12" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Nyx for Genesis</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api_reference/index.html">
+    API reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://genesis-world.readthedocs.io/" title="Genesis" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-book fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">Genesis</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+          
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api_reference/index.html">
+    API reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://genesis-world.readthedocs.io/" title="Genesis" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-book fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">Genesis</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar"><svg class="pst-icon svg-inline--fa" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../concepts.html">Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../supported_features.html">Supported features</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../known_limitations.html">Known limitations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../known_issues.html">Known issues</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changelog.html">Changelog</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Examples</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="hello_nyx.html">Hello, Nyx</a></li>
+<li class="toctree-l1"><a class="reference internal" href="attached_camera.html">Attaching a camera</a></li>
+<li class="toctree-l1"><a class="reference internal" href="materials.html">Materials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="light_types.html">Light types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gaussian_splat.html">Gaussian splat</a></li>
+<li class="toctree-l1"><a class="reference internal" href="object_picking.html">Object picking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multi_camera_multi_env.html">Multiple cameras and parallel environments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="glass.html">Glass</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dynamic_texture.html">Dynamic texture</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Runtime lights</a></li>
+<li class="toctree-l1"><a class="reference internal" href="depth_of_field.html">Depth of field</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Advanced topics</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../advanced/sensor_lifecycle.html">Sensor lifecycle</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/gpu_backends.html">GPU backends: CUDA, ROCm and Metal</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/render_modes.html">Render modes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/image_quality.html">Image quality and performance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/materials.html">Materials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/gltf_import.html">glTF import</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/dynamic_textures.html">Dynamic textures</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/camera_profiles.html">Camera profiles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/depth_of_field.html">Depth of field</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/lights.html">Lights</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/environment_maps.html">Environment maps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/splats.html">Gaussian splats</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">User guide</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Runtime lights</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="runtime-lights">
+<h1>Runtime lights<a class="headerlink" href="#runtime-lights" title="Link to this heading">#</a></h1>
+<p>Three point lights replaced every frame with <a class="reference internal" href="../../api_reference/generated/gs_nyx_plugin.nyx_camera_sensor.NyxCameraSensor.set_light.html#gs_nyx_plugin.nyx_camera_sensor.NyxCameraSensor.set_light" title="gs_nyx_plugin.nyx_camera_sensor.NyxCameraSensor.set_light"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_light()</span></code></a>, after <code class="docutils literal notranslate"><span class="pre">scene.build()</span></code>: one moves, two fade in and out.</p>
+<p><img alt="Rendered output of " src="../../_images/10_runtime_lights.png" /></p>
+<div  class="sphinx-contrib-video-container align-left"><video autoplay="True" controls="True" loop="True" muted="True" preload="auto" width="100%" playsinline="True"><source src="../../_images/10_runtime_lights.mp4" type="video/mp4"></video></div><section id="what-it-shows">
+<h2>What it shows<a class="headerlink" href="#what-it-shows" title="Link to this heading">#</a></h2>
+<p>The scene is a floor, a back wall and a few white props, which take the colour of the light they receive. The camera declares four lights at build: a dim directional fill light, then three point lamps. The loop then calls <code class="docutils literal notranslate"><span class="pre">set_light</span></code> three times per frame:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Light index</p></th>
+<th class="head"><p>Lamp</p></th>
+<th class="head"><p>What changes</p></th>
+<th class="head"><p>What to look for</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>White</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pos</span></code></p></td>
+<td><p>The lamp travels on a circle, and the shadows on the wall turn with it.</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>Warm</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">intensity</span></code></p></td>
+<td><p>Fades in and out, down to 0.</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>Cold</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">intensity</span></code></p></td>
+<td><p>Fades in opposition to the warm lamp.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A few things worth noting:</p>
+<ul class="simple">
+<li><p><strong>The index is the position in the <code class="docutils literal notranslate"><span class="pre">lights</span></code> list.</strong> The fill light is light 0 and is never touched, so the lamps are lights 1, 2 and 3.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">set_light</span></code> replaces the light as a whole.</strong> A key left out takes its default, not its previous value. This is why <code class="docutils literal notranslate"><span class="pre">lamps_at</span></code> starts from the full dictionary of each lamp (<code class="docutils literal notranslate"><span class="pre">{**WARM_LAMP,</span> <span class="pre">&quot;intensity&quot;:</span> <span class="pre">...}</span></code>) and overrides one key.</p></li>
+<li><p><strong>The number of lights is fixed at build.</strong> A light is turned off with an <code class="docutils literal notranslate"><span class="pre">intensity</span></code> of 0, as the warm and cold lamps are twice per loop.</p></li>
+<li><p><strong>Light colours are linear RGB.</strong> <code class="docutils literal notranslate"><span class="pre">WARM</span></code> and <code class="docutils literal notranslate"><span class="pre">COLD</span></code> are the sRGB colours <code class="docutils literal notranslate"><span class="pre">#ff8000</span></code> and <code class="docutils literal notranslate"><span class="pre">#0080ff</span></code> converted to linear values.</p></li>
+<li><p><strong>A point light is not visible by itself.</strong> The glowing ball that follows the white lamp is a separate entity with an <code class="docutils literal notranslate"><span class="pre">Emission</span></code> surface, moved with <code class="docutils literal notranslate"><span class="pre">set_pos</span></code>. It sits just above the lamp, where it casts no shadow on the scene.</p></li>
+<li><p><strong>Lights are shared by every environment.</strong> With <code class="docutils literal notranslate"><span class="pre">n_envs</span></code> above 1, a <code class="docutils literal notranslate"><span class="pre">set_light</span></code> call changes the light in all of them: two environments cannot have different lights in the same frame.</p></li>
+</ul>
+</section>
+<section id="source">
+<h2>Source<a class="headerlink" href="#source" title="Link to this heading">#</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">  1</span><span class="sd">"""Runtime lights example for the Nyx renderer plugin.</span>
+<span class="linenos">  2</span>
+<span class="linenos">  3</span><span class="sd">Three point lights are declared at build, then replaced every frame with</span>
+<span class="linenos">  4</span><span class="sd">``NyxCameraSensor.set_light``. A white lamp travels on a circle, so its</span>
+<span class="linenos">  5</span><span class="sd">position changes; a warm lamp and a cold lamp fade in and out in turn, so</span>
+<span class="linenos">  6</span><span class="sd">their intensity changes, down to 0 when they are off. The scene is dark and</span>
+<span class="linenos">  7</span><span class="sd">its props are white, so every change of a light shows. The frames are</span>
+<span class="linenos">  8</span><span class="sd">recorded to one MP4, and one of them is saved as a PNG.</span>
+<span class="linenos">  9</span>
+<span class="linenos"> 10</span><span class="sd">Usage:</span>
+<span class="linenos"> 11</span><span class="sd">    uv run python examples/10_runtime_lights.py</span>
+<span class="linenos"> 12</span><span class="sd">"""</span>
+<span class="linenos"> 13</span>
+<span class="linenos"> 14</span><span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+<span class="linenos"> 15</span>
+<span class="linenos"> 16</span><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="linenos"> 17</span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="linenos"> 18</span>
+<span class="linenos"> 19</span><span class="kn">from</span><span class="w"> </span><span class="nn">PIL</span><span class="w"> </span><span class="kn">import</span> <span class="n">Image</span>
+<span class="linenos"> 20</span>
+<span class="linenos"> 21</span><span class="kn">import</span><span class="w"> </span><span class="nn">genesis</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gs</span>
+<span class="linenos"> 22</span><span class="kn">import</span><span class="w"> </span><span class="nn">gs_nyx.nyx_py_renderer</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">npr</span>
+<span class="linenos"> 23</span><span class="kn">import</span><span class="w"> </span><span class="nn">gs_nyx.nyx_py_sdk</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nps</span>
+<span class="linenos"> 24</span><span class="kn">from</span><span class="w"> </span><span class="nn">gs_nyx_plugin.nyx_camera_options</span><span class="w"> </span><span class="kn">import</span> <span class="n">NyxCameraOptions</span>
+<span class="linenos"> 25</span>
+<span class="linenos"> 26</span>
+<span class="linenos"> 27</span><span class="n">HERE</span>        <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span>
+<span class="linenos"> 28</span><span class="n">ENV_MAP</span>     <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">HERE</span><span class="p">,</span> <span class="s2">"assets"</span><span class="p">,</span> <span class="s2">"kloppenheim_07_puresky_4k.hdr"</span><span class="p">)</span>
+<span class="linenos"> 29</span><span class="n">OUTPUT_PATH</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">HERE</span><span class="p">,</span> <span class="s2">"out"</span><span class="p">,</span> <span class="s2">"10_runtime_lights.mp4"</span><span class="p">)</span>
+<span class="linenos"> 30</span><span class="n">STILL_PATH</span>  <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">HERE</span><span class="p">,</span> <span class="s2">"out"</span><span class="p">,</span> <span class="s2">"10_runtime_lights.png"</span><span class="p">)</span>
+<span class="linenos"> 31</span>
+<span class="linenos"> 32</span><span class="c1"># The lights repeat after DURATION seconds, so the video loops.</span>
+<span class="linenos"> 33</span><span class="n">FPS</span>         <span class="o">=</span> <span class="mi">30</span>
+<span class="linenos"> 34</span><span class="n">DURATION</span>    <span class="o">=</span> <span class="mf">6.0</span>
+<span class="linenos"> 35</span><span class="n">STILL_FRAME</span> <span class="o">=</span> <span class="mi">25</span>
+<span class="linenos"> 36</span>
+<span class="linenos"> 37</span><span class="n">CAM_RES</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1280</span><span class="p">,</span> <span class="mi">720</span><span class="p">)</span>
+<span class="linenos"> 38</span>
+<span class="linenos"> 39</span><span class="c1"># Light colours are linear RGB: these are the sRGB colours #ff8000 and #0080ff.</span>
+<span class="linenos"> 40</span><span class="n">WARM</span> <span class="o">=</span> <span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.216</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+<span class="linenos"> 41</span><span class="n">COLD</span> <span class="o">=</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.216</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
+<span class="linenos"> 42</span>
+<span class="linenos"> 43</span><span class="c1"># A dim fill light, so the scene stays readable while the lamps are off.</span>
+<span class="linenos"> 44</span><span class="n">FILL_LIGHT</span> <span class="o">=</span> <span class="p">{</span>
+<span class="linenos"> 45</span>    <span class="s2">"type"</span><span class="p">:</span>      <span class="s2">"directional"</span><span class="p">,</span>
+<span class="linenos"> 46</span>    <span class="s2">"dir"</span><span class="p">:</span>       <span class="p">(</span><span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.75</span><span class="p">),</span>
+<span class="linenos"> 47</span>    <span class="s2">"color"</span><span class="p">:</span>     <span class="p">(</span><span class="mf">0.8</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">),</span>
+<span class="linenos"> 48</span>    <span class="s2">"intensity"</span><span class="p">:</span> <span class="mf">0.35</span><span class="p">,</span>
+<span class="linenos"> 49</span><span class="p">}</span>
+<span class="linenos"> 50</span><span class="c1"># The three lamps, in the order of their light indices after the fill light.</span>
+<span class="linenos"> 51</span><span class="n">MOVING_LAMP</span> <span class="o">=</span> <span class="p">{</span>
+<span class="linenos"> 52</span>    <span class="s2">"type"</span><span class="p">:</span>      <span class="s2">"point"</span><span class="p">,</span>
+<span class="linenos"> 53</span>    <span class="s2">"pos"</span><span class="p">:</span>       <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.5</span><span class="p">,</span> <span class="mf">1.7</span><span class="p">),</span>
+<span class="linenos"> 54</span>    <span class="s2">"color"</span><span class="p">:</span>     <span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">),</span>
+<span class="linenos"> 55</span>    <span class="s2">"intensity"</span><span class="p">:</span> <span class="mf">45.0</span><span class="p">,</span>
+<span class="linenos"> 56</span>    <span class="s2">"range"</span><span class="p">:</span>     <span class="mf">12.0</span><span class="p">,</span>
+<span class="linenos"> 57</span><span class="p">}</span>
+<span class="linenos"> 58</span><span class="n">WARM_LAMP</span> <span class="o">=</span> <span class="p">{</span>
+<span class="linenos"> 59</span>    <span class="s2">"type"</span><span class="p">:</span>      <span class="s2">"point"</span><span class="p">,</span>
+<span class="linenos"> 60</span>    <span class="s2">"pos"</span><span class="p">:</span>       <span class="p">(</span><span class="o">-</span><span class="mf">1.7</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.7</span><span class="p">,</span> <span class="mf">1.4</span><span class="p">),</span>
+<span class="linenos"> 61</span>    <span class="s2">"color"</span><span class="p">:</span>     <span class="n">WARM</span><span class="p">,</span>
+<span class="linenos"> 62</span>    <span class="s2">"intensity"</span><span class="p">:</span> <span class="mf">150.0</span><span class="p">,</span>
+<span class="linenos"> 63</span>    <span class="s2">"range"</span><span class="p">:</span>     <span class="mf">12.0</span><span class="p">,</span>
+<span class="linenos"> 64</span><span class="p">}</span>
+<span class="linenos"> 65</span><span class="n">COLD_LAMP</span> <span class="o">=</span> <span class="p">{</span>
+<span class="linenos"> 66</span>    <span class="s2">"type"</span><span class="p">:</span>      <span class="s2">"point"</span><span class="p">,</span>
+<span class="linenos"> 67</span>    <span class="s2">"pos"</span><span class="p">:</span>       <span class="p">(</span><span class="mf">1.7</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.7</span><span class="p">,</span> <span class="mf">1.4</span><span class="p">),</span>
+<span class="linenos"> 68</span>    <span class="s2">"color"</span><span class="p">:</span>     <span class="n">COLD</span><span class="p">,</span>
+<span class="linenos"> 69</span>    <span class="s2">"intensity"</span><span class="p">:</span> <span class="mf">150.0</span><span class="p">,</span>
+<span class="linenos"> 70</span>    <span class="s2">"range"</span><span class="p">:</span>     <span class="mf">12.0</span><span class="p">,</span>
+<span class="linenos"> 71</span><span class="p">}</span>
+<span class="linenos"> 72</span>
+<span class="linenos"> 73</span><span class="c1"># The circle the moving lamp travels on: centre, radii along x and y, height.</span>
+<span class="linenos"> 74</span><span class="n">ORBIT_CENTER</span> <span class="o">=</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">)</span>
+<span class="linenos"> 75</span><span class="n">ORBIT_RADII</span>  <span class="o">=</span> <span class="p">(</span><span class="mf">1.8</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">)</span>
+<span class="linenos"> 76</span><span class="n">ORBIT_HEIGHT</span> <span class="o">=</span> <span class="mf">1.7</span>
+<span class="linenos"> 77</span><span class="c1"># The marker is a glowing ball just above the moving lamp, where it casts no shadow on the scene.</span>
+<span class="linenos"> 78</span><span class="n">MARKER_OFFSET</span> <span class="o">=</span> <span class="mf">0.12</span>
+<span class="linenos"> 79</span>
+<span class="linenos"> 80</span><span class="c1"># White props, so they take the colour of the lamps: (shape, x, y, size).</span>
+<span class="linenos"> 81</span><span class="n">PROPS</span> <span class="o">=</span> <span class="p">[</span>
+<span class="linenos"> 82</span>    <span class="p">(</span><span class="s2">"box"</span><span class="p">,</span>      <span class="o">-</span><span class="mf">1.5</span><span class="p">,</span>  <span class="mf">0.6</span><span class="p">,</span> <span class="mf">0.50</span><span class="p">),</span> <span class="p">(</span><span class="s2">"cylinder"</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.9</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.70</span><span class="p">),</span> <span class="p">(</span><span class="s2">"sphere"</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.4</span><span class="p">,</span>  <span class="mf">0.7</span><span class="p">,</span> <span class="mf">0.30</span><span class="p">),</span>
+<span class="linenos"> 83</span>    <span class="p">(</span><span class="s2">"cylinder"</span><span class="p">,</span>  <span class="mf">0.2</span><span class="p">,</span>  <span class="mf">0.1</span><span class="p">,</span> <span class="mf">1.00</span><span class="p">),</span> <span class="p">(</span><span class="s2">"box"</span><span class="p">,</span>       <span class="mf">0.8</span><span class="p">,</span>  <span class="mf">0.6</span><span class="p">,</span> <span class="mf">0.70</span><span class="p">),</span> <span class="p">(</span><span class="s2">"sphere"</span><span class="p">,</span>  <span class="mf">1.3</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">),</span>
+<span class="linenos"> 84</span>    <span class="p">(</span><span class="s2">"box"</span><span class="p">,</span>       <span class="mf">1.8</span><span class="p">,</span>  <span class="mf">0.7</span><span class="p">,</span> <span class="mf">0.40</span><span class="p">),</span>
+<span class="linenos"> 85</span><span class="p">]</span>
+<span class="linenos"> 86</span>
+<span class="linenos"> 87</span>
+<span class="linenos"> 88</span><span class="k">def</span><span class="w"> </span><span class="nf">lamps_at</span><span class="p">(</span><span class="n">time</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">dict</span><span class="p">,</span> <span class="nb">dict</span><span class="p">,</span> <span class="nb">dict</span><span class="p">]:</span>
+<span class="linenos"> 89</span><span class="w">    </span><span class="sd">"""The three lamps at a time in seconds."""</span>
+<span class="linenos"> 90</span>    <span class="n">phase</span> <span class="o">=</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">time</span> <span class="o">/</span> <span class="n">DURATION</span>
+<span class="linenos"> 91</span>
+<span class="linenos"> 92</span>    <span class="n">moving</span> <span class="o">=</span> <span class="p">{</span>
+<span class="linenos"> 93</span>        <span class="o">**</span><span class="n">MOVING_LAMP</span><span class="p">,</span>
+<span class="linenos"> 94</span>        <span class="s2">"pos"</span><span class="p">:</span> <span class="p">(</span>
+<span class="linenos"> 95</span>            <span class="n">ORBIT_CENTER</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">ORBIT_RADII</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">phase</span><span class="p">),</span>
+<span class="linenos"> 96</span>            <span class="n">ORBIT_CENTER</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">ORBIT_RADII</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">phase</span><span class="p">),</span>
+<span class="linenos"> 97</span>            <span class="n">ORBIT_HEIGHT</span><span class="p">,</span>
+<span class="linenos"> 98</span>        <span class="p">),</span>
+<span class="linenos"> 99</span>    <span class="p">}</span>
+<span class="linenos">100</span>
+<span class="linenos">101</span>    <span class="c1"># The warm lamp and the cold one fade in opposition, twice per loop. Each reaches 0, which turns it off.</span>
+<span class="linenos">102</span>    <span class="n">level</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">-</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">phase</span><span class="p">)</span>
+<span class="linenos">103</span>    <span class="n">warm</span>  <span class="o">=</span> <span class="p">{</span><span class="o">**</span><span class="n">WARM_LAMP</span><span class="p">,</span> <span class="s2">"intensity"</span><span class="p">:</span> <span class="n">WARM_LAMP</span><span class="p">[</span><span class="s2">"intensity"</span><span class="p">]</span> <span class="o">*</span> <span class="n">level</span><span class="p">}</span>
+<span class="linenos">104</span>    <span class="n">cold</span>  <span class="o">=</span> <span class="p">{</span><span class="o">**</span><span class="n">COLD_LAMP</span><span class="p">,</span> <span class="s2">"intensity"</span><span class="p">:</span> <span class="n">COLD_LAMP</span><span class="p">[</span><span class="s2">"intensity"</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="n">level</span><span class="p">)}</span>
+<span class="linenos">105</span>
+<span class="linenos">106</span>    <span class="k">return</span> <span class="n">moving</span><span class="p">,</span> <span class="n">warm</span><span class="p">,</span> <span class="n">cold</span>
+<span class="linenos">107</span>
+<span class="linenos">108</span>
+<span class="linenos">109</span><span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">110</span>    <span class="n">gs</span><span class="o">.</span><span class="n">init</span><span class="p">()</span>
+<span class="linenos">111</span>
+<span class="linenos">112</span>    <span class="n">scene</span> <span class="o">=</span> <span class="n">gs</span><span class="o">.</span><span class="n">Scene</span><span class="p">(</span>
+<span class="linenos">113</span>        <span class="n">sim_options</span><span class="o">=</span><span class="n">gs</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">SimOptions</span><span class="p">(</span><span class="n">dt</span><span class="o">=</span><span class="mf">1.0</span> <span class="o">/</span> <span class="n">FPS</span><span class="p">),</span>
+<span class="linenos">114</span>        <span class="n">show_viewer</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+<span class="linenos">115</span>    <span class="p">)</span>
+<span class="linenos">116</span>
+<span class="linenos">117</span>    <span class="n">scene</span><span class="o">.</span><span class="n">add_entity</span><span class="p">(</span>
+<span class="linenos">118</span>        <span class="n">morph</span><span class="o">=</span><span class="n">gs</span><span class="o">.</span><span class="n">morphs</span><span class="o">.</span><span class="n">Plane</span><span class="p">(),</span>
+<span class="linenos">119</span>        <span class="n">surface</span><span class="o">=</span><span class="n">gs</span><span class="o">.</span><span class="n">surfaces</span><span class="o">.</span><span class="n">Rough</span><span class="p">(</span><span class="n">color</span><span class="o">=</span><span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.52</span><span class="p">),</span> <span class="n">roughness</span><span class="o">=</span><span class="mf">0.3</span><span class="p">),</span>
+<span class="linenos">120</span>    <span class="p">)</span>
+<span class="linenos">121</span>
+<span class="linenos">122</span>    <span class="c1"># A back wall that catches the shadows.</span>
+<span class="linenos">123</span>    <span class="n">scene</span><span class="o">.</span><span class="n">add_entity</span><span class="p">(</span>
+<span class="linenos">124</span>        <span class="n">morph</span><span class="o">=</span><span class="n">gs</span><span class="o">.</span><span class="n">morphs</span><span class="o">.</span><span class="n">Box</span><span class="p">(</span><span class="n">pos</span><span class="o">=</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.6</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">),</span> <span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mf">20.0</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mf">4.0</span><span class="p">),</span> <span class="n">fixed</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">collision</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span>
+<span class="linenos">125</span>        <span class="n">surface</span><span class="o">=</span><span class="n">gs</span><span class="o">.</span><span class="n">surfaces</span><span class="o">.</span><span class="n">Rough</span><span class="p">(</span><span class="n">color</span><span class="o">=</span><span class="p">(</span><span class="mf">0.6</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">),</span> <span class="n">roughness</span><span class="o">=</span><span class="mf">0.8</span><span class="p">),</span>
+<span class="linenos">126</span>    <span class="p">)</span>
+<span class="linenos">127</span>
+<span class="linenos">128</span>    <span class="k">for</span> <span class="n">shape</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">size</span> <span class="ow">in</span> <span class="n">PROPS</span><span class="p">:</span>
+<span class="linenos">129</span>        <span class="k">if</span> <span class="n">shape</span> <span class="o">==</span> <span class="s2">"box"</span><span class="p">:</span>
+<span class="linenos">130</span>            <span class="n">morph</span> <span class="o">=</span> <span class="n">gs</span><span class="o">.</span><span class="n">morphs</span><span class="o">.</span><span class="n">Box</span><span class="p">(</span><span class="n">pos</span><span class="o">=</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">size</span> <span class="o">/</span> <span class="mi">2</span><span class="p">),</span> <span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="n">size</span><span class="p">),</span> <span class="n">fixed</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">collision</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="linenos">131</span>        <span class="k">elif</span> <span class="n">shape</span> <span class="o">==</span> <span class="s2">"cylinder"</span><span class="p">:</span>
+<span class="linenos">132</span>            <span class="n">morph</span> <span class="o">=</span> <span class="n">gs</span><span class="o">.</span><span class="n">morphs</span><span class="o">.</span><span class="n">Cylinder</span><span class="p">(</span><span class="n">pos</span><span class="o">=</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">size</span> <span class="o">/</span> <span class="mi">2</span><span class="p">),</span> <span class="n">radius</span><span class="o">=</span><span class="mf">0.12</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="n">size</span><span class="p">,</span> <span class="n">fixed</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">collision</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="linenos">133</span>        <span class="k">else</span><span class="p">:</span>
+<span class="linenos">134</span>            <span class="n">morph</span> <span class="o">=</span> <span class="n">gs</span><span class="o">.</span><span class="n">morphs</span><span class="o">.</span><span class="n">Sphere</span><span class="p">(</span><span class="n">pos</span><span class="o">=</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">size</span><span class="p">),</span> <span class="n">radius</span><span class="o">=</span><span class="n">size</span><span class="p">,</span> <span class="n">fixed</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">collision</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="linenos">135</span>        <span class="n">scene</span><span class="o">.</span><span class="n">add_entity</span><span class="p">(</span><span class="n">morph</span><span class="o">=</span><span class="n">morph</span><span class="p">,</span> <span class="n">surface</span><span class="o">=</span><span class="n">gs</span><span class="o">.</span><span class="n">surfaces</span><span class="o">.</span><span class="n">Rough</span><span class="p">(</span><span class="n">color</span><span class="o">=</span><span class="p">(</span><span class="mf">0.9</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">),</span> <span class="n">roughness</span><span class="o">=</span><span class="mf">0.5</span><span class="p">))</span>
+<span class="linenos">136</span>
+<span class="linenos">137</span>    <span class="c1"># A point light is not visible by itself: this ball shows where the moving lamp is.</span>
+<span class="linenos">138</span>    <span class="n">marker</span> <span class="o">=</span> <span class="n">scene</span><span class="o">.</span><span class="n">add_entity</span><span class="p">(</span>
+<span class="linenos">139</span>        <span class="n">morph</span><span class="o">=</span><span class="n">gs</span><span class="o">.</span><span class="n">morphs</span><span class="o">.</span><span class="n">Sphere</span><span class="p">(</span><span class="n">radius</span><span class="o">=</span><span class="mf">0.04</span><span class="p">,</span> <span class="n">fixed</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">collision</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span>
+<span class="linenos">140</span>        <span class="n">surface</span><span class="o">=</span><span class="n">gs</span><span class="o">.</span><span class="n">surfaces</span><span class="o">.</span><span class="n">Emission</span><span class="p">(</span><span class="n">emissive</span><span class="o">=</span><span class="p">(</span><span class="mf">8.0</span><span class="p">,</span> <span class="mf">8.0</span><span class="p">,</span> <span class="mf">8.0</span><span class="p">)),</span>
+<span class="linenos">141</span>    <span class="p">)</span>
+<span class="linenos">142</span>
+<span class="linenos">143</span>    <span class="n">env_map</span>            <span class="o">=</span> <span class="n">nps</span><span class="o">.</span><span class="n">EnvironmentMapAsset</span><span class="p">()</span>
+<span class="linenos">144</span>    <span class="n">env_map</span><span class="o">.</span><span class="n">texture</span>    <span class="o">=</span> <span class="n">ENV_MAP</span>
+<span class="linenos">145</span>    <span class="n">env_map</span><span class="o">.</span><span class="n">layout</span>     <span class="o">=</span> <span class="n">nps</span><span class="o">.</span><span class="n">EEnvMapLayout</span><span class="o">.</span><span class="n">LongLat</span>
+<span class="linenos">146</span>    <span class="n">env_map</span><span class="o">.</span><span class="n">multiplier</span> <span class="o">=</span> <span class="mf">0.02</span>
+<span class="linenos">147</span>
+<span class="linenos">148</span>    <span class="c1"># Every light is declared at build: their number cannot change afterwards.</span>
+<span class="linenos">149</span>    <span class="n">cam</span> <span class="o">=</span> <span class="n">scene</span><span class="o">.</span><span class="n">add_sensor</span><span class="p">(</span><span class="n">NyxCameraOptions</span><span class="p">(</span>
+<span class="linenos">150</span>        <span class="n">res</span>         <span class="o">=</span> <span class="n">CAM_RES</span><span class="p">,</span>
+<span class="linenos">151</span>        <span class="n">pos</span>         <span class="o">=</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">5.0</span><span class="p">,</span> <span class="mf">1.8</span><span class="p">),</span>
+<span class="linenos">152</span>        <span class="n">lookat</span>      <span class="o">=</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span>  <span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">),</span>
+<span class="linenos">153</span>        <span class="n">fov</span>         <span class="o">=</span> <span class="mf">40.0</span><span class="p">,</span>
+<span class="linenos">154</span>        <span class="n">spp</span>         <span class="o">=</span> <span class="mi">64</span><span class="p">,</span>
+<span class="linenos">155</span>        <span class="n">denoise</span>     <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+<span class="linenos">156</span>        <span class="n">render_mode</span> <span class="o">=</span> <span class="n">npr</span><span class="o">.</span><span class="n">ERenderMode</span><span class="o">.</span><span class="n">FastPathTracer</span><span class="p">,</span>
+<span class="linenos">157</span>        <span class="n">env_maps</span>    <span class="o">=</span> <span class="p">(</span><span class="n">env_map</span><span class="p">,),</span>
+<span class="linenos">158</span>        <span class="n">lights</span>      <span class="o">=</span> <span class="p">[</span><span class="n">FILL_LIGHT</span><span class="p">,</span> <span class="n">MOVING_LAMP</span><span class="p">,</span> <span class="n">WARM_LAMP</span><span class="p">,</span> <span class="n">COLD_LAMP</span><span class="p">],</span>
+<span class="linenos">159</span>    <span class="p">))</span>
+<span class="linenos">160</span>
+<span class="linenos">161</span>    <span class="c1"># Stream the frames to an MP4 file, one per ``scene.step()``.</span>
+<span class="linenos">162</span>    <span class="n">scene</span><span class="o">.</span><span class="n">add_recorder</span><span class="p">(</span>
+<span class="linenos">163</span>        <span class="n">data_func</span>   <span class="o">=</span> <span class="k">lambda</span><span class="p">:</span> <span class="n">cam</span><span class="o">.</span><span class="n">read</span><span class="p">()</span><span class="o">.</span><span class="n">rgb</span><span class="p">,</span>
+<span class="linenos">164</span>        <span class="n">rec_options</span> <span class="o">=</span> <span class="n">gs</span><span class="o">.</span><span class="n">recorders</span><span class="o">.</span><span class="n">VideoFile</span><span class="p">(</span><span class="n">filename</span><span class="o">=</span><span class="n">OUTPUT_PATH</span><span class="p">,</span> <span class="n">fps</span><span class="o">=</span><span class="n">FPS</span><span class="p">),</span>
+<span class="linenos">165</span>    <span class="p">)</span>
+<span class="linenos">166</span>
+<span class="linenos">167</span>    <span class="n">scene</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
+<span class="linenos">168</span>
+<span class="linenos">169</span>    <span class="k">for</span> <span class="n">frame</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">DURATION</span> <span class="o">*</span> <span class="n">FPS</span><span class="p">)):</span>
+<span class="linenos">170</span>        <span class="c1"># Replace the three lamps. The index is the position of the light in the ``lights`` list.</span>
+<span class="linenos">171</span>        <span class="n">moving</span><span class="p">,</span> <span class="n">warm</span><span class="p">,</span> <span class="n">cold</span> <span class="o">=</span> <span class="n">lamps_at</span><span class="p">(</span><span class="n">frame</span> <span class="o">/</span> <span class="n">FPS</span><span class="p">)</span>
+<span class="linenos">172</span>        <span class="n">cam</span><span class="o">.</span><span class="n">set_light</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">moving</span><span class="p">)</span>
+<span class="linenos">173</span>        <span class="n">cam</span><span class="o">.</span><span class="n">set_light</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">warm</span><span class="p">)</span>
+<span class="linenos">174</span>        <span class="n">cam</span><span class="o">.</span><span class="n">set_light</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">cold</span><span class="p">)</span>
+<span class="linenos">175</span>
+<span class="linenos">176</span>        <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span> <span class="o">=</span> <span class="n">moving</span><span class="p">[</span><span class="s2">"pos"</span><span class="p">]</span>
+<span class="linenos">177</span>        <span class="n">marker</span><span class="o">.</span><span class="n">set_pos</span><span class="p">((</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span> <span class="o">+</span> <span class="n">MARKER_OFFSET</span><span class="p">))</span>
+<span class="linenos">178</span>
+<span class="linenos">179</span>        <span class="n">scene</span><span class="o">.</span><span class="n">step</span><span class="p">()</span>
+<span class="linenos">180</span>        <span class="k">if</span> <span class="n">frame</span> <span class="o">==</span> <span class="n">STILL_FRAME</span><span class="p">:</span>
+<span class="linenos">181</span>            <span class="n">Image</span><span class="o">.</span><span class="n">fromarray</span><span class="p">(</span><span class="n">cam</span><span class="o">.</span><span class="n">read</span><span class="p">()</span><span class="o">.</span><span class="n">rgb</span><span class="o">.</span><span class="n">cpu</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">())</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">STILL_PATH</span><span class="p">)</span>
+<span class="linenos">182</span>
+<span class="linenos">183</span>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Saved </span><span class="si">{</span><span class="n">OUTPUT_PATH</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="linenos">184</span>
+<span class="linenos">185</span>
+<span class="linenos">186</span><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+<span class="linenos">187</span>    <span class="n">main</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>Run it:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>examples/10_runtime_lights.py
+</pre></div>
+</div>
+<p>The MP4 is written to <code class="docutils literal notranslate"><span class="pre">examples/out/10_runtime_lights.mp4</span></code>, and one frame of it to <code class="docutils literal notranslate"><span class="pre">examples/out/10_runtime_lights.png</span></code>. The Sphinx build copies both to <code class="docutils literal notranslate"><span class="pre">_static/generated/examples/</span></code> and embeds them at the top of this page.</p>
+</section>
+<section id="see-also">
+<h2>See also<a class="headerlink" href="#see-also" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="../advanced/lights.html"><span class="doc">Lights</span></a> — Light types, parameters, units, and updating a light at runtime.</p></li>
+<li><p><a class="reference internal" href="light_types.html"><span class="doc">Light types</span></a> — Point, directional and spot lights side by side.</p></li>
+<li><p><a class="reference internal" href="attached_camera.html"><span class="doc">Attaching a camera</span></a> — Recording an MP4 with <code class="docutils literal notranslate"><span class="pre">scene.add_recorder</span></code>.</p></li>
+</ul>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="dynamic_texture.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Dynamic texture</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="depth_of_field.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Depth of field</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-it-shows">What it shows</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#source">Source</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#see-also">See also</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../../_sources/user_guide/examples/runtime_lights.md.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Genesis AI.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.4.7.
+    <br/>
+  </p>
+</div>
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.17.1.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

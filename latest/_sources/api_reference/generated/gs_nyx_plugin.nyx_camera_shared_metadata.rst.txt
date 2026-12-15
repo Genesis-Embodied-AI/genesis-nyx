@@ -21,6 +21,14 @@ nyx\_camera\_shared\_metadata
 
    
    
+   .. rubric:: Functions
+
+   .. autosummary::
+      :toctree:
+   
+      nyx_cache_path
+      random_string
+   
    
 
    

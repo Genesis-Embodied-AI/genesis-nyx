@@ -1,0 +1,7 @@
+
+export\_dynamic\_texture
+========================
+
+.. currentmodule:: gs_nyx.nyx_py_renderer
+
+.. automethod:: NyxRenderer.export_dynamic_texture

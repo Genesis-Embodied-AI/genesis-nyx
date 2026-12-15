@@ -1,0 +1,7 @@
+
+replace\_scene
+==============
+
+.. currentmodule:: gs_nyx.nyx_py_renderer
+
+.. automethod:: NyxRenderer.replace_scene

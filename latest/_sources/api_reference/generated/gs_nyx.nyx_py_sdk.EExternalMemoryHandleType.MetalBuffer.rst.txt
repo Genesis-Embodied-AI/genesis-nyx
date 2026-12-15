@@ -1,0 +1,7 @@
+
+MetalBuffer
+===========
+
+.. currentmodule:: gs_nyx.nyx_py_sdk
+
+.. autoattribute:: EExternalMemoryHandleType.MetalBuffer

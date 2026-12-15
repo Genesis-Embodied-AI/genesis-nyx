@@ -28,6 +28,7 @@ EGPUVendor
       ~EGPUVendor.Intel
       ~EGPUVendor.AMD
       ~EGPUVendor.Nvidia
+      ~EGPUVendor.Apple
       ~EGPUVendor.Other
       ~EGPUVendor.Count
    

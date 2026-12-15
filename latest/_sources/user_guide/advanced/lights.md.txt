@@ -2,7 +2,7 @@
 
 Lights are declared on a Nyx camera sensor via the `lights` field of {py:class}`~gs_nyx_plugin.nyx_camera_options.NyxCameraOptions`. At `scene.build()`, the plugin collects the lights from every Nyx sensor in the scene, converts each one to a {py:class}`~gs_nyx.nyx_py_sdk.LightAsset` (kinds enumerated by {py:class}`~gs_nyx.nyx_py_sdk.ELightType`), and writes the union into the shared Nyx scene description.
 
-This page describes the supported light types, their parameters, the coordinate convention, and the runtime constraints that apply once the scene is built.
+This page describes the supported light types, their parameters, the coordinate convention, and how to update a light once the scene is built.
 
 ## Declaring lights
 
@@ -95,7 +95,7 @@ A spot light emits from a position in a cone defined by two cutoff angles.
 (units)=
 ## Units
 
-Light intensity is expressed in **photometric** units — quantities weighted by the human eye's spectral response, in contrast with radiometric (energy-based) units. The plugin fixes one photometric unit per light type to match physical convention. The full Nyx unit enum ({py:class}`~gs_nyx.nyx_py_sdk.ELightUnit`: Candela / Nit / EV100) is not currently surfaced through {py:class}`~gs_nyx_plugin.nyx_camera_options.NyxCameraOptions`.
+Light intensity is expressed in **photometric** units — quantities weighted by the human eye's spectral response, in contrast with radiometric (energy-based) units. The plugin fixes one photometric unit per light type to match physical convention. How bright a given intensity looks in the image depends on the exposure of the camera, see {ref}`Exposure <camera-exposure>`. The full Nyx unit enum ({py:class}`~gs_nyx.nyx_py_sdk.ELightUnit`: Candela / Nit / EV100) is not currently surfaced through {py:class}`~gs_nyx_plugin.nyx_camera_options.NyxCameraOptions`.
 
 ### Plugin defaults
 
@@ -131,10 +131,48 @@ The last two rows are included for reference — the plugin does not currently s
 
 All positions and directions are specified in Genesis Z-up world coordinates. The plugin converts them to Nyx Y-up at build time. No manual axis swap is required.
 
+## Updating a light at runtime
+
+{py:meth}`~gs_nyx_plugin.nyx_camera_sensor.NyxCameraSensor.set_light` replaces one light after `scene.build()`. It takes the index of the light in the `lights` list of the camera it is called on, and a dictionary in the same format:
+
+```python
+cam = scene.add_sensor(NyxCameraOptions(
+    res    = (512, 512),
+    pos    = (0, 0, 10),
+    lookat = (0, 0, 0),
+    lights = [SPOT, POINT],
+))
+scene.build()
+
+# Dim the point light, turn it red and move it
+cam.set_light(1, {
+    "type":      "point",
+    "pos":       (1.0, 1.0, 2.0),
+    "color":     (1.0, 0.0, 0.0),
+    "intensity": 10.0,
+    "range":     10.0,
+})
+
+# Turn the spot light off
+cam.set_light(0, {**SPOT, "intensity": 0.0})
+
+scene.step()
+rgb = cam.read().rgb
+```
+
+- The dictionary replaces the light as a whole: a key left out takes its default, not its previous value.
+- Any property can change, the type included.
+- The change applies to every environment and every camera, on the next render.
+- The number of lights is fixed at build. To add a light later, declare it at build with an `intensity` of 0; to remove one, set its `intensity` to 0.
+
+The {doc}`runtime lights example <../examples/runtime_lights>` moves and fades three lamps this way.
+
+This makes per-episode lighting randomization possible without rebuilding the scene. The lights are shared by all environments: two environments cannot have different lights in the same frame.
+
 ## Lifecycle and constraints
 
 ```{warning}
-Lights are baked into the scene at `scene.build()` and cannot be modified at runtime. Mutating the `lights` field of {py:class}`~gs_nyx_plugin.nyx_camera_options.NyxCameraOptions` after build has no effect on rendered output. To change lighting, rebuild the scene.
+Mutating the `lights` field of {py:class}`~gs_nyx_plugin.nyx_camera_options.NyxCameraOptions` after `scene.build()` has no effect on the rendered output. Use {py:meth}`~gs_nyx_plugin.nyx_camera_sensor.NyxCameraSensor.set_light`.
 ```
 
 ```{note}

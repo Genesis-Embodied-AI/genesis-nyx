@@ -1,0 +1,81 @@
+BridgeSceneDesc
+===============
+
+.. currentmodule:: gs_nyx.nyx_py_renderer
+
+.. autoclass:: BridgeSceneDesc
+   :show-inheritance:
+
+   
+   
+   
+   
+   
+   
+   
+   .. rubric:: Constructors
+
+   .. nb-constructor-summary:: gs_nyx.nyx_py_renderer.BridgeSceneDesc
+
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   .. autosummary::
+      :toctree:
+      :template: nb-constructor-page
+      :no-table:
+
+      ~BridgeSceneDesc.__init__
+   
+   
+   
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+      :toctree:
+      :nosignatures:
+   
+      ~BridgeSceneDesc.dynamic_texture_resize
+      ~BridgeSceneDesc.dynamic_texture_size
+      ~BridgeSceneDesc.get_dynamic_texture
+      ~BridgeSceneDesc.get_reference
+      ~BridgeSceneDesc.reference_resize
+      ~BridgeSceneDesc.reference_size
+      ~BridgeSceneDesc.set_dynamic_texture
+      ~BridgeSceneDesc.set_reference
+   
+   
+
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+      :toctree:
+      :nosignatures:
+   
+      ~BridgeSceneDesc.numEnvs
+   
+   
+
+
+
+
+
+.. nyx-class-example:: gs_nyx.nyx_py_renderer.BridgeSceneDesc

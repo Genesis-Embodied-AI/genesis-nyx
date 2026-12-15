@@ -1,0 +1,7 @@
+
+set\_dynamic\_texture\_layers
+=============================
+
+.. currentmodule:: gs_nyx.nyx_py_renderer
+
+.. automethod:: NyxRenderer.set_dynamic_texture_layers

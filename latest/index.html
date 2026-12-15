@@ -33,7 +33,7 @@
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=9c3e77be" />
-    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="_static/css/custom.css?v=4b7455de" />
   
   <!-- So that users can add custom icons -->
@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
 
-    <script src="_static/documentation_options.js?v=8618f531"></script>
+    <script src="_static/documentation_options.js?v=297ad043"></script>
     <script src="_static/doctools.js?v=9a2dae69"></script>
     <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -51,7 +51,7 @@
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
     <script src="_static/togglebutton.js?v=b8b12719"></script>
-    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
@@ -59,8 +59,8 @@
     <script>DOCUMENTATION_OPTIONS.pagename = 'index';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.17.1';
-        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://genesis-embodied-ai.github.io/nyx-for-genesis/_static/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.9';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://genesis-embodied-ai.github.io/genesis-nyx/_static/version_switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.12';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -70,7 +70,7 @@
     <link rel="next" title="User guide" href="user_guide/index.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.9" />
+  <meta name="docsearch:version" content="0.1.12" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -387,7 +387,7 @@
 <p><strong>A high-performance renderer plugin for the <a class="reference external" href="https://genesis-world.readthedocs.io/">Genesis World</a> simulator.</strong></p>
 <a class="sd-mb-3 reference internal image-reference" href="_images/landing.png"><img alt="Path-traced render of dual robot arms over a fruit on a tabletop" class="sd-mb-3" src="_images/landing.png" style="width: 100%;" />
 </a>
-<p>Nyx drops in where a Genesis <code class="docutils literal notranslate"><span class="pre">Camera</span></code> would go and produces photoreal, path-traced frames from the same scene state. It renders robots, articulated assets, terrain, cloth, HDRI lighting, and Gaussian-splat light fields, all GPU-resident and ready to feed straight back into a training loop, on NVIDIA GPUs through CUDA and on AMD GPUs through ROCm.</p>
+<p>Nyx drops in where a Genesis <code class="docutils literal notranslate"><span class="pre">Camera</span></code> would go and produces photoreal, path-traced frames from the same scene state. It renders robots, articulated assets, terrain, cloth, HDRI lighting, and Gaussian-splat light fields, all GPU-resident and ready to feed straight back into a training loop, on NVIDIA GPUs through CUDA, on AMD GPUs through ROCm and on Apple silicon through Metal.</p>
 </div>
 </div>
 </div>
@@ -458,7 +458,7 @@
 </section>
 <section id="get-started-in-a-minute">
 <h2>Get started in a minute<a class="headerlink" href="#get-started-in-a-minute" title="Link to this heading">#</a></h2>
-<p>Install a GPU build of PyTorch for your vendor (CUDA or ROCm), then the wheel from PyPI (see <a class="reference internal" href="user_guide/installation.html"><span class="doc">Installation</span></a> for the full requirements):</p>
+<p>Install a build of PyTorch for your GPU (CUDA, ROCm, or the default build on macOS), then the wheel from PyPI (see <a class="reference internal" href="user_guide/installation.html"><span class="doc">Installation</span></a> for the full requirements):</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>gs-nyx-plugin
 </pre></div>
 </div>
@@ -489,12 +489,12 @@
 <section id="find-your-way-around">
 <h2>Find your way around<a class="headerlink" href="#find-your-way-around" title="Link to this heading">#</a></h2>
 <ul class="simple">
-<li><p><a class="reference internal" href="user_guide/installation.html"><span class="doc">Installation</span></a>: wheel requirements, CUDA / ROCm torch builds, version pinning.</p></li>
+<li><p><a class="reference internal" href="user_guide/installation.html"><span class="doc">Installation</span></a>: wheel requirements, CUDA / ROCm / macOS torch builds, version pinning.</p></li>
 <li><p><a class="reference internal" href="user_guide/quickstart.html"><span class="doc">Quickstart</span></a>: render your first frame from an existing Genesis scene.</p></li>
 <li><p><a class="reference internal" href="user_guide/concepts.html"><span class="doc">Concepts</span></a>: the renderer lifecycle, scenes, and assets.</p></li>
 <li><p><a class="reference internal" href="user_guide/supported_features.html"><span class="doc">Supported features</span></a>: what the plugin renders, what it doesn’t, and where the rough edges are.</p></li>
 <li><p><a class="reference internal" href="user_guide/advanced/sensor_lifecycle.html"><span class="doc">Sensor lifecycle</span></a>: operational details on the render-on-read model, batched multi-env rendering, and multi-camera constraints.</p></li>
-<li><p><a class="reference internal" href="user_guide/advanced/gpu_backends.html"><span class="doc">GPU backends: CUDA and ROCm</span></a>: how Nyx shares its buffers with a CUDA or ROCm PyTorch and how the GPU is picked.</p></li>
+<li><p><a class="reference internal" href="user_guide/advanced/gpu_backends.html"><span class="doc">GPU backends: CUDA, ROCm and Metal</span></a>: how Nyx shares its buffers with PyTorch (CUDA, ROCm or Metal) and how the GPU is picked.</p></li>
 <li><p><a class="reference internal" href="user_guide/advanced/camera_profiles.html"><span class="doc">Camera profiles</span></a>: lens, sensor and tone-mapping settings through camera profile files.</p></li>
 <li><p><a class="reference internal" href="user_guide/changelog.html"><span class="doc">Changelog</span></a>: what changed in this release, including breaking changes.</p></li>
 <li><p><a class="reference internal" href="api_reference/index.html"><span class="doc">API reference</span></a>: the full <code class="docutils literal notranslate"><span class="pre">gs_nyx</span></code> and <code class="docutils literal notranslate"><span class="pre">gs_nyx_plugin</span></code> API.</p></li>

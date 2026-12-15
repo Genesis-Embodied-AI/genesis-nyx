@@ -32,7 +32,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=9c3e77be" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=4b7455de" />
   
   <!-- So that users can add custom icons -->
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
 
-    <script src="../../_static/documentation_options.js?v=8618f531"></script>
+    <script src="../../_static/documentation_options.js?v=297ad043"></script>
     <script src="../../_static/doctools.js?v=9a2dae69"></script>
     <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -50,14 +50,14 @@
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
     <script src="../../_static/togglebutton.js?v=b8b12719"></script>
-    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script>DOCUMENTATION_OPTIONS.pagename = '_modules/gs_nyx/nyx_external_memory';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.17.1';
-        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://genesis-embodied-ai.github.io/nyx-for-genesis/_static/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.9';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://genesis-embodied-ai.github.io/genesis-nyx/_static/version_switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.12';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -66,7 +66,7 @@
     <link rel="search" title="Search" href="../../search.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.9" />
+  <meta name="docsearch:version" content="0.1.12" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -398,12 +398,16 @@
                 <article class="bd-article">
                   
   <h1>Source code for gs_nyx.nyx_external_memory</h1><div class="highlight"><pre>
-<span></span><span class="sd">"""Import the GPU buffers Nyx exports into the compute API behind torch, CUDA or HIP.</span>
+<span></span><span class="sd">"""Import the GPU buffers Nyx exports into the compute API behind torch: CUDA, HIP or Metal.</span>
 
 <span class="sd">Nyx exports a buffer as an OS handle (``EExternalMemoryHandleType``) with its allocation size and the identity of its</span>
 <span class="sd">GPU (``DeviceIdentity``). :class:`NyxExternalMemoryImporter` pairs the compute device with that GPU, imports the handle</span>
 <span class="sd">through the vendor driver already loaded by torch (``ctypes``, no package dependency) and wraps the mapped</span>
 <span class="sd">pointer as a torch tensor through the CUDA array interface, zero copy.</span>
+
+<span class="sd">A buffer exported as a Metal buffer (``EExternalMemoryHandleType.MetalBuffer``) is the ``MTLBuffer`` object itself, in</span>
+<span class="sd">storage the CPU shares with the GPU. The importer hands it to torch's Metal device through DLPack, zero copy and</span>
+<span class="sd">without a vendor driver; a torch build without that device gets CPU tensors over the same storage.</span>
 
 <span class="sd">Synchronization is on the CPU: call :meth:`NyxExternalMemoryImporter.synchronize` after writing and before Nyx</span>
 <span class="sd">reads; Nyx waits for its own GPU work before returning. Release every imported buffer before Nyx destroys it.</span>
@@ -414,6 +418,7 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
 
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"NyxExternalMemoryError"</span><span class="p">,</span> <span class="s2">"NyxExternalMemoryImporter"</span><span class="p">,</span> <span class="s2">"NyxImportedBuffer"</span><span class="p">]</span>
@@ -430,6 +435,7 @@
 <span class="n">_NYX_OPAQUE_FD</span> <span class="o">=</span> <span class="mi">0</span>
 <span class="n">_NYX_OPAQUE_WIN32</span> <span class="o">=</span> <span class="mi">1</span>
 <span class="n">_NYX_D3D12_HEAP</span> <span class="o">=</span> <span class="mi">2</span>
+<span class="n">_NYX_METAL_BUFFER</span> <span class="o">=</span> <span class="mi">3</span>
 
 <span class="c1"># Nyx's EDeviceIdentityType values (gs_nyx.nyx_py_sdk.EDeviceIdentityType), by integer value.</span>
 <span class="n">_NYX_IDENTITY_LUID</span> <span class="o">=</span> <span class="mi">0</span>
@@ -453,6 +459,98 @@
     <span class="n">torch</span><span class="o">.</span><span class="n">uint8</span><span class="p">:</span> <span class="s2">"|u1"</span><span class="p">,</span>
     <span class="n">torch</span><span class="o">.</span><span class="n">int8</span><span class="p">:</span> <span class="s2">"|i1"</span><span class="p">,</span>
 <span class="p">}</span>
+
+
+<span class="c1"># DLPack type codes and bit widths, per torch dtype (DLDataTypeCode: kDLInt 0, kDLUInt 1, kDLFloat 2)</span>
+<span class="n">_DLPACK_DTYPE</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="n">torch</span><span class="o">.</span><span class="n">float32</span><span class="p">:</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">32</span><span class="p">),</span>
+    <span class="n">torch</span><span class="o">.</span><span class="n">float16</span><span class="p">:</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">16</span><span class="p">),</span>
+    <span class="n">torch</span><span class="o">.</span><span class="n">float64</span><span class="p">:</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">64</span><span class="p">),</span>
+    <span class="n">torch</span><span class="o">.</span><span class="n">int32</span><span class="p">:</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">32</span><span class="p">),</span>
+    <span class="n">torch</span><span class="o">.</span><span class="n">int64</span><span class="p">:</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">64</span><span class="p">),</span>
+    <span class="n">torch</span><span class="o">.</span><span class="n">uint8</span><span class="p">:</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">8</span><span class="p">),</span>
+    <span class="n">torch</span><span class="o">.</span><span class="n">int8</span><span class="p">:</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">8</span><span class="p">),</span>
+<span class="p">}</span>
+
+<span class="c1"># DLDeviceType of a Metal buffer</span>
+<span class="n">_DLPACK_METAL</span> <span class="o">=</span> <span class="mi">8</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">_DLDevice</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">Structure</span><span class="p">):</span>
+    <span class="n">_fields_</span> <span class="o">=</span> <span class="p">[(</span><span class="s2">"device_type"</span><span class="p">,</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">c_int</span><span class="p">),</span> <span class="p">(</span><span class="s2">"device_id"</span><span class="p">,</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">c_int</span><span class="p">)]</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">_DLDataType</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">Structure</span><span class="p">):</span>
+    <span class="n">_fields_</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="p">(</span><span class="s2">"code"</span><span class="p">,</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">c_uint8</span><span class="p">),</span>
+        <span class="p">(</span><span class="s2">"bits"</span><span class="p">,</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">c_uint8</span><span class="p">),</span>
+        <span class="p">(</span><span class="s2">"lanes"</span><span class="p">,</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">c_uint16</span><span class="p">),</span>
+    <span class="p">]</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">_DLTensor</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">Structure</span><span class="p">):</span>
+    <span class="n">_fields_</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="p">(</span><span class="s2">"data"</span><span class="p">,</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">c_void_p</span><span class="p">),</span>
+        <span class="p">(</span><span class="s2">"device"</span><span class="p">,</span> <span class="n">_DLDevice</span><span class="p">),</span>
+        <span class="p">(</span><span class="s2">"ndim"</span><span class="p">,</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">c_int</span><span class="p">),</span>
+        <span class="p">(</span><span class="s2">"dtype"</span><span class="p">,</span> <span class="n">_DLDataType</span><span class="p">),</span>
+        <span class="p">(</span><span class="s2">"shape"</span><span class="p">,</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">POINTER</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_int64</span><span class="p">)),</span>
+        <span class="p">(</span><span class="s2">"strides"</span><span class="p">,</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">POINTER</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_int64</span><span class="p">)),</span>
+        <span class="p">(</span><span class="s2">"byte_offset"</span><span class="p">,</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">c_uint64</span><span class="p">),</span>
+    <span class="p">]</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">_DLManagedTensor</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">Structure</span><span class="p">):</span>
+    <span class="k">pass</span>
+
+
+<span class="n">_DLDeleter</span> <span class="o">=</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">CFUNCTYPE</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">POINTER</span><span class="p">(</span><span class="n">_DLManagedTensor</span><span class="p">))</span>
+<span class="n">_DLManagedTensor</span><span class="o">.</span><span class="n">_fields_</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">(</span><span class="s2">"dl_tensor"</span><span class="p">,</span> <span class="n">_DLTensor</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"manager_ctx"</span><span class="p">,</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">c_void_p</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"deleter"</span><span class="p">,</span> <span class="n">_DLDeleter</span><span class="p">),</span>
+<span class="p">]</span>
+
+<span class="c1"># The DLPack tensors handed to torch, by address: torch calls the deleter when the last tensor over one goes away</span>
+<span class="n">_DLPACK_TENSORS</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+
+
+<span class="nd">@_DLDeleter</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_release_dlpack_tensor</span><span class="p">(</span><span class="n">managed</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">_DLPACK_TENSORS</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">addressof</span><span class="p">(</span><span class="n">managed</span><span class="o">.</span><span class="n">contents</span><span class="p">),</span> <span class="kc">None</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_metal_buffer_tensor</span><span class="p">(</span><span class="n">buffer</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">shape</span><span class="p">,</span> <span class="n">dtype</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Wrap an ``MTLBuffer`` as a tensor of torch's Metal device through DLPack, zero copy."""</span>
+    <span class="n">code</span><span class="p">,</span> <span class="n">bits</span> <span class="o">=</span> <span class="n">_DLPACK_DTYPE</span><span class="p">[</span><span class="n">dtype</span><span class="p">]</span>
+    <span class="n">dims</span> <span class="o">=</span> <span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_int64</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">shape</span><span class="p">))(</span><span class="o">*</span><span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">dim</span><span class="p">)</span> <span class="k">for</span> <span class="n">dim</span> <span class="ow">in</span> <span class="n">shape</span><span class="p">])</span>
+    <span class="n">managed</span> <span class="o">=</span> <span class="n">_DLManagedTensor</span><span class="p">()</span>
+    <span class="n">managed</span><span class="o">.</span><span class="n">dl_tensor</span><span class="o">.</span><span class="n">data</span> <span class="o">=</span> <span class="n">buffer</span>
+    <span class="n">managed</span><span class="o">.</span><span class="n">dl_tensor</span><span class="o">.</span><span class="n">device</span> <span class="o">=</span> <span class="n">_DLDevice</span><span class="p">(</span><span class="n">_DLPACK_METAL</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+    <span class="n">managed</span><span class="o">.</span><span class="n">dl_tensor</span><span class="o">.</span><span class="n">ndim</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">shape</span><span class="p">)</span>
+    <span class="n">managed</span><span class="o">.</span><span class="n">dl_tensor</span><span class="o">.</span><span class="n">dtype</span> <span class="o">=</span> <span class="n">_DLDataType</span><span class="p">(</span><span class="n">code</span><span class="p">,</span> <span class="n">bits</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="n">managed</span><span class="o">.</span><span class="n">dl_tensor</span><span class="o">.</span><span class="n">shape</span> <span class="o">=</span> <span class="n">dims</span>
+    <span class="n">managed</span><span class="o">.</span><span class="n">dl_tensor</span><span class="o">.</span><span class="n">strides</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">managed</span><span class="o">.</span><span class="n">dl_tensor</span><span class="o">.</span><span class="n">byte_offset</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">managed</span><span class="o">.</span><span class="n">manager_ctx</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">managed</span><span class="o">.</span><span class="n">deleter</span> <span class="o">=</span> <span class="n">_release_dlpack_tensor</span>
+    <span class="n">_DLPACK_TENSORS</span><span class="p">[</span><span class="n">ctypes</span><span class="o">.</span><span class="n">addressof</span><span class="p">(</span><span class="n">managed</span><span class="p">)]</span> <span class="o">=</span> <span class="p">(</span><span class="n">managed</span><span class="p">,</span> <span class="n">dims</span><span class="p">)</span>
+
+    <span class="c1"># The capsule has no destructor: torch takes the tensor over, and the registry frees it when torch is done</span>
+    <span class="n">new_capsule</span> <span class="o">=</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">pythonapi</span><span class="o">.</span><span class="n">PyCapsule_New</span>
+    <span class="n">new_capsule</span><span class="o">.</span><span class="n">restype</span> <span class="o">=</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">py_object</span>
+    <span class="n">new_capsule</span><span class="o">.</span><span class="n">argtypes</span> <span class="o">=</span> <span class="p">[</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_void_p</span><span class="p">,</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">c_char_p</span><span class="p">,</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">c_void_p</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">torch</span><span class="o">.</span><span class="n">from_dlpack</span><span class="p">(</span><span class="n">new_capsule</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">addressof</span><span class="p">(</span><span class="n">managed</span><span class="p">),</span> <span class="sa">b</span><span class="s2">"dltensor"</span><span class="p">,</span> <span class="kc">None</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_metal_buffer_contents</span><span class="p">(</span><span class="n">buffer</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Return the address of the shared storage of an ``MTLBuffer``, the result of its ``contents`` message."""</span>
+    <span class="n">objc</span> <span class="o">=</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">CDLL</span><span class="p">(</span><span class="s2">"/usr/lib/libobjc.A.dylib"</span><span class="p">)</span>
+    <span class="n">objc</span><span class="o">.</span><span class="n">sel_registerName</span><span class="o">.</span><span class="n">restype</span> <span class="o">=</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">c_void_p</span>
+    <span class="n">objc</span><span class="o">.</span><span class="n">sel_registerName</span><span class="o">.</span><span class="n">argtypes</span> <span class="o">=</span> <span class="p">[</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_char_p</span><span class="p">]</span>
+    <span class="n">objc</span><span class="o">.</span><span class="n">objc_msgSend</span><span class="o">.</span><span class="n">restype</span> <span class="o">=</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">c_void_p</span>
+    <span class="n">objc</span><span class="o">.</span><span class="n">objc_msgSend</span><span class="o">.</span><span class="n">argtypes</span> <span class="o">=</span> <span class="p">[</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_void_p</span><span class="p">,</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">c_void_p</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">objc</span><span class="o">.</span><span class="n">objc_msgSend</span><span class="p">(</span><span class="n">buffer</span><span class="p">,</span> <span class="n">objc</span><span class="o">.</span><span class="n">sel_registerName</span><span class="p">(</span><span class="sa">b</span><span class="s2">"contents"</span><span class="p">))</span>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">_Win32Handle</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">Structure</span><span class="p">):</span>
@@ -822,6 +920,8 @@
 <a class="viewcode-back" href="../../api_reference/generated/gs_nyx.nyx_external_memory.NyxImportedBuffer.tensor.html#gs_nyx.nyx_external_memory.NyxImportedBuffer.tensor">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">tensor</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">shape</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Return a torch tensor of the given shape and dtype aliasing the start of the buffer, zero copy."""</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">device_ptr</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">NyxExternalMemoryError</span><span class="p">(</span><span class="s2">"NyxImportedBuffer: the buffer was released."</span><span class="p">)</span>
         <span class="n">numel</span> <span class="o">=</span> <span class="mi">1</span>
         <span class="k">for</span> <span class="n">dim</span> <span class="ow">in</span> <span class="n">shape</span><span class="p">:</span>
             <span class="n">numel</span> <span class="o">*=</span> <span class="nb">int</span><span class="p">(</span><span class="n">dim</span><span class="p">)</span>
@@ -830,8 +930,22 @@
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
                 <span class="sa">f</span><span class="s2">"NyxImportedBuffer: a </span><span class="si">{</span><span class="nb">tuple</span><span class="p">(</span><span class="n">shape</span><span class="p">)</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">dtype</span><span class="si">}</span><span class="s2"> tensor needs </span><span class="si">{</span><span class="n">numel</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">element_size</span><span class="si">}</span><span class="s2"> bytes, the buffer holds </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">size</span><span class="si">}</span><span class="s2">."</span>
             <span class="p">)</span>
-        <span class="n">array</span> <span class="o">=</span> <span class="n">_DevicePointerArray</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">device_ptr</span><span class="p">,</span> <span class="n">shape</span><span class="p">,</span> <span class="n">_TYPESTR</span><span class="p">[</span><span class="n">dtype</span><span class="p">])</span>
-        <span class="n">tensor</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">as_tensor</span><span class="p">(</span><span class="n">array</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">torch_device</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_importer</span><span class="o">.</span><span class="n">_api</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">array</span> <span class="o">=</span> <span class="n">_DevicePointerArray</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">device_ptr</span><span class="p">,</span> <span class="n">shape</span><span class="p">,</span> <span class="n">_TYPESTR</span><span class="p">[</span><span class="n">dtype</span><span class="p">])</span>
+            <span class="n">tensor</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">as_tensor</span><span class="p">(</span><span class="n">array</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">torch_device</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">torch_device</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="s2">"mps"</span><span class="p">:</span>
+            <span class="c1"># The Metal buffer becomes the storage of the tensor</span>
+            <span class="n">tensor</span> <span class="o">=</span> <span class="n">_metal_buffer_tensor</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">device_ptr</span><span class="p">,</span> <span class="n">shape</span><span class="p">,</span> <span class="n">dtype</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="c1"># Without torch's Metal device, view the shared storage of the buffer from the CPU</span>
+            <span class="n">contents</span> <span class="o">=</span> <span class="n">_metal_buffer_contents</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">device_ptr</span><span class="p">)</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">contents</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="n">NyxExternalMemoryError</span><span class="p">(</span>
+                    <span class="s2">"NyxImportedBuffer: the Metal buffer has no storage the CPU can read."</span>
+                <span class="p">)</span>
+            <span class="n">storage</span> <span class="o">=</span> <span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_ubyte</span> <span class="o">*</span> <span class="p">(</span><span class="n">numel</span> <span class="o">*</span> <span class="n">element_size</span><span class="p">))</span><span class="o">.</span><span class="n">from_address</span><span class="p">(</span><span class="n">contents</span><span class="p">)</span>
+            <span class="n">array</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">frombuffer</span><span class="p">(</span><span class="n">storage</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">dtype</span><span class="p">(</span><span class="n">_TYPESTR</span><span class="p">[</span><span class="n">dtype</span><span class="p">]))</span>
+            <span class="n">tensor</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">from_numpy</span><span class="p">(</span><span class="n">array</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="nb">tuple</span><span class="p">(</span><span class="n">shape</span><span class="p">)))</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_tensors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">tensor</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">tensor</span></div>
 
@@ -840,10 +954,14 @@
 <a class="viewcode-back" href="../../api_reference/generated/gs_nyx.nyx_external_memory.NyxImportedBuffer.release.html#gs_nyx.nyx_external_memory.NyxImportedBuffer.release">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">release</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Unmap the buffer and drop the import. Every tensor returned by :meth:`tensor` is dangling afterwards."""</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_memory</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">device_ptr</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
             <span class="k">return</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_tensors</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="n">api</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_importer</span><span class="o">.</span><span class="n">_api</span>
+        <span class="k">if</span> <span class="n">api</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="c1"># A Metal buffer has no mapping to undo, the renderer owns it</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">device_ptr</span> <span class="o">=</span> <span class="mi">0</span>
+            <span class="k">return</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_importer</span><span class="o">.</span><span class="n">_push</span><span class="p">()</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="n">api</span><span class="o">.</span><span class="n">unmap_buffer</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">device_ptr</span><span class="p">)</span>
@@ -871,8 +989,15 @@
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">api</span><span class="p">,</span> <span class="n">device_index</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">handle_type</span><span class="p">:</span> <span class="nb">int</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_api</span> <span class="o">=</span> <span class="n">api</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">device_index</span> <span class="o">=</span> <span class="n">device_index</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">torch_device</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">device</span><span class="p">(</span><span class="s2">"cuda"</span><span class="p">,</span> <span class="n">device_index</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_handle_type</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="n">handle_type</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">,</span> <span class="n">handle_type</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">api</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="c1"># A Metal buffer goes to torch's Metal device, or stays on the CPU when the torch build has none</span>
+            <span class="n">metal</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">backends</span><span class="o">.</span><span class="n">mps</span><span class="o">.</span><span class="n">is_available</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">torch_device</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">device</span><span class="p">(</span><span class="s2">"mps"</span> <span class="k">if</span> <span class="n">metal</span> <span class="k">else</span> <span class="s2">"cpu"</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_type_code</span> <span class="o">=</span> <span class="kc">None</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_context</span> <span class="o">=</span> <span class="kc">None</span>
+            <span class="k">return</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">torch_device</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">device</span><span class="p">(</span><span class="s2">"cuda"</span><span class="p">,</span> <span class="n">device_index</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_type_code</span> <span class="o">=</span> <span class="n">_HANDLE_TYPE_CODES</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">_handle_type</span><span class="p">]</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_context</span> <span class="o">=</span> <span class="n">api</span><span class="o">.</span><span class="n">retain_context</span><span class="p">(</span><span class="n">device_index</span><span class="p">)</span></div>
 
@@ -884,8 +1009,11 @@
 <span class="w">        </span><span class="sd">"""Pick the compute API from the torch build and the compute device matching Nyx's ``DeviceIdentity``.</span>
 
 <span class="sd">        Pairing compares the LUID and node mask or the PCI bus location, whichever Nyx reports. Without a match the</span>
-<span class="sd">        import cannot map the memory, so creation fails.</span>
+<span class="sd">        import cannot map the memory, so creation fails. A Metal buffer needs neither a vendor driver nor a pairing:</span>
+<span class="sd">        torch's Metal device is the system GPU Nyx renders on, and ``device_index`` is ``None``.</span>
 <span class="sd">        """</span>
+        <span class="k">if</span> <span class="nb">int</span><span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="n">handle_type</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">,</span> <span class="n">handle_type</span><span class="p">))</span> <span class="o">==</span> <span class="n">_NYX_METAL_BUFFER</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="n">handle_type</span><span class="p">)</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">is_available</span><span class="p">():</span>
             <span class="k">raise</span> <span class="n">NyxExternalMemoryError</span><span class="p">(</span>
                 <span class="s2">"torch has no GPU backend available; the Nyx interop needs a CUDA or ROCm torch build."</span>
@@ -932,7 +1060,7 @@
                     <span class="k">return</span> <span class="n">index</span>
         <span class="k">raise</span> <span class="n">NyxExternalMemoryError</span><span class="p">(</span>
             <span class="sa">f</span><span class="s2">"NyxExternalMemoryImporter: no </span><span class="si">{</span><span class="n">api</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> device matches the GPU Nyx renders on. "</span>
-            <span class="s2">"Make Nyx pick a GPU torch can see (BridgeStartupParams.pickStrategy)."</span>
+            <span class="s2">"Make Nyx pick a GPU torch can see (BridgeStartupParams.devicePickOptions)."</span>
         <span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_push</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
@@ -947,8 +1075,13 @@
 <span class="w">        </span><span class="sd">"""Import a buffer exported by Nyx (an object with ``handle``, ``allocationSize`` and ``size``).</span>
 
 <span class="sd">        The import takes the whole dedicated allocation, as the compute APIs require, and maps the bytes Nyx</span>
-<span class="sd">        reads or writes. The OS handle is released either way, the import holds its own reference.</span>
+<span class="sd">        reads or writes. The OS handle is released either way, the import holds its own reference. A Metal buffer</span>
+<span class="sd">        is wrapped as is, the renderer keeps owning it.</span>
 <span class="sd">        """</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_api</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">NyxImportedBuffer</span><span class="p">(</span>
+                <span class="bp">self</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">exported</span><span class="o">.</span><span class="n">handle</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span><span class="n">exported</span><span class="o">.</span><span class="n">size</span><span class="p">)</span>
+            <span class="p">)</span>
         <span class="n">desc</span> <span class="o">=</span> <span class="n">_ExternalMemoryHandleDesc</span><span class="p">()</span>
         <span class="n">desc</span><span class="o">.</span><span class="n">type</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_type_code</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_handle_type</span> <span class="o">==</span> <span class="n">_NYX_OPAQUE_FD</span><span class="p">:</span>
@@ -983,8 +1116,11 @@
 <div class="viewcode-block" id="NyxExternalMemoryImporter.synchronize">
 <a class="viewcode-back" href="../../api_reference/generated/gs_nyx.nyx_external_memory.NyxExternalMemoryImporter.synchronize.html#gs_nyx.nyx_external_memory.NyxExternalMemoryImporter.synchronize">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">synchronize</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Wait for every compute write on the device, so Nyx can read the buffers."""</span>
-        <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">synchronize</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">torch_device</span><span class="p">)</span></div>
+<span class="w">        </span><span class="sd">"""Wait for every compute write on the device, so Nyx can read the buffers. CPU writes are already done."""</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_api</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">synchronize</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">torch_device</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">torch_device</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="s2">"mps"</span><span class="p">:</span>
+            <span class="n">torch</span><span class="o">.</span><span class="n">mps</span><span class="o">.</span><span class="n">synchronize</span><span class="p">()</span></div>
 
 
 <div class="viewcode-block" id="NyxExternalMemoryImporter.close">

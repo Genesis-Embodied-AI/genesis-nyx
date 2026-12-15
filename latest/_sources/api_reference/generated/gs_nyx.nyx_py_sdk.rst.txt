@@ -60,6 +60,7 @@ nyx\_py\_sdk
       ChromaticAberrationData
       ColorManagementData
       DeviceIdentity
+      DevicePickOptions
       EAnimationType
       EAntiAliasing
       EAreaShape
@@ -89,6 +90,7 @@ nyx\_py\_sdk
       LensApertureData
       LensData
       LensDistortionData
+      LensFocusData
       LensOpticalData
       LensVignetteData
       LightAsset

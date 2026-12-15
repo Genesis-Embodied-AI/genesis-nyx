@@ -54,9 +54,18 @@ NyxSceneExporter
    
       ~NyxSceneExporter.destroy
       ~NyxSceneExporter.export_to_file
+      ~NyxSceneExporter.set_light
    
    
 
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+      :toctree:
+      :nosignatures:
+   
+      ~NyxSceneExporter.scene_asset
    
    
 

@@ -56,12 +56,11 @@ VideoEncoderStartupParams
       :nosignatures:
    
       ~VideoEncoderStartupParams.bitrate
-      ~VideoEncoderStartupParams.deviceData
+      ~VideoEncoderStartupParams.devicePickOptions
       ~VideoEncoderStartupParams.frameHeight
       ~VideoEncoderStartupParams.frameRate
       ~VideoEncoderStartupParams.frameWidth
       ~VideoEncoderStartupParams.gopSize
-      ~VideoEncoderStartupParams.pickStrategy
    
    
 

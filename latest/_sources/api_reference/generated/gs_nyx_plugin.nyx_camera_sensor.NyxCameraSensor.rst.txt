@@ -54,6 +54,7 @@ NyxCameraSensor
    
       ~NyxCameraSensor.build
       ~NyxCameraSensor.pick_pixel
+      ~NyxCameraSensor.set_light
       ~NyxCameraSensor.update_camera_pose
    
    

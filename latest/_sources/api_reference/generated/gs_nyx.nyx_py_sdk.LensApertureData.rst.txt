@@ -56,6 +56,11 @@ LensApertureData
       :nosignatures:
    
       ~LensApertureData.apertureFStops
+      ~LensApertureData.apertureRotation
+      ~LensApertureData.bladeCount
+      ~LensApertureData.bladeCurvature
+      ~LensApertureData.farBokehRadiusMultiplier
+      ~LensApertureData.nearBokehRadiusMultiplier
    
    
 

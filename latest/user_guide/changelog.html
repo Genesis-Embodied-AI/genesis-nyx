@@ -33,7 +33,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=4b7455de" />
   
   <!-- So that users can add custom icons -->
@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
 
-    <script src="../_static/documentation_options.js?v=8618f531"></script>
+    <script src="../_static/documentation_options.js?v=297ad043"></script>
     <script src="../_static/doctools.js?v=9a2dae69"></script>
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -51,14 +51,14 @@
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
     <script src="../_static/togglebutton.js?v=b8b12719"></script>
-    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/changelog';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.17.1';
-        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://genesis-embodied-ai.github.io/nyx-for-genesis/_static/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.9';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://genesis-embodied-ai.github.io/genesis-nyx/_static/version_switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.12';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -69,7 +69,7 @@
     <link rel="prev" title="Known issues" href="known_issues.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.9" />
+  <meta name="docsearch:version" content="0.1.12" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -365,6 +365,7 @@
 <li class="toctree-l1"><a class="reference internal" href="quickstart.html">Quickstart</a></li>
 <li class="toctree-l1"><a class="reference internal" href="concepts.html">Concepts</a></li>
 <li class="toctree-l1"><a class="reference internal" href="supported_features.html">Supported features</a></li>
+<li class="toctree-l1"><a class="reference internal" href="known_limitations.html">Known limitations</a></li>
 <li class="toctree-l1"><a class="reference internal" href="known_issues.html">Known issues</a></li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">Changelog</a></li>
 </ul>
@@ -377,12 +378,22 @@
 <li class="toctree-l1"><a class="reference internal" href="examples/gaussian_splat.html">Gaussian splat</a></li>
 <li class="toctree-l1"><a class="reference internal" href="examples/object_picking.html">Object picking</a></li>
 <li class="toctree-l1"><a class="reference internal" href="examples/multi_camera_multi_env.html">Multiple cameras and parallel environments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/glass.html">Glass</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/dynamic_texture.html">Dynamic texture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/runtime_lights.html">Runtime lights</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/depth_of_field.html">Depth of field</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Advanced topics</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="advanced/sensor_lifecycle.html">Sensor lifecycle</a></li>
-<li class="toctree-l1"><a class="reference internal" href="advanced/gpu_backends.html">GPU backends: CUDA and ROCm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advanced/gpu_backends.html">GPU backends: CUDA, ROCm and Metal</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advanced/render_modes.html">Render modes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advanced/image_quality.html">Image quality and performance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advanced/materials.html">Materials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advanced/gltf_import.html">glTF import</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advanced/dynamic_textures.html">Dynamic textures</a></li>
 <li class="toctree-l1"><a class="reference internal" href="advanced/camera_profiles.html">Camera profiles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advanced/depth_of_field.html">Depth of field</a></li>
 <li class="toctree-l1"><a class="reference internal" href="advanced/lights.html">Lights</a></li>
 <li class="toctree-l1"><a class="reference internal" href="advanced/environment_maps.html">Environment maps</a></li>
 <li class="toctree-l1"><a class="reference internal" href="advanced/splats.html">Gaussian splats</a></li>
@@ -449,12 +460,40 @@
   <section class="tex2jax_ignore mathjax_ignore" id="changelog">
 <h1>Changelog<a class="headerlink" href="#changelog" title="Link to this heading">#</a></h1>
 <p>Release notes for the wheels documented on this site. Version numbers refer to <code class="docutils literal notranslate"><span class="pre">gs-nyx</span></code> (renderer) and <code class="docutils literal notranslate"><span class="pre">gs-nyx-plugin</span></code> (Genesis integration).</p>
-<section id="gs-nyx-0-1-9-gs-nyx-plugin-0-1-10">
-<h2>gs-nyx 0.1.9 / gs-nyx-plugin 0.1.10<a class="headerlink" href="#gs-nyx-0-1-9-gs-nyx-plugin-0-1-10" title="Link to this heading">#</a></h2>
+<section id="gs-nyx-0-1-12-gs-nyx-plugin-0-1-13">
+<h2>gs-nyx 0.1.12 / gs-nyx-plugin 0.1.13<a class="headerlink" href="#gs-nyx-0-1-12-gs-nyx-plugin-0-1-13" title="Link to this heading">#</a></h2>
+<p>Covers <code class="docutils literal notranslate"><span class="pre">gs-nyx</span></code> 0.1.10 to 0.1.12 and <code class="docutils literal notranslate"><span class="pre">gs-nyx-plugin</span></code> 0.1.12 and 0.1.13.</p>
 <section id="new">
 <h3>New<a class="headerlink" href="#new" title="Link to this heading">#</a></h3>
 <ul class="simple">
-<li><p><strong>AMD GPUs through ROCm.</strong> The renderer no longer bundles a CUDA runtime. Its buffers are exported as OS handles and imported into whichever compute API PyTorch was built for, CUDA or HIP, by the new <a class="reference internal" href="../api_reference/generated/gs_nyx.nyx_external_memory.html#module-gs_nyx.nyx_external_memory" title="gs_nyx.nyx_external_memory"><code class="xref py py-mod docutils literal notranslate"><span class="pre">gs_nyx.nyx_external_memory</span></code></a> module. A ROCm build of PyTorch drives AMD GPUs with no change in user code, on Windows 11 and Linux. See <a class="reference internal" href="advanced/gpu_backends.html"><span class="doc">GPU backends: CUDA and ROCm</span></a>.</p></li>
+<li><p><strong>macOS on Apple silicon.</strong> <code class="docutils literal notranslate"><span class="pre">gs-nyx</span></code> ships macOS 26 wheels since 0.1.11 and renders through Metal. Its buffers are exported as Metal buffers and imported on torch’s Metal device, so the default PyTorch build is enough. See <a class="reference internal" href="advanced/gpu_backends.html"><span class="doc">GPU backends: CUDA, ROCm and Metal</span></a>.</p></li>
+<li><p><strong>Transmissive glass.</strong> <code class="docutils literal notranslate"><span class="pre">Glass</span></code>, <code class="docutils literal notranslate"><span class="pre">Water</span></code> and a <code class="docutils literal notranslate"><span class="pre">BSDF</span></code> with <code class="docutils literal notranslate"><span class="pre">specular_trans</span></code> are exported as transmissive materials with their <code class="docutils literal notranslate"><span class="pre">ior</span></code>. A closed mesh transmits as a solid volume, a <code class="docutils literal notranslate"><span class="pre">Plane</span></code> or a <code class="docutils literal notranslate"><span class="pre">double_sided</span></code> surface as a thin wall. See <a class="reference internal" href="supported_features.html"><span class="doc">Supported features</span></a>.</p></li>
+<li><p><strong>Transparency.</strong> A surface <code class="docutils literal notranslate"><span class="pre">opacity</span></code> below 1 makes a transparent material, and <code class="docutils literal notranslate"><span class="pre">opacity=&quot;transparent&quot;</span></code> / <code class="docutils literal notranslate"><span class="pre">opacity=&quot;opaque&quot;</span></code> force the mode.</p></li>
+<li><p><strong>Dynamic textures.</strong> A <code class="docutils literal notranslate"><span class="pre">gs.textures.DynamicTexture</span></code> in the <code class="docutils literal notranslate"><span class="pre">diffuse_texture</span></code> or <code class="docutils literal notranslate"><span class="pre">emissive_texture</span></code> of a rigid entity is updated at runtime, per environment.</p></li>
+<li><p><strong>Runtime lights.</strong> <a class="reference internal" href="../api_reference/generated/gs_nyx_plugin.nyx_camera_sensor.NyxCameraSensor.set_light.html#gs_nyx_plugin.nyx_camera_sensor.NyxCameraSensor.set_light" title="gs_nyx_plugin.nyx_camera_sensor.NyxCameraSensor.set_light"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_light()</span></code></a> replaces one of a camera’s lights after the build.</p></li>
+<li><p><strong>More surface properties honoured.</strong> <code class="docutils literal notranslate"><span class="pre">double_sided</span></code> on mesh entities, <code class="docutils literal notranslate"><span class="pre">image_color</span></code> on diffuse and emissive image textures, a <code class="docutils literal notranslate"><span class="pre">ColorTexture</span></code> in those two slots, and the roughness, metallic and emission of a surface on an untextured mesh.</p></li>
+<li><p><strong>glTF import.</strong> The importer honours the sampler wrap and filter modes, <code class="docutils literal notranslate"><span class="pre">KHR_materials_emissive_strength</span></code> and vertex colours.</p></li>
+<li><p><strong>Depth of field parameters.</strong> <a class="reference internal" href="../api_reference/generated/gs_nyx.nyx_py_sdk.CameraProfileAsset.html#gs_nyx.nyx_py_sdk.CameraProfileAsset" title="gs_nyx.nyx_py_sdk.CameraProfileAsset"><code class="xref py py-class docutils literal notranslate"><span class="pre">CameraProfileAsset</span></code></a> gains <code class="docutils literal notranslate"><span class="pre">lens.focus</span></code> (<a class="reference internal" href="../api_reference/generated/gs_nyx.nyx_py_sdk.LensFocusData.html#gs_nyx.nyx_py_sdk.LensFocusData" title="gs_nyx.nyx_py_sdk.LensFocusData"><code class="xref py py-class docutils literal notranslate"><span class="pre">LensFocusData</span></code></a>) and the aperture blade fields of <a class="reference internal" href="../api_reference/generated/gs_nyx.nyx_py_sdk.LensApertureData.html#gs_nyx.nyx_py_sdk.LensApertureData" title="gs_nyx.nyx_py_sdk.LensApertureData"><code class="xref py py-class docutils literal notranslate"><span class="pre">LensApertureData</span></code></a>.</p></li>
+</ul>
+</section>
+<section id="breaking-changes">
+<h3>Breaking changes<a class="headerlink" href="#breaking-changes" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>The plugin requires <strong>Python 3.12 or 3.13</strong>. <code class="docutils literal notranslate"><span class="pre">gs-nyx</span></code> no longer ships Python 3.10 wheels.</p></li>
+<li><p>The plugin requires <strong>Genesis World 1.6.x</strong> (<code class="docutils literal notranslate"><span class="pre">genesis-world~=1.6.0</span></code>).</p></li>
+<li><p>Images change for scenes with <code class="docutils literal notranslate"><span class="pre">Glass</span></code> / <code class="docutils literal notranslate"><span class="pre">Water</span></code> surfaces or an <code class="docutils literal notranslate"><span class="pre">opacity</span></code> below 1: they were rendered opaque before.</p></li>
+<li><p>The scene description is no longer written to <code class="docutils literal notranslate"><span class="pre">__nyx_cache__/</span></code>: the plugin hands a <a class="reference internal" href="../api_reference/generated/gs_nyx.nyx_py_sdk.SceneAsset.html#gs_nyx.nyx_py_sdk.SceneAsset" title="gs_nyx.nyx_py_sdk.SceneAsset"><code class="xref py py-class docutils literal notranslate"><span class="pre">SceneAsset</span></code></a> to the renderer in memory. The default camera profiles written there are now named <code class="docutils literal notranslate"><span class="pre">camera_profile_&lt;i&gt;.nxcp</span></code>.</p></li>
+<li><p>Lower-level renderer API: <code class="docutils literal notranslate"><span class="pre">load_scene_from_file()</span></code>, <code class="docutils literal notranslate"><span class="pre">allocate_scene_buffers()</span></code>, <code class="docutils literal notranslate"><span class="pre">reload()</span></code> and <code class="docutils literal notranslate"><span class="pre">BridgeUpdateDesc</span></code> are gone. <a class="reference internal" href="../api_reference/generated/gs_nyx.nyx_py_renderer.NyxRenderer.load_scene.html#gs_nyx.nyx_py_renderer.NyxRenderer.load_scene" title="gs_nyx.nyx_py_renderer.NyxRenderer.load_scene"><code class="xref py py-meth docutils literal notranslate"><span class="pre">load_scene()</span></code></a> takes a <code class="docutils literal notranslate"><span class="pre">SceneAsset</span></code> and a <a class="reference internal" href="../api_reference/generated/gs_nyx.nyx_py_renderer.BridgeSceneDesc.html#gs_nyx.nyx_py_renderer.BridgeSceneDesc" title="gs_nyx.nyx_py_renderer.BridgeSceneDesc"><code class="xref py py-class docutils literal notranslate"><span class="pre">BridgeSceneDesc</span></code></a>, <a class="reference internal" href="../api_reference/generated/gs_nyx.nyx_py_renderer.NyxRenderer.replace_scene.html#gs_nyx.nyx_py_renderer.NyxRenderer.replace_scene" title="gs_nyx.nyx_py_renderer.NyxRenderer.replace_scene"><code class="xref py py-meth docutils literal notranslate"><span class="pre">replace_scene()</span></code></a> swaps the loaded scene and <a class="reference internal" href="../api_reference/generated/gs_nyx.nyx_py_renderer.NyxRenderer.sync_lights.html#gs_nyx.nyx_py_renderer.NyxRenderer.sync_lights" title="gs_nyx.nyx_py_renderer.NyxRenderer.sync_lights"><code class="xref py py-meth docutils literal notranslate"><span class="pre">sync_lights()</span></code></a> updates its lights.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">BridgeStartupParams.pickStrategy</span></code> / <code class="docutils literal notranslate"><span class="pre">deviceData</span></code> are replaced by <code class="docutils literal notranslate"><span class="pre">devicePickOptions</span></code> (<a class="reference internal" href="../api_reference/generated/gs_nyx.nyx_py_sdk.DevicePickOptions.html#gs_nyx.nyx_py_sdk.DevicePickOptions" title="gs_nyx.nyx_py_sdk.DevicePickOptions"><code class="xref py py-class docutils literal notranslate"><span class="pre">DevicePickOptions</span></code></a>).</p></li>
+</ul>
+</section>
+</section>
+<section id="gs-nyx-0-1-9-gs-nyx-plugin-0-1-10">
+<h2>gs-nyx 0.1.9 / gs-nyx-plugin 0.1.10<a class="headerlink" href="#gs-nyx-0-1-9-gs-nyx-plugin-0-1-10" title="Link to this heading">#</a></h2>
+<section id="id1">
+<h3>New<a class="headerlink" href="#id1" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><strong>AMD GPUs through ROCm.</strong> The renderer no longer bundles a CUDA runtime. Its buffers are exported as OS handles and imported into whichever compute API PyTorch was built for, CUDA or HIP, by the new <a class="reference internal" href="../api_reference/generated/gs_nyx.nyx_external_memory.html#module-gs_nyx.nyx_external_memory" title="gs_nyx.nyx_external_memory"><code class="xref py py-mod docutils literal notranslate"><span class="pre">gs_nyx.nyx_external_memory</span></code></a> module. A ROCm build of PyTorch drives AMD GPUs with no change in user code, on Windows 11 and Linux. See <a class="reference internal" href="advanced/gpu_backends.html"><span class="doc">GPU backends: CUDA, ROCm and Metal</span></a>.</p></li>
 <li><p><strong>GPU selection.</strong> <a class="reference internal" href="../api_reference/generated/gs_nyx_plugin.nyx_camera_options.NyxCameraOptions.gpu_vendor.html#gs_nyx_plugin.nyx_camera_options.NyxCameraOptions.gpu_vendor" title="gs_nyx_plugin.nyx_camera_options.NyxCameraOptions.gpu_vendor"><code class="xref py py-attr docutils literal notranslate"><span class="pre">gpu_vendor</span></code></a> picks the vendor Nyx renders on; by default the GPU with the most memory is used (<a class="reference internal" href="../api_reference/generated/gs_nyx.nyx_py_sdk.EPickStrategy.html#gs_nyx.nyx_py_sdk.EPickStrategy" title="gs_nyx.nyx_py_sdk.EPickStrategy"><code class="xref py py-class docutils literal notranslate"><span class="pre">EPickStrategy</span></code></a>, <a class="reference internal" href="../api_reference/generated/gs_nyx.nyx_py_sdk.EGPUVendor.html#gs_nyx.nyx_py_sdk.EGPUVendor" title="gs_nyx.nyx_py_sdk.EGPUVendor"><code class="xref py py-class docutils literal notranslate"><span class="pre">EGPUVendor</span></code></a>).</p></li>
 <li><p><strong>Batched multi-environment rendering.</strong> Every <code class="docutils literal notranslate"><span class="pre">(env,</span> <span class="pre">camera)</span></code> pair is rendered by a single native call. The plugin uploads the state of all environments in one copy and no longer loops over environments in Python. See <a class="reference internal" href="advanced/sensor_lifecycle.html"><span class="doc">Sensor lifecycle</span></a>.</p></li>
 <li><p><strong>Camera profiles.</strong> <a class="reference internal" href="../api_reference/generated/gs_nyx_plugin.nyx_camera_options.NyxCameraOptions.camera_profile.html#gs_nyx_plugin.nyx_camera_options.NyxCameraOptions.camera_profile" title="gs_nyx_plugin.nyx_camera_options.NyxCameraOptions.camera_profile"><code class="xref py py-attr docutils literal notranslate"><span class="pre">camera_profile</span></code></a> references a <a class="reference internal" href="../api_reference/generated/gs_nyx.nyx_py_sdk.CameraProfileAsset.html#gs_nyx.nyx_py_sdk.CameraProfileAsset" title="gs_nyx.nyx_py_sdk.CameraProfileAsset"><code class="xref py py-class docutils literal notranslate"><span class="pre">CameraProfileAsset</span></code></a> JSON file describing lens, sensor and colour management. A Sony A7R V / 24 mm profile ships with the wheel. See <a class="reference internal" href="advanced/camera_profiles.html"><span class="doc">Camera profiles</span></a>.</p></li>
@@ -462,12 +501,12 @@
 <li><p><strong>Parallax-corrected environment maps.</strong> <a class="reference internal" href="../api_reference/generated/gs_nyx.nyx_py_sdk.EnvironmentMapAsset.html#gs_nyx.nyx_py_sdk.EnvironmentMapAsset" title="gs_nyx.nyx_py_sdk.EnvironmentMapAsset"><code class="xref py py-class docutils literal notranslate"><span class="pre">EnvironmentMapAsset</span></code></a> gains <code class="docutils literal notranslate"><span class="pre">parallax</span></code> (<a class="reference internal" href="../api_reference/generated/gs_nyx.nyx_py_sdk.EEnvMapParallax.html#gs_nyx.nyx_py_sdk.EEnvMapParallax" title="gs_nyx.nyx_py_sdk.EEnvMapParallax"><code class="xref py py-class docutils literal notranslate"><span class="pre">EEnvMapParallax</span></code></a>) and the <code class="docutils literal notranslate"><span class="pre">parallax_box_*</span></code> fields. See <a class="reference internal" href="advanced/environment_maps.html"><span class="doc">Environment maps</span></a>.</p></li>
 <li><p><strong>Transmissive materials in the SDK.</strong> <a class="reference internal" href="../api_reference/generated/gs_nyx.nyx_py_sdk.MaterialAsset.html#gs_nyx.nyx_py_sdk.MaterialAsset" title="gs_nyx.nyx_py_sdk.MaterialAsset"><code class="xref py py-class docutils literal notranslate"><span class="pre">MaterialAsset</span></code></a> exposes <code class="docutils literal notranslate"><span class="pre">transmission</span></code>, <code class="docutils literal notranslate"><span class="pre">thickness</span></code>, <code class="docutils literal notranslate"><span class="pre">absorption</span></code> and <code class="docutils literal notranslate"><span class="pre">ior</span></code>. The plugin does not map Genesis <code class="docutils literal notranslate"><span class="pre">Glass</span></code> / <code class="docutils literal notranslate"><span class="pre">Water</span></code> surfaces to them yet.</p></li>
 <li><p><strong>Log control.</strong> <a class="reference internal" href="../api_reference/generated/gs_nyx.nyx_py_sdk.set_log_flags.html#gs_nyx.nyx_py_sdk.set_log_flags" title="gs_nyx.nyx_py_sdk.set_log_flags"><code class="xref py py-func docutils literal notranslate"><span class="pre">set_log_flags()</span></code></a> / <a class="reference internal" href="../api_reference/generated/gs_nyx.nyx_py_sdk.log_flags.html#gs_nyx.nyx_py_sdk.log_flags" title="gs_nyx.nyx_py_sdk.log_flags"><code class="xref py py-func docutils literal notranslate"><span class="pre">log_flags()</span></code></a> select which <a class="reference internal" href="../api_reference/generated/gs_nyx.nyx_py_sdk.ELogLevel.html#gs_nyx.nyx_py_sdk.ELogLevel" title="gs_nyx.nyx_py_sdk.ELogLevel"><code class="xref py py-class docutils literal notranslate"><span class="pre">ELogLevel</span></code></a> levels the native library prints.</p></li>
-<li><p><strong>Scene reload.</strong> <a class="reference internal" href="../api_reference/generated/gs_nyx.nyx_py_renderer.NyxRenderer.reload.html#gs_nyx.nyx_py_renderer.NyxRenderer.reload" title="gs_nyx.nyx_py_renderer.NyxRenderer.reload"><code class="xref py py-meth docutils literal notranslate"><span class="pre">reload()</span></code></a> re-imports only the assets that changed on disk.</p></li>
+<li><p><strong>Scene reload.</strong> <code class="xref py py-meth docutils literal notranslate"><span class="pre">reload()</span></code> re-imports only the assets that changed on disk.</p></li>
 <li><p><strong>Python 3.13</strong> is now a supported interpreter.</p></li>
 </ul>
 </section>
-<section id="breaking-changes">
-<h3>Breaking changes<a class="headerlink" href="#breaking-changes" title="Link to this heading">#</a></h3>
+<section id="id2">
+<h3>Breaking changes<a class="headerlink" href="#id2" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">NyxCameraOptions.tone_mapper</span></code> was removed. Set the tone mapper in a camera profile instead (<a class="reference internal" href="advanced/camera_profiles.html"><span class="doc">Camera profiles</span></a>).</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">EnvironmentMapAsset.rotation</span></code> is now expressed in <strong>degrees</strong> (it was radians).</p></li>
@@ -531,9 +570,14 @@
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gs-nyx-0-1-9-gs-nyx-plugin-0-1-10">gs-nyx 0.1.9 / gs-nyx-plugin 0.1.10</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gs-nyx-0-1-12-gs-nyx-plugin-0-1-13">gs-nyx 0.1.12 / gs-nyx-plugin 0.1.13</a><ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#new">New</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#breaking-changes">Breaking changes</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gs-nyx-0-1-9-gs-nyx-plugin-0-1-10">gs-nyx 0.1.9 / gs-nyx-plugin 0.1.10</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">New</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Breaking changes</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gs-nyx-0-1-1-gs-nyx-plugin-0-1-1">gs-nyx 0.1.1 / gs-nyx-plugin 0.1.1</a></li>

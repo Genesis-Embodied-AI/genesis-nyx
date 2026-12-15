@@ -1,0 +1,7 @@
+
+set\_light
+==========
+
+.. currentmodule:: gs_nyx_plugin.nyx_camera_sensor
+
+.. automethod:: NyxCameraSensor.set_light
