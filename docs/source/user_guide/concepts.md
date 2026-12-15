@@ -9,7 +9,7 @@ This page is a stub. Flesh it out as the API stabilises. The intent is to give a
 A {py:class}`~gs_nyx.nyx_py_renderer.NyxRenderer` instance progresses through three states:
 
 1. **Constructed**, Python object exists, no GPU resources allocated.
-2. **Started**, the Nyx SDK has been booted with a {py:class}`~gs_nyx.nyx_py_renderer.BridgeStartupParams`; a GPU has been picked (by memory size, or by vendor / adapter index through its `pickStrategy`), and the Vulkan context, swapchain, and asset pools are live. The plugin registers the SDK's start hook with Genesis at import time, so `gs.init()` triggers this transition for you.
+2. **Started**, the Nyx SDK has been booted with a {py:class}`~gs_nyx.nyx_py_renderer.BridgeStartupParams`; a GPU has been picked (by memory size, or by vendor / adapter index through its `devicePickOptions`), and the graphics context, swapchain, and asset pools are live. The plugin registers the SDK's start hook with Genesis at import time, so `gs.init()` triggers this transition for you.
 3. **Shut down**, all GPU resources have been released and the instance is no longer usable. `gs.destroy()` (or interpreter teardown) triggers this transition through the same registered stop hook.
 
 ## Scenes and assets
@@ -27,11 +27,11 @@ A scene is the renderer's view of "what exists". It is composed of typed assets:
 | {py:class}`~gs_nyx.nyx_py_sdk.LightFieldAsset` | A captured radiance field (Gaussian splat or sparse grid) |
 | {py:class}`~gs_nyx.nyx_py_sdk.EnvironmentMapAsset` | Image-based lighting |
 
-Each asset has a stable UUID. The plugin serialises the scene to JSON once, at `scene.build()`, and the renderer loads it from disk.
+Each asset has a stable UUID. The plugin builds the {py:class}`~gs_nyx.nyx_py_sdk.SceneAsset` once, at `scene.build()`, and hands it to the renderer in memory.
 
 ## Driving the scene from Python
 
-Per-frame state does not go through the asset model. The renderer is told which buffers to allocate through a {py:class}`~gs_nyx.nyx_py_renderer.BridgeUpdateDesc` (how many rigid geometries, cameras, deformable vertices and triangles, and how many environments), and it then **exports** those buffers ({py:class}`~gs_nyx.nyx_py_renderer.EBridgeBuffer`) as OS handles. The plugin imports them into PyTorch with {py:class}`~gs_nyx.nyx_external_memory.NyxExternalMemoryImporter`, so writing a new transform or a new vertex position is a plain tensor copy into memory the renderer owns. This is what makes the plugin independent of the compute API: the same code runs on a CUDA torch build and on a ROCm torch build (see {doc}`advanced/gpu_backends`).
+Per-frame state does not go through the asset model. The renderer sizes its buffers from the loaded scene and a {py:class}`~gs_nyx.nyx_py_renderer.BridgeSceneDesc` (which scene nodes are driven, and how many environments), and it then **exports** those buffers ({py:class}`~gs_nyx.nyx_py_renderer.EBridgeBuffer`) as OS handles. The plugin imports them into PyTorch with {py:class}`~gs_nyx.nyx_external_memory.NyxExternalMemoryImporter`, so writing a new transform or a new vertex position is a plain tensor copy into memory the renderer owns. This is what makes the plugin independent of the compute API: the same code runs on a CUDA torch build, on a ROCm torch build and on torch's Metal device (see {doc}`advanced/gpu_backends`).
 
 The rendered images come back the same way: the packed colour output is one more exported buffer, and `cam.read().rgb` is a view into it.
 

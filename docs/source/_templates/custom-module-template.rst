@@ -3,7 +3,7 @@
 {# Sphinx's recursive autosummary discovers package contents via a filesystem
    walk of __path__. The gs_nyx package ships native runtime libs as siblings
    of the real Python C extensions (libslang.so, libSPIRV-Tools-shared.so,
-   libOpenImageDenoise.so.*, libtbb.so.12, libvulkan.so.1, ...). Depending on
+   libtbb.so.12, libvulkan.so.1, ...). Depending on
    how Sphinx classifies each one it can land in any of the discovered-member
    lists below — and trying to import them fails since they have no PyInit_*
    entry point. Filter every list defensively. #}

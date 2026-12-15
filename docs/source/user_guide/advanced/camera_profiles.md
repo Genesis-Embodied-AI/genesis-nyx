@@ -1,14 +1,14 @@
 # Camera profiles
 
-A camera profile describes the physical camera a Nyx sensor emulates: its lens (focal length, aperture, distortion, chromatic aberration, vignetting), its sensor (size, exposure, noise) and its colour management (tone mapper, optional LUT). Profiles are {py:class}`~gs_nyx.nyx_py_sdk.CameraProfileAsset` objects stored as JSON files and referenced by a camera through {py:attr}`~gs_nyx_plugin.nyx_camera_options.NyxCameraOptions.camera_profile`.
+A camera profile describes the physical camera a Nyx sensor emulates: its lens (focal length, aperture, distortion, chromatic aberration, vignetting), its sensor (size, exposure, noise) and its colour management (tone mapper, optional LUT). Profiles are {py:class}`~gs_nyx.nyx_py_sdk.CameraProfileAsset` objects stored as JSON files, with the `.nxcp` extension, and referenced by a camera through {py:attr}`~gs_nyx_plugin.nyx_camera_options.NyxCameraOptions.camera_profile`.
 
 ## Default behaviour
 
-When `camera_profile` is left at `None`, the plugin writes a default profile for every Nyx camera into the scene's `__nyx_cache__/<id>/` folder at `scene.build()`. That profile is derived from the camera's `fov` and uses Reinhard tone mapping, which reproduces the behaviour of earlier releases.
+When `camera_profile` is left at `None`, the plugin writes a default profile (`camera_profile_<i>.nxcp`) for every Nyx camera into the scene's `__nyx_cache__/<id>/` folder at `scene.build()`. That profile is derived from the camera's `fov` and uses Reinhard tone mapping, which reproduces the behaviour of earlier releases.
 
 ## Using a profile file
 
-Point `camera_profile` at a JSON profile. The field of view then comes from the profile's optics, so `fov` is ignored (a warning is printed if both are set):
+Point `camera_profile` at a profile file. The field of view then comes from the profile's optics, so `fov` is ignored (a warning is printed if both are set):
 
 ```python
 import os
@@ -28,7 +28,7 @@ cam = scene.add_sensor(NyxCameraOptions(
 ))
 ```
 
-Relative paths are resolved against the working directory of the Genesis process; prefer absolute paths.
+Relative paths are resolved against the working directory of the Genesis process; prefer absolute paths. Nyx reads a profile whatever its extension: the profile shipped with `gs-nyx` 0.1.12 and below still carries the former `.json` one.
 
 ## Building a profile in Python
 
@@ -43,20 +43,22 @@ profile.set_fov_y(math.radians(40.0))                    # vertical field of vie
 profile.colorManagement.toneMapper = nps.EToneMapper.Off # linear output
 profile.lens.vignette.strength     = 0.0
 
-nps.export_camera_profile_file("my_profile.json", profile)
+nps.export_camera_profile_file("my_profile.nxcp", profile)
 
-cam = scene.add_sensor(NyxCameraOptions(..., camera_profile="my_profile.json"))
+cam = scene.add_sensor(NyxCameraOptions(..., camera_profile="my_profile.nxcp"))
 ```
 
 ### Fields
 
 | Group | Field | Meaning |
 |---|---|---|
-| `lens.optical` | `focalLength` | Focal length of the lens, in millimetres. Together with `sensor.sensorHeight` it defines the vertical field of view ({py:meth}`~gs_nyx.nyx_py_sdk.CameraProfileAsset.fov_y` / {py:meth}`~gs_nyx.nyx_py_sdk.CameraProfileAsset.set_fov_y`). |
+| `lens.optical` | `focalLength`, `focusBreathing` | Focal length of the lens, in millimetres. Together with `sensor.sensorHeight` it defines the vertical field of view ({py:meth}`~gs_nyx.nyx_py_sdk.CameraProfileAsset.fov_y` / {py:meth}`~gs_nyx.nyx_py_sdk.CameraProfileAsset.set_fov_y`). `focusBreathing` shifts the field of view with the focus distance. |
 | `lens.distortion` | `k1`, `k2`, `k3` | Radial distortion polynomial coefficients. |
 | `lens.chromaticAberration` | `lateralRScale`, `lateralBScale` | Lateral chromatic aberration of the red and blue channels. |
 | `lens.vignette` | `strength`, `k1`, `k2`, `tint` | Achromatic barrel occlusion (radial polynomial) and its colour tint. |
-| `lens.aperture` | `apertureFStops` | Aperture in f-stops. |
+| `lens.aperture` | `apertureFStops` | Aperture in f-stops. Sets the exposure, and the blur of the depth of field. |
+| `lens.aperture` | `bladeCount`, `bladeCurvature`, `apertureRotation`, `nearBokehRadiusMultiplier`, `farBokehRadiusMultiplier` | Shape and size of the bokeh. See {doc}`depth_of_field`. |
+| `lens.focus` | `focusManualDistance`, `focusDepth` | Focus plane of the depth of field. See {doc}`depth_of_field`. |
 | `sensor` | `sensorHeight`, `sensorResolutionY` | Physical sensor height in millimetres and its vertical resolution. |
 | `sensor.exposure` | `iso`, `minISO`, `maxISO`, `shutterSpeed`, `exposureCompensation` | Shot sensitivity (ISO, `0` disables the noise simulation), body limits, integration time in seconds, and a stop offset on top of the physical exposure. |
 | `sensor.noise` | `baseISO`, `strength` | Lowest native sensitivity anchoring the noise model, and an artistic scale on its amplitude. |
@@ -72,7 +74,35 @@ cam = scene.add_sensor(NyxCameraOptions(..., camera_profile="my_profile.json"))
 | `ACES_1_3` | ACES 1.3 operator. |
 | `LUT` | Look-up table from `lutURI` for tone mapping and grading. |
 
-## JSON layout
+(camera-exposure)=
+## Exposure
+
+The renderer computes physical light quantities, and the camera turns them into pixel values through its exposure, as a real camera body does. The exposure comes from three fields of the profile, plus a compensation:
+
+| Field | Default | Effect of doubling it |
+|---|---|---|
+| `sensor.exposure.iso` | `32000` | Image twice as bright. The value is clamped to `minISO` and `maxISO` (50 and 51200 by default). |
+| `sensor.exposure.shutterSpeed` (seconds) | `1/24` | Image twice as bright. |
+| `lens.aperture.apertureFStops` | `4.0` | Image four times darker. |
+| `sensor.exposure.exposureCompensation` (stops) | `0.0` | Each stop added doubles the brightness. |
+
+The three body settings combine into an exposure value at ISO 100, with $N$ the aperture in f-stops, $t$ the shutter speed in seconds and $S$ the ISO:
+
+$$
+EV_{100} = \log_2\left(\frac{N^2}{t} \cdot \frac{100}{S}\right)
+$$
+
+The scene luminance is then multiplied by $1 / \left(1.2 \cdot 2^{EV_{100} - c}\right)$, with $c$ the exposure compensation, before tone mapping. With the defaults, $EV_{100} \approx 0.26$ and the factor is about 0.69.
+
+In practice:
+
+- The plugin's default profile keeps these defaults, so the light intensities of the examples are tuned for them.
+- To make the whole image brighter or darker without touching the lights, change `exposureCompensation`.
+- To emulate a real camera, set the ISO, shutter speed and aperture of the shot, and give the lights real-world intensities (see {ref}`Units <units>`). A sunlit scene and an interior then need different camera settings, as they do in reality.
+- The shutter speed only sets the exposure. It does not add motion blur.
+- `iso` also drives the sensor noise when `sensor.noise.strength` is above 0. The noise is off by default.
+
+## File layout
 
 The shipped `sony_a7_r5_24mm.json` shows the file format:
 
@@ -96,7 +126,7 @@ Keys that are omitted keep their defaults. To discover the exact spelling of a f
 ## Lifecycle and constraints
 
 ```{warning}
-Profiles are read at `scene.build()`. Editing the JSON or the `camera_profile` field afterwards has no effect until the scene is rebuilt.
+Profiles are read at `scene.build()`. Editing the file or the `camera_profile` field afterwards has no effect until the scene is rebuilt.
 ```
 
 ```{note}
@@ -105,5 +135,6 @@ Profiles are read at `scene.build()`. Editing the JSON or the `camera_profile` f
 
 ## See also
 
+- {doc}`depth_of_field`: focus, aperture and bokeh.
 - {doc}`splats`: why Gaussian splats usually want tone mapping off.
 - {doc}`../supported_features`: which camera properties the plugin honours.

@@ -1,7 +1,7 @@
 .. rubric:: Example
 
 A camera profile bundles the lens, sensor and colour-management settings a
-Nyx camera renders with. Build one in Python, export it to JSON, and hand
+Nyx camera renders with. Build one in Python, export it to a file, and hand
 the file to a camera through
 :attr:`~gs_nyx_plugin.nyx_camera_options.NyxCameraOptions.camera_profile`
 (the camera's ``fov`` is then ignored, the profile owns the optics):
@@ -23,11 +23,11 @@ the file to a camera through
 
 .. code-block:: python
 
-    nps.export_camera_profile_file("my_profile.json", profile)
+    nps.export_camera_profile_file("my_profile.nxcp", profile)
 
     # The file is then consumed by a NyxCameraOptions instance:
     #
-    #     NyxCameraOptions(..., camera_profile="my_profile.json")
+    #     NyxCameraOptions(..., camera_profile="my_profile.nxcp")
 
 .. note::
 
