@@ -20,7 +20,7 @@ Usage:
 
     python docs/scripts/update_switcher.py \\
         --site-root public \\
-        --base-url https://genesis-embodied-ai.github.io/nyx-for-genesis
+        --base-url https://genesis-embodied-ai.github.io/genesis-nyx
 """
 
 from __future__ import annotations
@@ -100,7 +100,7 @@ def main() -> int:
         "--base-url",
         required=True,
         help="Public base URL of the deployed docs site, e.g. "
-             "https://genesis-embodied-ai.github.io/nyx-for-genesis",
+             "https://genesis-embodied-ai.github.io/genesis-nyx",
     )
     parser.add_argument(
         "--output",

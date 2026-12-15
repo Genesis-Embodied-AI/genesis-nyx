@@ -33,11 +33,10 @@ permissions:
   id-token: write   # needed for JFrog OIDC
 
 env:
-  SITE_BASE_URL: https://genesis-embodied-ai.github.io/nyx-for-genesis
-  # TEMP HACK: pinned to 3.10 because the Linux gs-nyx wheel vendored under
-  # wheels/ is tagged cp310-cp310 (not abi3). Bump back to 3.11 once an
-  # abi3 / cp311 Linux wheel is available.
-  PYTHON_VERSION: "3.10"
+  SITE_BASE_URL: https://genesis-embodied-ai.github.io/genesis-nyx
+  # The Linux gs-nyx wheel vendored under wheels/ is tagged cp312-abi3, and
+  # gs-nyx-plugin requires Python 3.12 or later.
+  PYTHON_VERSION: "3.12"
 
 jobs:
   build-and-deploy:

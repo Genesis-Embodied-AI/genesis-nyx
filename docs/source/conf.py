@@ -160,7 +160,7 @@ templates_path = ["_templates"]
 # version subdirectories present in gh-pages.
 _switcher_url = os.environ.get(
     "DOCS_SWITCHER_URL",
-    "https://genesis-embodied-ai.github.io/nyx-for-genesis/_static/version_switcher.json",
+    "https://genesis-embodied-ai.github.io/genesis-nyx/_static/version_switcher.json",
 )
 
 html_theme_options = {

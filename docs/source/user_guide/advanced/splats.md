@@ -64,11 +64,11 @@ import gs_nyx.nyx_py_sdk as nps
 profile = nps.CameraProfileAsset()
 profile.set_fov_y(math.radians(30.0))                     # fov now lives in the profile
 profile.colorManagement.toneMapper = nps.EToneMapper.Off
-nps.export_camera_profile_file("linear_profile.json", profile)
+nps.export_camera_profile_file("linear_profile.nxcp", profile)
 
 cam = scene.add_sensor(NyxCameraOptions(
     ...,
-    camera_profile = "linear_profile.json",
+    camera_profile = "linear_profile.nxcp",
     light_fields   = [splat],
 ))
 ```

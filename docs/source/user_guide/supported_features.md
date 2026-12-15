@@ -6,7 +6,7 @@ Legend: ✅ supported · ⚠️ partial / has caveats · ❌ not supported
 
 ## Solvers
 
-The plugin reads geometry from four Genesis solvers. Anything else is invisible to Nyx.
+The plugin reads geometry from five Genesis solvers. Anything else is invisible to Nyx.
 
 | Solver | Status | Notes |
 |---|---|---|
@@ -14,7 +14,7 @@ The plugin reads geometry from four Genesis solvers. Anything else is invisible 
 | FEM | ✅ | Live vertices, fixed topology (no remeshing). |
 | PBD | ✅ | Same path as FEM. Only PBD entities backed by a mesh or primitive morph render — particle-only PBD is filtered out. |
 | MPM | ⚠️ | Solids render through a skinned mesh; fluids (liquid/sand/snow) via per-frame marching-cubes reconstruction. `vis_mode="particle"` is unsupported and raises at build with an actionable message. |
-| SPH | ❌ | Particle fluids — no surface to render. |
+| SPH | ⚠️ | Liquids render via the same per-frame surface reconstruction as MPM fluids. `vis_mode="particle"` is unsupported and raises at build. |
 | SF (smoke) | ❌ | Eulerian grid not consumed. |
 | Tool, Avatar | ❌ | Not consumed. |
 
@@ -45,10 +45,10 @@ The plugin maps `genesis.surfaces.*` to a single Disney-style PBR slot.
 
 | Surface | Status | Notes |
 |---|---|---|
-| `Plastic`, `Rough`, `Smooth`, `Default`, `BSDF` | ✅ | Generic PBR. |
+| `Plastic`, `Rough`, `Smooth`, `Default`, `BSDF` | ✅ | Generic PBR. A `BSDF` with `specular_trans > 0` transmits with that factor and its `ior`, unless its `metallic` is 1; `diffuse_trans` is dropped. |
 | `Metal` (incl. `Gold`, `Copper`, `Iron`, …) | ✅ | 8 named metals via a color lookup; no spectral complex IOR. |
 | `Emission` | ⚠️ | Emission is set, but the surface's base albedo is forced to black and metalness to 1.0 — emissive geometry reads as self-lit only. |
-| `Glass`, `Water` | ⚠️ | Renders, but transmission, IOR, thickness, subsurface and transparency are dropped. Looks closer to plastic than to glass. The renderer's {py:class}`~gs_nyx.nyx_py_sdk.MaterialAsset` now has `transmission` / `ior` / `thickness` / `absorption` fields; the plugin does not map Genesis surfaces to them yet. |
+| `Glass`, `Water` | ⚠️ | Refractive: full transmission with the surface `ior` and roughness, the colour tints the transmitted light. A closed mesh refracts as a solid volume, a `Plane` or a `double_sided` surface as a thin wall. `subsurface` and `thickness` are dropped, and no absorption is derived from the colour. |
 | `Collision` | ✅ | Treated as plastic. |
 
 ### PBR properties
@@ -56,21 +56,24 @@ The plugin maps `genesis.surfaces.*` to a single Disney-style PBR slot.
 | Property | Status |
 |---|---|
 | `color` (RGBA) | ✅ |
-| `opacity` | ⚠️ folded into albedo alpha; not flipped to a true transparent material |
+| `opacity` | ✅ albedo alpha, and a transparent material when below 1; `opacity="transparent"` and `opacity="opaque"` force the mode. Not applied to `Glass`, `Water` or `Emission` |
 | `roughness`, `metallic`, `emissive` | ✅ |
-| `double_sided` | ✅ |
-| `ior` | ❌ |
+| `double_sided` | ⚠️ `True` makes a mesh double sided; unset or `False` keeps the sidedness of the mesh file's own materials. On `Glass` / `Water` it selects the thin-wall refraction. `Forward` and `FastPathTracer` cull the back face of a single-sided mesh, `RefPathTracer` renders it black |
+| `ior` | ✅ on transmissive surfaces |
 | `smooth` flag | ❌ |
 
 ### Textures
 
 | Slot | Status |
 |---|---|
-| `diffuse_texture` | ✅ |
+| `diffuse_texture` | ✅ `image_color` tints the texture |
 | `normal_texture` | ✅ |
-| `emissive_texture` | ✅ |
-| `roughness` / `metallic` / `specular` / `opacity` / `transmission` / `thickness` textures | ❌ — only the scalar values |
-| `ColorTexture` (single-color "texture") | ⚠️ |
+| `emissive_texture` | ✅ `image_color` tints the emission |
+| `opacity_texture` | ⚠️ a constant sets the albedo alpha and makes the material transparent below 1; an alpha image makes it transparent too, its alpha comes from the albedo texture |
+| `transmission_texture` | ⚠️ a constant scales the transmission; an image is ignored |
+| `roughness` / `metallic` / `specular` / `thickness` textures | ❌ — only the scalar values |
+| `ColorTexture` (single-color "texture") | ⚠️ used as `diffuse_texture` or `emissive_texture`; ignored in the other slots |
+| `DynamicTexture` (`diffuse_texture` / `emissive_texture`) | ⚠️ rigid entities only. On a glTF mesh it targets the material of its visual geometry; on any other mesh it replaces the texture of every material. Its alpha blends only when the surface sets `opacity="transparent"` or an `opacity` below 1 |
 | `BatchTexture` | ❌ |
 
 ## Lighting and environment
@@ -86,6 +89,7 @@ Lighting is configured through {py:class}`~gs_nyx_plugin.nyx_camera_options.NyxC
 | Spot light | ✅ |
 | Ambient light | ❌ |
 | Shadow toggle | ✅ |
+| Runtime light update | ✅ {py:meth}`~gs_nyx_plugin.nyx_camera_sensor.NyxCameraSensor.set_light` replaces a light after the build; lights cannot be added or removed |
 | HDRI environment map | ✅ via `NyxCameraOptions.env_maps`; per-env switching supported for domain randomization; optional box parallax correction (see {doc}`advanced/environment_maps`) |
 | Light fields (gaussian splats) | ✅ |
 | Area lights (rectangle / sphere / disc / tube) | ❌ |
@@ -110,7 +114,7 @@ Lighting is configured through {py:class}`~gs_nyx_plugin.nyx_camera_options.NyxC
 
 | Channel | Status |
 |---|---|
-| RGB (`uint8`, `(B, H, W, 3)` on the renderer's GPU, a CUDA or ROCm torch device) | ✅ |
+| RGB (`uint8`, `(B, H, W, 3)` on the renderer's GPU, a CUDA, ROCm or Metal torch device) | ✅ |
 | Depth | ❌ |
 | Segmentation | ❌ |
 | Normals / world-position / optical-flow passes | ❌ |
@@ -126,14 +130,15 @@ Multi-env (`n_envs > 1`) is batched: the plugin uploads the state of every envir
 | Vendor | Status |
 |---|---|
 | NVIDIA (CUDA torch build) | ✅ |
-| AMD (ROCm torch build) | ✅ new in `gs-nyx` 0.1.9; see {doc}`advanced/gpu_backends` |
+| AMD (ROCm torch build) | ✅ see {doc}`advanced/gpu_backends` |
+| Apple silicon (default torch build, macOS 26+) | ✅ through Metal, new in `gs-nyx` 0.1.11; see {doc}`advanced/gpu_backends` |
 | Intel / other | ❌ no matching torch compute backend |
-| CPU-only torch | ❌ Nyx has no CPU renderer |
+| CPU-only torch (Windows, Linux) | ❌ Nyx has no CPU renderer |
 
 ## Bottom line
 
-You're on the well-trodden path if your scene uses **rigid bodies, articulated robots (URDF/MJCF), FEM/PBD cloth, MPM solids, simple PBR materials, point/directional/spot lights, and HDRI environments**.
+You're on the well-trodden path if your scene uses **rigid bodies, articulated robots (URDF/MJCF), FEM/PBD cloth, MPM solids, PBR materials including glass, point/directional/spot lights, and HDRI environments**.
 
-Expect rough edges if you rely on **refractive glass, fluids/smoke, particle rendering, area lights, depth-of-field, depth or segmentation passes, ambient lighting from Genesis `VisOptions`, or runtime topology changes**.
+Expect rough edges if you rely on **fluids/smoke, particle rendering, area lights, depth-of-field, depth or segmentation passes, ambient lighting from Genesis `VisOptions`, or runtime topology changes**.
 
 For the operational details behind these caveats (scene lifecycle, GPU backend requirement, multi-camera constraints), continue to {doc}`advanced/sensor_lifecycle` and {doc}`advanced/gpu_backends`.

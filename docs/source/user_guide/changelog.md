@@ -2,6 +2,31 @@
 
 Release notes for the wheels documented on this site. Version numbers refer to `gs-nyx` (renderer) and `gs-nyx-plugin` (Genesis integration).
 
+## gs-nyx 0.1.12 / gs-nyx-plugin 0.1.13
+
+Covers `gs-nyx` 0.1.10 to 0.1.12 and `gs-nyx-plugin` 0.1.12 and 0.1.13.
+
+### New
+
+- **macOS on Apple silicon.** `gs-nyx` ships macOS 26 wheels since 0.1.11 and renders through Metal. Its buffers are exported as Metal buffers and imported on torch's Metal device, so the default PyTorch build is enough. See {doc}`advanced/gpu_backends`.
+- **Refractive glass.** `Glass`, `Water` and a `BSDF` with `specular_trans` are exported as transmissive materials with their `ior`. A closed mesh refracts as a solid volume, a `Plane` or a `double_sided` surface as a thin wall. See {doc}`supported_features`.
+- **Transparency.** A surface `opacity` below 1 makes a transparent material, and `opacity="transparent"` / `opacity="opaque"` force the mode.
+- **Dynamic textures.** A `gs.textures.DynamicTexture` in the `diffuse_texture` or `emissive_texture` of a rigid entity is updated at runtime, per environment.
+- **Runtime lights.** {py:meth}`~gs_nyx_plugin.nyx_camera_sensor.NyxCameraSensor.set_light` replaces one of a camera's lights after the build.
+- **More surface properties honoured.** `double_sided` on mesh entities, `image_color` on diffuse and emissive image textures, a `ColorTexture` in those two slots, and the roughness, metallic and emission of a surface on an untextured mesh.
+- **glTF import.** The importer honours the sampler wrap and filter modes, `KHR_materials_emissive_strength` and vertex colours.
+- **Depth of field parameters.** {py:class}`~gs_nyx.nyx_py_sdk.CameraProfileAsset` gains `lens.focus` ({py:class}`~gs_nyx.nyx_py_sdk.LensFocusData`) and the aperture blade fields of {py:class}`~gs_nyx.nyx_py_sdk.LensApertureData`.
+- **Native denoiser.** `denoise=True` runs a denoiser built into the renderer. The wheel no longer ships OpenImageDenoise.
+
+### Breaking changes
+
+- The plugin requires **Python 3.12 or 3.13**. `gs-nyx` no longer ships Python 3.10 wheels.
+- The plugin requires **Genesis World 1.6.x** (`genesis-world~=1.6.0`).
+- Images change for scenes with `Glass` / `Water` surfaces or an `opacity` below 1: they were rendered opaque before.
+- The scene description is no longer written to `__nyx_cache__/`: the plugin hands a {py:class}`~gs_nyx.nyx_py_sdk.SceneAsset` to the renderer in memory. The default camera profiles written there are now named `camera_profile_<i>.nxcp`.
+- Lower-level renderer API: `load_scene_from_file()`, `allocate_scene_buffers()`, `reload()` and `BridgeUpdateDesc` are gone. {py:meth}`~gs_nyx.nyx_py_renderer.NyxRenderer.load_scene` takes a `SceneAsset` and a {py:class}`~gs_nyx.nyx_py_renderer.BridgeSceneDesc`, {py:meth}`~gs_nyx.nyx_py_renderer.NyxRenderer.replace_scene` swaps the loaded scene and {py:meth}`~gs_nyx.nyx_py_renderer.NyxRenderer.sync_lights` updates its lights.
+- `BridgeStartupParams.pickStrategy` / `deviceData` are replaced by `devicePickOptions` ({py:class}`~gs_nyx.nyx_py_sdk.DevicePickOptions`).
+
 ## gs-nyx 0.1.9 / gs-nyx-plugin 0.1.10
 
 ### New

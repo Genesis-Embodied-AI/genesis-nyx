@@ -1,14 +1,14 @@
 # Camera profiles
 
-A camera profile describes the physical camera a Nyx sensor emulates: its lens (focal length, aperture, distortion, chromatic aberration, vignetting), its sensor (size, exposure, noise) and its colour management (tone mapper, optional LUT). Profiles are {py:class}`~gs_nyx.nyx_py_sdk.CameraProfileAsset` objects stored as JSON files and referenced by a camera through {py:attr}`~gs_nyx_plugin.nyx_camera_options.NyxCameraOptions.camera_profile`.
+A camera profile describes the physical camera a Nyx sensor emulates: its lens (focal length, aperture, distortion, chromatic aberration, vignetting), its sensor (size, exposure, noise) and its colour management (tone mapper, optional LUT). Profiles are {py:class}`~gs_nyx.nyx_py_sdk.CameraProfileAsset` objects stored as JSON files, with the `.nxcp` extension, and referenced by a camera through {py:attr}`~gs_nyx_plugin.nyx_camera_options.NyxCameraOptions.camera_profile`.
 
 ## Default behaviour
 
-When `camera_profile` is left at `None`, the plugin writes a default profile for every Nyx camera into the scene's `__nyx_cache__/<id>/` folder at `scene.build()`. That profile is derived from the camera's `fov` and uses Reinhard tone mapping, which reproduces the behaviour of earlier releases.
+When `camera_profile` is left at `None`, the plugin writes a default profile (`camera_profile_<i>.nxcp`) for every Nyx camera into the scene's `__nyx_cache__/<id>/` folder at `scene.build()`. That profile is derived from the camera's `fov` and uses Reinhard tone mapping, which reproduces the behaviour of earlier releases.
 
 ## Using a profile file
 
-Point `camera_profile` at a JSON profile. The field of view then comes from the profile's optics, so `fov` is ignored (a warning is printed if both are set):
+Point `camera_profile` at a profile file. The field of view then comes from the profile's optics, so `fov` is ignored (a warning is printed if both are set):
 
 ```python
 import os
@@ -28,7 +28,7 @@ cam = scene.add_sensor(NyxCameraOptions(
 ))
 ```
 
-Relative paths are resolved against the working directory of the Genesis process; prefer absolute paths.
+Relative paths are resolved against the working directory of the Genesis process; prefer absolute paths. Nyx reads a profile whatever its extension: the profile shipped with `gs-nyx` 0.1.12 still carries the former `.json` one.
 
 ## Building a profile in Python
 
@@ -43,9 +43,9 @@ profile.set_fov_y(math.radians(40.0))                    # vertical field of vie
 profile.colorManagement.toneMapper = nps.EToneMapper.Off # linear output
 profile.lens.vignette.strength     = 0.0
 
-nps.export_camera_profile_file("my_profile.json", profile)
+nps.export_camera_profile_file("my_profile.nxcp", profile)
 
-cam = scene.add_sensor(NyxCameraOptions(..., camera_profile="my_profile.json"))
+cam = scene.add_sensor(NyxCameraOptions(..., camera_profile="my_profile.nxcp"))
 ```
 
 ### Fields
@@ -72,7 +72,7 @@ cam = scene.add_sensor(NyxCameraOptions(..., camera_profile="my_profile.json"))
 | `ACES_1_3` | ACES 1.3 operator. |
 | `LUT` | Look-up table from `lutURI` for tone mapping and grading. |
 
-## JSON layout
+## File layout
 
 The shipped `sony_a7_r5_24mm.json` shows the file format:
 
@@ -96,7 +96,7 @@ Keys that are omitted keep their defaults. To discover the exact spelling of a f
 ## Lifecycle and constraints
 
 ```{warning}
-Profiles are read at `scene.build()`. Editing the JSON or the `camera_profile` field afterwards has no effect until the scene is rebuilt.
+Profiles are read at `scene.build()`. Editing the file or the `camera_profile` field afterwards has no effect until the scene is rebuilt.
 ```
 
 ```{note}

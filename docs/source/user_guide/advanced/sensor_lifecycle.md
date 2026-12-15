@@ -24,14 +24,14 @@ A single scene can contain multiple Nyx sensors. They share a single renderer in
 
 `scene.build()` calls `build()` on every sensor in registration order. For each Nyx sensor, `build()` performs the following steps:
 
-1. Verify that torch has a GPU backend, CUDA or ROCm. A CPU-only torch raises immediately.
+1. Verify that torch has a GPU backend, CUDA or ROCm. A CPU-only torch raises immediately. macOS skips this check: Nyx shares its Metal buffers with torch directly.
 2. Attach to the shared metadata block used by every Nyx sensor in the scene.
 3. Append a camera definition to the shared camera list (resolution, pose, clip planes, sample count, denoising, anti-aliasing, camera profile).
 
 When the last Nyx sensor finishes building, that sensor performs the one-time scene initialisation:
 
 1. Collect lights, environment maps, and light fields from every Nyx sensor.
-2. Export a JSON scene description to `__nyx_cache__/<random>/`, together with one camera-profile JSON per camera that did not supply its own (see {doc}`camera_profiles`).
+2. Build the scene description, a {py:class}`~gs_nyx.nyx_py_sdk.SceneAsset` handed to the renderer in memory, and write into `__nyx_cache__/<random>/` one camera profile (`camera_profile_<i>.nxcp`) per camera that did not supply its own (see {doc}`camera_profiles`).
 3. Create a single renderer instance. The internal viewport is sized to the maximum resolution across all sensors. The GPU is picked by memory size, or by vendor when {py:attr}`~gs_nyx_plugin.nyx_camera_options.NyxCameraOptions.gpu_vendor` is set on the first sensor.
 4. Pair the torch device with the GPU Nyx picked and make it the current torch device (see {doc}`gpu_backends`).
 5. Ask Nyx to allocate its interop buffers for `n_envs` environments (rigid transforms, camera poses, deformable vertices / UVs / indices, and the packed colour output), then import every one of them as a torch tensor. The tensors alias Nyx's memory.
@@ -88,7 +88,7 @@ The image cache is stored on {py:class}`~gs_nyx_plugin.nyx_camera_shared_metadat
 |---|---|
 | Shape | `(B, H, W, 3)` |
 | Dtype | `torch.uint8` |
-| Device | The torch device paired with the renderer's GPU (CUDA or ROCm) |
+| Device | The torch device paired with the renderer's GPU (CUDA, ROCm or Metal) |
 | Sized per | Sensor (different sensors may have different resolutions) |
 | Lifetime | Tied to the scene; released on scene destruction |
 
@@ -121,7 +121,7 @@ Environments are batched inside Nyx: one upload and one synchronization cover ev
 
 ## Destruction
 
-When the scene is destroyed, the shared metadata's `destroy()` hook releases every imported buffer, closes the compute context, shuts the native renderer down, and removes the `__nyx_cache__/<id>/` folder holding the scene description, the camera profiles and any exported `.obj` files.
+When the scene is destroyed, the shared metadata's `destroy()` hook releases every imported buffer, closes the compute context, shuts the native renderer down, and removes the `__nyx_cache__/<id>/` folder holding the camera profiles and any exported `.obj` files.
 
 ## Live window
 

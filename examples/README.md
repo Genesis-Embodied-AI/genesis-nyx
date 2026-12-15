@@ -2,7 +2,7 @@
 
 Runnable scripts that demonstrate the Nyx renderer plugin. Each script is self-contained, it builds a minimal scene, renders one or a few frames, and exits.
 
-These scripts are the canonical source for the example pages under the [user guide](https://genesis-embodied-ai.github.io/nyx-for-genesis/latest/user_guide/examples/), those pages embed the scripts via Sphinx's `literalinclude`, so what you read on the docs site is what you can run here.
+These scripts are the canonical source for the example pages under the [user guide](https://genesis-embodied-ai.github.io/genesis-nyx/latest/user_guide/examples/), those pages embed the scripts via Sphinx's `literalinclude`, so what you read on the docs site is what you can run here.
 
 ## Running
 

@@ -1,6 +1,6 @@
 # Known issues
 
-Nyx is a native C++ / Vulkan library and prints diagnostics to `stderr` from inside the native code. A handful of these are emitted in situations the plugin handles correctly, so the messages are noise rather than failures. This page lists the messages we know about and confirms that you can ignore them.
+Nyx is a native C++ library and prints diagnostics to `stderr` from inside the native code. A handful of these are emitted in situations the plugin handles correctly, so the messages are noise rather than failures. This page lists the messages we know about and confirms that you can ignore them.
 
 ```{note}
 The messages on this page are benign. If you see one of them, the run will still produce correct frames; you can ignore them. If you see an error that is *not* listed here and the run also misbehaves, that is a real bug and worth reporting.
@@ -43,7 +43,7 @@ print(nps.log_flags())
 If you encounter any of the following, the plugin is likely in a genuinely bad state and you should not treat it as benign:
 
 - A Python exception originating from `gs_nyx` or `gs_nyx_plugin` (anything that surfaces as a traceback rather than a `stderr` line from the native library).
-- A `RuntimeError` raised by `NyxRenderer.startup`. The log line printed just before it names the cause, usually a missing Vulkan device or driver feature.
+- A `RuntimeError` raised by `NyxRenderer.startup`. The log line printed just before it names the cause, usually a missing graphics device or driver feature.
 - A {py:class}`~gs_nyx.nyx_external_memory.NyxExternalMemoryError`. The compute-side import of Nyx's buffers failed; the most common causes are a torch build that does not match the GPU vendor Nyx picked, or a GPU torch cannot see. See the troubleshooting table in {doc}`installation`.
 - A CUDA or HIP error mentioning `out of memory`, `illegal memory access`, or `device-side assert`.
 - An assertion that mentions a specific asset, sensor, or scene object (`SceneAsset`, `CameraAsset`, `LightAsset`, etc.). Those name a thing in your scene that the renderer rejected.
