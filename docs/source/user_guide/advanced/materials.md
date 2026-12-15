@@ -24,7 +24,7 @@ A Nyx material is in one of three opacity modes. Nyx decides how a surface cover
 |---|---|---|---|
 | Opaque | Hides what is behind it. | The default. `opacity="opaque"` forces it. | `alphaMode` `OPAQUE`, or `MASK`, which also clips below `alphaCutoff` |
 | Transparent | Blends over what is behind it by its alpha. | An `opacity` below 1, an `opacity_texture`, or `opacity="transparent"` | `alphaMode` `BLEND` |
-| Transmissive | Transmits the light of what is behind it, bent by its index. | `Glass`, `Water`, or a `BSDF` with `specular_trans > 0` | `KHR_materials_transmission` |
+| Transmissive | Transmits the light of what is behind it, refracted or not depending on the transmission model. | `Glass`, `Water`, or a `BSDF` with `specular_trans > 0` | `KHR_materials_transmission` |
 
 - `opacity` applies to the surfaces with a diffuse lobe. `Glass`, `Water` and `Emission` ignore it.
 - `opacity="transparent"` blends by the alpha of the texture, which is how a {doc}`dynamic texture <dynamic_textures>` becomes see-through. `opacity="opaque"` discards that alpha.
@@ -38,7 +38,7 @@ A Nyx material is in one of three opacity modes. Nyx decides how a surface cover
 | Property | Value |
 |---|---|
 | Transmission | 1 for `Glass` and `Water`, `specular_trans` for a `BSDF`. A constant `transmission_texture` scales it by the mean of its channels; an image is ignored. |
-| Index (`ior`) | The surface `ior`, 1.5 when unset. Values below 1 are raised to 1. |
+| Index of refraction | The surface `ior`, 1.5 when unset. Values below 1 are raised to 1. |
 | Tint | The surface colour tints the light that crosses. |
 | Roughness | The surface `roughness` blurs the transmitted image. |
 | Metalness | Only the dielectric part transmits: a `metallic` of 1 keeps the surface opaque. |
@@ -53,8 +53,8 @@ Three things a Genesis surface cannot express:
 
 Nyx picks one of three transmission models from the thickness and the sidedness of the material. The table is in {ref}`Transmission models <transmission-models>`; in short:
 
-- A closed mesh (a sphere, a box, a bottle) with a transmissive surface is a **closed volume**: light bends when entering, crosses the inside, and bends again at the exit face Nyx finds by tracing.
-- A `Plane`, or any surface with `double_sided=True`, is a **thin wall**: a sheet with no inside, such as a window pane or a soap bubble.
+- A closed mesh (a sphere, a box, a bottle) with a transmissive surface is a **closed volume**: light is refracted when entering, crosses the inside, and is refracted again at the exit face Nyx finds by tracing.
+- A `Plane`, or any surface with `double_sided=True`, is a **thin wall**: a sheet with no inside, such as a window pane or a soap bubble. Light crosses it without being refracted: what is behind it is tinted, not displaced.
 - A **thick wall**, an open surface that transmits as a slab of a given thickness, is only reachable from a glTF material.
 
 Set `double_sided=True` on glass that is modelled as an open surface (a windscreen made of one layer of triangles). Left single sided, it is treated as a closed volume and the exit trace finds nothing.

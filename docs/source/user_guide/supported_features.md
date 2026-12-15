@@ -58,9 +58,9 @@ Nyx picks how a transmissive material transmits light from its thickness and its
 
 | Model | Thickness | Sidedness | Genesis surface | glTF material |
 |---|---|---|---|---|
-| Thin wall: a sheet with no inside | 0 or unset | either | `Glass`, `Water` or a transmissive `BSDF` on a `Plane`, or with `double_sided=True` | `KHR_materials_transmission` without a `KHR_materials_volume` `thicknessFactor` |
+| Thin wall: a sheet with no inside, light crosses it without being refracted | 0 or unset | either | `Glass`, `Water` or a transmissive `BSDF` on a `Plane`, or with `double_sided=True` | `KHR_materials_transmission` without a `KHR_materials_volume` `thicknessFactor` |
 | Thick wall: the surface transmits as a slab of that thickness, so a quad behaves like a box built on it | > 0 | double | ❌ no Genesis surface produces it | `thicknessFactor` > 0 and `doubleSided` |
-| Closed volume: the mesh bounds the medium, Nyx traces to the exit face and derives the thickness from it | > 0 | single | Any other `Glass`, `Water` or transmissive `BSDF` | `thicknessFactor` > 0, single sided |
+| Closed volume: the mesh bounds the medium, light is refracted at the entry face and at the exit face, which Nyx finds by tracing and derives the thickness from | > 0 | single | Any other `Glass`, `Water` or transmissive `BSDF` | `thicknessFactor` > 0, single sided |
 
 - A closed volume needs a closed mesh: on an open one the exit trace misses.
 - A transmissive Genesis surface set on a `.glb` / `.gltf` mesh replaces the thickness and the sidedness of the file, so the model of the file is lost.
