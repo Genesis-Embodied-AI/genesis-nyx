@@ -16,7 +16,6 @@ Covers `gs-nyx` 0.1.10 to 0.1.12 and `gs-nyx-plugin` 0.1.12 and 0.1.13.
 - **More surface properties honoured.** `double_sided` on mesh entities, `image_color` on diffuse and emissive image textures, a `ColorTexture` in those two slots, and the roughness, metallic and emission of a surface on an untextured mesh.
 - **glTF import.** The importer honours the sampler wrap and filter modes, `KHR_materials_emissive_strength` and vertex colours.
 - **Depth of field parameters.** {py:class}`~gs_nyx.nyx_py_sdk.CameraProfileAsset` gains `lens.focus` ({py:class}`~gs_nyx.nyx_py_sdk.LensFocusData`) and the aperture blade fields of {py:class}`~gs_nyx.nyx_py_sdk.LensApertureData`.
-- **Native denoiser.** `denoise=True` runs a denoiser built into the renderer. The wheel no longer ships OpenImageDenoise.
 
 ### Breaking changes
 
