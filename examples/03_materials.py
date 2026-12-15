@@ -26,7 +26,7 @@ OUTPUT_PATH = os.path.join(HERE, "out", "03_materials.png")
 
 
 # A few representative surfaces: a diffuse plastic, a custom PBR BSDF,
-# a tinted glass (refractive, the colour tints the transmitted light),
+# a tinted glass (transmissive, the colour tints the transmitted light),
 # an emissive material, and two metal shortcuts.
 SURFACES = [
     ("plastic",  lambda: gs.surfaces.Plastic(color=(0.85, 0.20, 0.20))),

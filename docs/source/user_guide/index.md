@@ -10,6 +10,7 @@ installation
 quickstart
 concepts
 supported_features
+known_limitations
 known_issues
 changelog
 ```
@@ -35,7 +36,13 @@ examples/multi_camera_multi_env
 
 advanced/sensor_lifecycle
 advanced/gpu_backends
+advanced/render_modes
+advanced/image_quality
+advanced/materials
+advanced/gltf_import
+advanced/dynamic_textures
 advanced/camera_profiles
+advanced/depth_of_field
 advanced/lights
 advanced/environment_maps
 advanced/splats

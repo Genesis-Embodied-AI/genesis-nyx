@@ -9,7 +9,7 @@ Covers `gs-nyx` 0.1.10 to 0.1.12 and `gs-nyx-plugin` 0.1.12 and 0.1.13.
 ### New
 
 - **macOS on Apple silicon.** `gs-nyx` ships macOS 26 wheels since 0.1.11 and renders through Metal. Its buffers are exported as Metal buffers and imported on torch's Metal device, so the default PyTorch build is enough. See {doc}`advanced/gpu_backends`.
-- **Refractive glass.** `Glass`, `Water` and a `BSDF` with `specular_trans` are exported as transmissive materials with their `ior`. A closed mesh refracts as a solid volume, a `Plane` or a `double_sided` surface as a thin wall. See {doc}`supported_features`.
+- **Transmissive glass.** `Glass`, `Water` and a `BSDF` with `specular_trans` are exported as transmissive materials with their `ior`. A closed mesh transmits as a solid volume, a `Plane` or a `double_sided` surface as a thin wall. See {doc}`supported_features`.
 - **Transparency.** A surface `opacity` below 1 makes a transparent material, and `opacity="transparent"` / `opacity="opaque"` force the mode.
 - **Dynamic textures.** A `gs.textures.DynamicTexture` in the `diffuse_texture` or `emissive_texture` of a rigid entity is updated at runtime, per environment.
 - **Runtime lights.** {py:meth}`~gs_nyx_plugin.nyx_camera_sensor.NyxCameraSensor.set_light` replaces one of a camera's lights after the build.

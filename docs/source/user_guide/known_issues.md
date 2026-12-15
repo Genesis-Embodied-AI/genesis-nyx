@@ -14,7 +14,7 @@ During a render pass you may see:
 [WARNING][Transform Component] Multiple references at pointing to the same instance.
 ```
 
-The rendered frames are unaffected.
+On its own the warning is harmless. It is also printed in three cases where the image is wrong: an `.obj` mesh with several materials or sub-objects, a URDF link with several `<visual>` elements, and an MJCF model with unnamed bodies. If geometry is missing, duplicated or left at the origin, see {doc}`known_limitations`.
 
 ## Informational messages
 
@@ -56,6 +56,7 @@ All of the messages listed above are known to the maintainers and will be addres
 
 ## See also
 
+- {doc}`known_limitations`: bugs and missing features that do change the image.
 - {doc}`installation`: driver, torch build and wheel requirements.
 - {doc}`advanced/gpu_backends`: how Nyx's GPU is paired with torch.
 - {doc}`advanced/sensor_lifecycle`: why a single renderer is shared across sensors and environments.

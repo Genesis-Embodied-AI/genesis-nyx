@@ -41,24 +41,25 @@ For texture files, `.png`, `.jpg`, `.bmp`, `.tga`, `.hdr`, and `.exr` are all su
 
 ## Surfaces and materials
 
-The plugin maps `genesis.surfaces.*` to a single Disney-style PBR slot.
+The plugin maps `genesis.surfaces.*` to a single Disney-style PBR slot. {doc}`advanced/materials` explains the mapping, {doc}`advanced/gltf_import` what is read from a glTF file.
 
 | Surface | Status | Notes |
 |---|---|---|
 | `Plastic`, `Rough`, `Smooth`, `Default`, `BSDF` | ✅ | Generic PBR. A `BSDF` with `specular_trans > 0` transmits with that factor and its `ior`, unless its `metallic` is 1; `diffuse_trans` is dropped. |
 | `Metal` (incl. `Gold`, `Copper`, `Iron`, …) | ✅ | 8 named metals via a color lookup; no spectral complex IOR. |
 | `Emission` | ⚠️ | Emission is set, but the surface's base albedo is forced to black and metalness to 1.0 — emissive geometry reads as self-lit only. |
-| `Glass`, `Water` | ⚠️ | Refractive: full transmission with the surface `ior` and roughness, the colour tints the transmitted light. A closed mesh refracts as a solid volume, a `Plane` or a `double_sided` surface as a thin wall, see [Refraction models](#refraction-models). `subsurface` and `thickness` are dropped, and no absorption is derived from the colour. |
+| `Glass`, `Water` | ⚠️ | Transmissive: full transmission with the surface `ior` and roughness, the colour tints the transmitted light. A closed mesh transmits as a solid volume, a `Plane` or a `double_sided` surface as a thin wall, see [Transmission models](#transmission-models). `subsurface` and `thickness` are dropped, and no absorption is derived from the colour. |
 | `Collision` | ✅ | Treated as plastic. |
 
-### Refraction models
+(transmission-models)=
+### Transmission models
 
-Nyx picks how a transmissive material refracts from its thickness and its sidedness. An open mesh (a quad, a plane) is a wall, thin or thick; a closed mesh is a volume.
+Nyx picks how a transmissive material transmits light from its thickness and its sidedness. An open mesh (a quad, a plane) is a wall, thin or thick; a closed mesh is a volume.
 
 | Model | Thickness | Sidedness | Genesis surface | glTF material |
 |---|---|---|---|---|
 | Thin wall: a sheet with no inside | 0 or unset | either | `Glass`, `Water` or a transmissive `BSDF` on a `Plane`, or with `double_sided=True` | `KHR_materials_transmission` without a `KHR_materials_volume` `thicknessFactor` |
-| Thick wall: the surface refracts as a slab of that thickness, so a quad behaves like a box built on it | > 0 | double | ❌ no Genesis surface produces it | `thicknessFactor` > 0 and `doubleSided` |
+| Thick wall: the surface transmits as a slab of that thickness, so a quad behaves like a box built on it | > 0 | double | ❌ no Genesis surface produces it | `thicknessFactor` > 0 and `doubleSided` |
 | Closed volume: the mesh bounds the medium, Nyx traces to the exit face and derives the thickness from it | > 0 | single | Any other `Glass`, `Water` or transmissive `BSDF` | `thicknessFactor` > 0, single sided |
 
 - A closed volume needs a closed mesh: on an open one the exit trace misses.
@@ -71,7 +72,7 @@ Nyx picks how a transmissive material refracts from its thickness and its sidedn
 | `color` (RGBA) | ✅ |
 | `opacity` | ✅ albedo alpha, and a transparent material when below 1; `opacity="transparent"` and `opacity="opaque"` force the mode. Not applied to `Glass`, `Water` or `Emission` |
 | `roughness`, `metallic`, `emissive` | ✅ |
-| `double_sided` | ⚠️ `True` makes a mesh double sided; unset or `False` keeps the sidedness of the mesh file's own materials. On `Glass` / `Water` it selects the thin-wall refraction. `Forward` and `FastPathTracer` cull the back face of a single-sided mesh, `RefPathTracer` renders it black |
+| `double_sided` | ⚠️ `True` makes a mesh double sided; unset or `False` keeps the sidedness of the mesh file's own materials. On `Glass` / `Water` it selects the thin-wall transmission. `Forward` and `FastPathTracer` cull the back face of a single-sided mesh, `RefPathTracer` renders it black |
 | `ior` | ✅ on transmissive surfaces |
 | `smooth` flag | ❌ |
 
@@ -86,7 +87,7 @@ Nyx picks how a transmissive material refracts from its thickness and its sidedn
 | `transmission_texture` | ⚠️ a constant scales the transmission; an image is ignored |
 | `roughness` / `metallic` / `specular` / `thickness` textures | ❌ — only the scalar values |
 | `ColorTexture` (single-color "texture") | ⚠️ used as `diffuse_texture` or `emissive_texture`; ignored in the other slots |
-| `DynamicTexture` (`diffuse_texture` / `emissive_texture`) | ⚠️ rigid entities only. On a glTF mesh it targets the material of its visual geometry; on any other mesh it replaces the texture of every material. Its alpha blends only when the surface sets `opacity="transparent"` or an `opacity` below 1 |
+| `DynamicTexture` (`diffuse_texture` / `emissive_texture`) | ⚠️ see {doc}`advanced/dynamic_textures`. Rigid entities only. On a glTF mesh it targets the material of its visual geometry; on any other mesh it replaces the texture of every material. Its alpha blends only when the surface sets `opacity="transparent"` or an `opacity` below 1 |
 | `BatchTexture` | ❌ |
 
 ## Lighting and environment
@@ -112,13 +113,14 @@ Lighting is configured through {py:class}`~gs_nyx_plugin.nyx_camera_options.NyxC
 | Property | Status |
 |---|---|
 | Pinhole model | ✅ |
-| Thin-lens / fisheye / orthographic | ❌ |
+| Depth of field | ⚠️ through a `camera_profile` file only, as a post-process. See {doc}`advanced/depth_of_field` |
+| Fisheye / orthographic | ❌ |
 | `res`, `pos`, `lookat`, `up`, `fov`, `near`, `far` | ✅ |
-| `spp`, `denoise`, `anti_aliasing` | ✅ |
+| `spp`, `denoise`, `anti_aliasing` | ✅ see {doc}`advanced/image_quality` |
 | Tone mapper (`Off` / `Reinhard` / `Neutral` / `ACES_1_3` / `LUT`) | ✅ through a `camera_profile` file; Reinhard by default. See {doc}`advanced/camera_profiles` |
 | Lens model (focal length, f-stop, distortion, chromatic aberration, vignette) and sensor model (exposure, noise) | ⚠️ through a `camera_profile` file only; `fov` is ignored when a profile is set |
 | `gpu_vendor` (NVIDIA / AMD GPU selection) | ✅ applies to the shared renderer |
-| Render mode ({py:attr}`~gs_nyx.nyx_py_renderer.ERenderMode.Forward` / {py:attr}`~gs_nyx.nyx_py_renderer.ERenderMode.FastPathTracer` / {py:attr}`~gs_nyx.nyx_py_renderer.ERenderMode.RefPathTracer` / {py:attr}`~gs_nyx.nyx_py_renderer.ERenderMode.Debug`) | ✅ — must be the **same across all cameras** in the scene |
+| Render mode ({py:attr}`~gs_nyx.nyx_py_renderer.ERenderMode.Forward` / {py:attr}`~gs_nyx.nyx_py_renderer.ERenderMode.FastPathTracer` / {py:attr}`~gs_nyx.nyx_py_renderer.ERenderMode.RefPathTracer` / {py:attr}`~gs_nyx.nyx_py_renderer.ERenderMode.Debug`) | ✅ — must be the **same across all cameras** in the scene. See {doc}`advanced/render_modes` |
 | Attached camera (mount on entity/link with offset) | ✅ — see {doc}`examples/attached_camera` |
 | Runtime pose update | ✅ |
 | Genesis `aperture`, `focal_len` fields | ❌ ignored; use the camera profile's `lens.aperture` / `lens.optical` instead |
@@ -152,6 +154,6 @@ Multi-env (`n_envs > 1`) is batched: the plugin uploads the state of every envir
 
 You're on the well-trodden path if your scene uses **rigid bodies, articulated robots (URDF/MJCF), FEM/PBD cloth, MPM solids, PBR materials including glass, point/directional/spot lights, and HDRI environments**.
 
-Expect rough edges if you rely on **fluids/smoke, particle rendering, area lights, depth-of-field, depth or segmentation passes, ambient lighting from Genesis `VisOptions`, or runtime topology changes**.
+Expect rough edges if you rely on **fluids/smoke, particle rendering, area lights, depth or segmentation passes, ambient lighting from Genesis `VisOptions`, or runtime topology changes**.
 
-For the operational details behind these caveats (scene lifecycle, GPU backend requirement, multi-camera constraints), continue to {doc}`advanced/sensor_lifecycle` and {doc}`advanced/gpu_backends`.
+The bugs and missing features that matter most in practice are listed in {doc}`known_limitations`. For the operational details behind these caveats (scene lifecycle, GPU backend requirement, multi-camera constraints), continue to {doc}`advanced/sensor_lifecycle` and {doc}`advanced/gpu_backends`.

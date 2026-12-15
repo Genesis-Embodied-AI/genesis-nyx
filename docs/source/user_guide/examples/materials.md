@@ -12,7 +12,7 @@ Six spheres are laid out in a row on a ground plane. Geometry, lighting, and cam
 |---|---|---|
 | 1 | `gs.surfaces.Plastic(color=...)` | Diffuse base colour with a soft, low-intensity specular highlight from the key light. |
 | 2 | `gs.surfaces.BSDF(metallic=0, roughness=0.25)` | Custom PBR: same base colour as plastic but a sharper, blurred reflection of the HDRI. |
-| 3 | `gs.surfaces.Glass(color=...)` | Refractive glass: the sphere is a closed mesh, so it refracts as a solid volume, tinted by the colour. |
+| 3 | `gs.surfaces.Glass(color=...)` | Transmissive glass: the sphere is a closed mesh, so it transmits as a solid volume, tinted by the colour. |
 | 4 | `gs.surfaces.Gold()` | Saturated yellow metal reflection of the HDRI, no diffuse component. |
 | 5 | `gs.surfaces.Copper()` | Same metal model as gold with the copper preset's complex IOR, warmer and less saturated. |
 | 6 | `gs.surfaces.Emission(emissive=...)` | Glowing surface unaffected by the lights or the env map. |
