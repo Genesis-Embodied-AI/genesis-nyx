@@ -1,6 +1,6 @@
 # Sensor lifecycle
 
-The {py:class}`~gs_nyx_plugin.nyx_camera_sensor.NyxCameraSensor` integrates the Nyx renderer with Genesis using a render-on-read model. [`Scene.step()`](https://genesis-world.readthedocs.io/en/latest/api_reference/scene/scene.html#genesis.engine.scene.Scene.step) advances physics but does not render. Rendering is performed on the first [`read()`](https://genesis-world.readthedocs.io/en/latest/api_reference/sensor/index.html#reading-sensor-data) call that follows a step, for every Nyx camera and every environment at once, and the resulting images are kept in GPU tensors that alias the renderer's output until the simulation advances or a camera pose changes.
+The {py:class}`~gs_nyx_plugin.nyx_camera_sensor.NyxCameraSensor` integrates the Nyx renderer with Genesis using a render-on-read model. [`Scene.step()`](https://genesis-world.readthedocs.io/en/latest/api_reference/engine/scene.html#genesis.engine.scene.Scene.step) advances physics but does not render. Rendering is performed on the first [`read()`](https://genesis-world.readthedocs.io/en/latest/api_reference/engine/sensors/index.html) call that follows a step, for every Nyx camera and every environment at once, and the resulting images are kept in GPU tensors that alias the renderer's output until the simulation advances or a camera pose changes.
 
 This page describes the sensor's order of operations across its three phases: construction, build, and the per-step render-on-read cycle.
 
@@ -8,9 +8,9 @@ This page describes the sensor's order of operations across its three phases: co
 
 | Phase | Triggered by | GPU work |
 |---|---|---|
-| Construction | [`scene.add_sensor()`](https://genesis-world.readthedocs.io/en/latest/api_reference/scene/scene.html#genesis.engine.scene.Scene.add_sensor) | None |
-| Build | [`scene.build()`](https://genesis-world.readthedocs.io/en/latest/api_reference/scene/scene.html#genesis.engine.scene.Scene.build) | Renderer startup, GPU pairing, buffer allocation and import |
-| Render-on-read | [`cam.read()`](https://genesis-world.readthedocs.io/en/latest/api_reference/sensor/index.html#reading-sensor-data) after [`scene.step()`](https://genesis-world.readthedocs.io/en/latest/api_reference/scene/scene.html#genesis.engine.scene.Scene.step) | One batched upload, one batched render of every (env, camera) pair |
+| Construction | [`scene.add_sensor()`](https://genesis-world.readthedocs.io/en/latest/api_reference/engine/scene.html#genesis.engine.scene.Scene.add_sensor) | None |
+| Build | [`scene.build()`](https://genesis-world.readthedocs.io/en/latest/api_reference/engine/scene.html#genesis.engine.scene.Scene.build) | Renderer startup, GPU pairing, buffer allocation and import |
+| Render-on-read | [`cam.read()`](https://genesis-world.readthedocs.io/en/latest/api_reference/engine/sensors/index.html) after [`scene.step()`](https://genesis-world.readthedocs.io/en/latest/api_reference/engine/scene.html#genesis.engine.scene.Scene.step) | One batched upload, one batched render of every (env, camera) pair |
 | Cached read | `cam.read()` while not stale | None |
 | Destruction | Scene destruction | Buffer release, renderer shutdown |
 
@@ -50,7 +50,7 @@ All Nyx sensors must use the same `render_mode`. The plugin raises an exception 
 
 ## Render-on-read
 
-[`scene.step()`](https://genesis-world.readthedocs.io/en/latest/api_reference/scene/scene.html#genesis.engine.scene.Scene.step) advances the simulation and does not render. The next [`cam.read()`](https://genesis-world.readthedocs.io/en/latest/api_reference/sensor/index.html#reading-sensor-data) triggers the render.
+[`scene.step()`](https://genesis-world.readthedocs.io/en/latest/api_reference/engine/scene.html#genesis.engine.scene.Scene.step) advances the simulation and does not render. The next [`cam.read()`](https://genesis-world.readthedocs.io/en/latest/api_reference/engine/sensors/index.html) triggers the render.
 
 `read()` is inherited from `BaseCameraSensor` and runs the following steps:
 

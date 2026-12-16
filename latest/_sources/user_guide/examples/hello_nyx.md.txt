@@ -10,7 +10,7 @@ The smallest end-to-end Nyx scene: a gold PBR ball on a plane, lit entirely by a
 - Adding scene geometry with stock Genesis morphs (`Plane`, `Mesh`) and overriding the GLB's embedded material with `gs.surfaces.Gold()`.
 - Configuring an HDR {py:class}`~gs_nyx.nyx_py_sdk.EnvironmentMapAsset` (long-lat layout, intensity multiplier) as the sole light source.
 - Adding a Nyx camera sensor via {py:class}`~gs_nyx_plugin.nyx_camera_options.NyxCameraOptions` — resolution, pose, FOV, samples-per-pixel, and {py:attr}`~gs_nyx.nyx_py_renderer.ERenderMode.FastPathTracer`.
-- Building the scene, stepping the simulation once to trigger a render, then reading the frame back from the sensor with [`cam.read()`](https://genesis-world.readthedocs.io/en/latest/api_reference/sensor/index.html#reading-sensor-data)`.rgb`.
+- Building the scene, stepping the simulation once to trigger a render, then reading the frame back from the sensor with [`cam.read()`](https://genesis-world.readthedocs.io/en/latest/api_reference/engine/sensors/index.html)`.rgb`.
 
 ## Source
 

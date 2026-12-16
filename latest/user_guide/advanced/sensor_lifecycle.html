@@ -459,7 +459,7 @@
                   
   <section class="tex2jax_ignore mathjax_ignore" id="sensor-lifecycle">
 <h1>Sensor lifecycle<a class="headerlink" href="#sensor-lifecycle" title="Link to this heading">#</a></h1>
-<p>The <a class="reference internal" href="../../api_reference/generated/gs_nyx_plugin.nyx_camera_sensor.NyxCameraSensor.html#gs_nyx_plugin.nyx_camera_sensor.NyxCameraSensor" title="gs_nyx_plugin.nyx_camera_sensor.NyxCameraSensor"><code class="xref py py-class docutils literal notranslate"><span class="pre">NyxCameraSensor</span></code></a> integrates the Nyx renderer with Genesis using a render-on-read model. <a class="reference external" href="https://genesis-world.readthedocs.io/en/latest/api_reference/scene/scene.html#genesis.engine.scene.Scene.step"><code class="docutils literal notranslate"><span class="pre">Scene.step()</span></code></a> advances physics but does not render. Rendering is performed on the first <a class="reference external" href="https://genesis-world.readthedocs.io/en/latest/api_reference/sensor/index.html#reading-sensor-data"><code class="docutils literal notranslate"><span class="pre">read()</span></code></a> call that follows a step, for every Nyx camera and every environment at once, and the resulting images are kept in GPU tensors that alias the renderer’s output until the simulation advances or a camera pose changes.</p>
+<p>The <a class="reference internal" href="../../api_reference/generated/gs_nyx_plugin.nyx_camera_sensor.NyxCameraSensor.html#gs_nyx_plugin.nyx_camera_sensor.NyxCameraSensor" title="gs_nyx_plugin.nyx_camera_sensor.NyxCameraSensor"><code class="xref py py-class docutils literal notranslate"><span class="pre">NyxCameraSensor</span></code></a> integrates the Nyx renderer with Genesis using a render-on-read model. <a class="reference external" href="https://genesis-world.readthedocs.io/en/latest/api_reference/engine/scene.html#genesis.engine.scene.Scene.step"><code class="docutils literal notranslate"><span class="pre">Scene.step()</span></code></a> advances physics but does not render. Rendering is performed on the first <a class="reference external" href="https://genesis-world.readthedocs.io/en/latest/api_reference/engine/sensors/index.html"><code class="docutils literal notranslate"><span class="pre">read()</span></code></a> call that follows a step, for every Nyx camera and every environment at once, and the resulting images are kept in GPU tensors that alias the renderer’s output until the simulation advances or a camera pose changes.</p>
 <p>This page describes the sensor’s order of operations across its three phases: construction, build, and the per-step render-on-read cycle.</p>
 <section id="lifecycle-overview">
 <h2>Lifecycle overview<a class="headerlink" href="#lifecycle-overview" title="Link to this heading">#</a></h2>
@@ -472,15 +472,15 @@
 </thead>
 <tbody>
 <tr class="row-even"><td><p>Construction</p></td>
-<td><p><a class="reference external" href="https://genesis-world.readthedocs.io/en/latest/api_reference/scene/scene.html#genesis.engine.scene.Scene.add_sensor"><code class="docutils literal notranslate"><span class="pre">scene.add_sensor()</span></code></a></p></td>
+<td><p><a class="reference external" href="https://genesis-world.readthedocs.io/en/latest/api_reference/engine/scene.html#genesis.engine.scene.Scene.add_sensor"><code class="docutils literal notranslate"><span class="pre">scene.add_sensor()</span></code></a></p></td>
 <td><p>None</p></td>
 </tr>
 <tr class="row-odd"><td><p>Build</p></td>
-<td><p><a class="reference external" href="https://genesis-world.readthedocs.io/en/latest/api_reference/scene/scene.html#genesis.engine.scene.Scene.build"><code class="docutils literal notranslate"><span class="pre">scene.build()</span></code></a></p></td>
+<td><p><a class="reference external" href="https://genesis-world.readthedocs.io/en/latest/api_reference/engine/scene.html#genesis.engine.scene.Scene.build"><code class="docutils literal notranslate"><span class="pre">scene.build()</span></code></a></p></td>
 <td><p>Renderer startup, GPU pairing, buffer allocation and import</p></td>
 </tr>
 <tr class="row-even"><td><p>Render-on-read</p></td>
-<td><p><a class="reference external" href="https://genesis-world.readthedocs.io/en/latest/api_reference/sensor/index.html#reading-sensor-data"><code class="docutils literal notranslate"><span class="pre">cam.read()</span></code></a> after <a class="reference external" href="https://genesis-world.readthedocs.io/en/latest/api_reference/scene/scene.html#genesis.engine.scene.Scene.step"><code class="docutils literal notranslate"><span class="pre">scene.step()</span></code></a></p></td>
+<td><p><a class="reference external" href="https://genesis-world.readthedocs.io/en/latest/api_reference/engine/sensors/index.html"><code class="docutils literal notranslate"><span class="pre">cam.read()</span></code></a> after <a class="reference external" href="https://genesis-world.readthedocs.io/en/latest/api_reference/engine/scene.html#genesis.engine.scene.Scene.step"><code class="docutils literal notranslate"><span class="pre">scene.step()</span></code></a></p></td>
 <td><p>One batched upload, one batched render of every (env, camera) pair</p></td>
 </tr>
 <tr class="row-odd"><td><p>Cached read</p></td>
@@ -530,7 +530,7 @@
 </section>
 <section id="render-on-read">
 <h2>Render-on-read<a class="headerlink" href="#render-on-read" title="Link to this heading">#</a></h2>
-<p><a class="reference external" href="https://genesis-world.readthedocs.io/en/latest/api_reference/scene/scene.html#genesis.engine.scene.Scene.step"><code class="docutils literal notranslate"><span class="pre">scene.step()</span></code></a> advances the simulation and does not render. The next <a class="reference external" href="https://genesis-world.readthedocs.io/en/latest/api_reference/sensor/index.html#reading-sensor-data"><code class="docutils literal notranslate"><span class="pre">cam.read()</span></code></a> triggers the render.</p>
+<p><a class="reference external" href="https://genesis-world.readthedocs.io/en/latest/api_reference/engine/scene.html#genesis.engine.scene.Scene.step"><code class="docutils literal notranslate"><span class="pre">scene.step()</span></code></a> advances the simulation and does not render. The next <a class="reference external" href="https://genesis-world.readthedocs.io/en/latest/api_reference/engine/sensors/index.html"><code class="docutils literal notranslate"><span class="pre">cam.read()</span></code></a> triggers the render.</p>
 <p><code class="docutils literal notranslate"><span class="pre">read()</span></code> is inherited from <code class="docutils literal notranslate"><span class="pre">BaseCameraSensor</span></code> and runs the following steps:</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
