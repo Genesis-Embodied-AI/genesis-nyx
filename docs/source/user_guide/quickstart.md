@@ -58,7 +58,7 @@ cam = scene.add_sensor(NyxCameraOptions(
 
 ## 5. Render and read frames
 
-A frame is produced every [`scene.step()`](https://genesis-world.readthedocs.io/en/latest/api_reference/scene/scene.html#genesis.engine.scene.Scene.step). Pull the latest RGB buffer with [`cam.read()`](https://genesis-world.readthedocs.io/en/latest/api_reference/sensor/index.html#reading-sensor-data)`.rgb`, shape `(n_envs, H, W, 3)` `uint8`:
+A frame is produced every [`scene.step()`](https://genesis-world.readthedocs.io/en/latest/api_reference/engine/scene.html#genesis.engine.scene.Scene.step). Pull the latest RGB buffer with [`cam.read()`](https://genesis-world.readthedocs.io/en/latest/api_reference/engine/sensors/index.html)`.rgb`, shape `(n_envs, H, W, 3)` `uint8`:
 
 ```python
 scene.build(n_envs=1)
@@ -69,7 +69,7 @@ rgb = cam.read().rgb[0].cpu().numpy()  # (H, W, 3) uint8
 
 The tensor lives on the torch device paired with the GPU Nyx renders on, a CUDA device on NVIDIA, a ROCm device on AMD and the Metal device on macOS (see {doc}`advanced/gpu_backends`). It is a view into the renderer's output and is overwritten by the next render, so `.clone()` or `.cpu()` it to keep a frame.
 
-For video, hand `cam.read().rgb[0]` to [`scene.add_recorder(...)`](https://genesis-world.readthedocs.io/en/latest/api_reference/scene/scene.html#genesis.engine.scene.Scene.add_recorder) with a `gs.recorders.VideoFile`, see [`examples/02_attached_camera.py`](https://github.com/Genesis-Embodied-AI/genesis-nyx/blob/main/examples/02_attached_camera.py).
+For video, hand `cam.read().rgb[0]` to [`scene.add_recorder(...)`](https://genesis-world.readthedocs.io/en/latest/api_reference/engine/scene.html#genesis.engine.scene.Scene.add_recorder) with a `gs.recorders.VideoFile`, see [`examples/02_attached_camera.py`](https://github.com/Genesis-Embodied-AI/genesis-nyx/blob/main/examples/02_attached_camera.py).
 
 ## Where to go next
 
