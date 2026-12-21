@@ -12,7 +12,7 @@ cam = scene.add_sensor(NyxCameraOptions(
     render_mode   = npr.ERenderMode.FastPathTracer,
     spp           = 32,
     denoise       = True,
-    anti_aliasing = nps.EAntiAliasing.SMAA,
+    anti_aliasing = nps.EAntiAliasing.MSAA_8X,
 ))
 ```
 
@@ -43,8 +43,8 @@ All three are read at `scene.build()` and cannot be changed afterwards.
 |---|---|---|
 | `Off` | No anti-aliasing. | |
 | `FXAA` | Post-process edge smoothing. | |
-| `SMAA` | Post-process edge smoothing. | The default. |
-| `MSAA_2X`, `MSAA_4X`, `MSAA_8X` | Multisampling: geometry is rasterized at 2, 4 or 8 samples per pixel. | Memory and time grow with the sample count. `Forward` and `FastPathTracer` only: `RefPathTracer` renders without multisampling. |
+| `SMAA` | Post-process edge smoothing. | |
+| `MSAA_2X`, `MSAA_4X`, `MSAA_8X` | Multisampling: geometry is rasterized at 2, 4 or 8 samples per pixel. | `MSAA_8X` is the default. Memory and time grow with the sample count. `Forward` and `FastPathTracer` only: `RefPathTracer` renders without multisampling. |
 
 ## What makes a frame slow
 
@@ -61,7 +61,7 @@ Rendering is lazy: a frame is rendered when {py:meth}`~gs_nyx_plugin.nyx_camera_
 | Goal | Settings |
 |---|---|
 | Fastest | `Forward`, `SMAA` |
-| Training data | `FastPathTracer`, `spp` 16 to 64, `denoise=True`, `SMAA` |
+| Training data | `FastPathTracer`, `spp` 16 to 64, `denoise=True`, `MSAA_8X` |
 | Reference image | `RefPathTracer`, a high `spp`, `denoise=False` |
 
 ## See also
