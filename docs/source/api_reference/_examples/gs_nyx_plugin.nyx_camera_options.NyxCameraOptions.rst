@@ -21,7 +21,7 @@ former ``tone_mapper`` field with a full lens / sensor / colour profile:
         spp            = 32,
         denoise        = True,
         render_mode    = npr.ERenderMode.FastPathTracer,
-        anti_aliasing  = nps.EAntiAliasing.MSAA_8X,
+        anti_aliasing  = nps.EAntiAliasing.MSAA_4X,
         gpu_vendor     = nps.EGPUVendor.AMD,          # render on the AMD GPU (ROCm torch)
         camera_profile = "profiles/sony_a7_r5_24mm.json",
     ))
